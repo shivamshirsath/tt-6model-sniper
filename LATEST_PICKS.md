@@ -1,5 +1,5 @@
 # 🏓 6-Model 3-Tier Sniper Report
-**Last Run:** `2026-12-22 12:31 PM IST` | **Bankroll:** `₹10,000` | **Free:** `₹9,200`
+**Last Run:** `2026-12-22 01:45 PM IST` | **Bankroll:** `₹10,000` | **Free:** `₹9,200`
 
 | Tier | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |
 |---|---:|---:|---:|---:|---:|---:|
