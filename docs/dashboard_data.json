@@ -1,0 +1,89 @@
+{
+  "updated_at": "2026-12-22 12:31 PM IST",
+  "bankroll": 10000.0,
+  "locked_stake": 800.0,
+  "free_cash": 9200.0,
+  "scoreboard": {
+    "all": {
+      "total": 1,
+      "pending": 1,
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
+    },
+    "tier1": {
+      "total": 0,
+      "pending": 0,
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
+    },
+    "tier2": {
+      "total": 1,
+      "pending": 1,
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
+    },
+    "tier3": {
+      "total": 0,
+      "pending": 0,
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
+    }
+  },
+  "pending": [
+    {
+      "id": 1,
+      "created_at": "2026-12-22 12:34:35",
+      "match_date": "2026-12-22",
+      "scan_slot": "12:31 PM IST",
+      "slip_title": "\ud83d\udee1\ufe0f TIER 2 \u2014 ZERO-LOSS (2/3) | S1+S5 | Away +2.5 Sets @ 1.19x",
+      "legs": [
+        {
+          "Pick Key": "M6T2|50|Set Handicap | Away +2.5 Sets",
+          "Match ID": 50,
+          "Game ID": "781514683",
+          "Start TS": 1797932700,
+          "Match Date": "2026-12-22",
+          "IST Time": "15:15 IST",
+          "League": "Pro League",
+          "Match": "Oleg Popov vs Vladislav Khomyakov",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.19,
+          "Fair Odds": 1.21,
+          "EV %": 8.31
+        }
+      ],
+      "combined_odds": 1.19,
+      "stake": 800.0,
+      "v14_prob": 91.02,
+      "v13_prob": 91.02,
+      "v12_prob": 91.02,
+      "v11_prob": 91.02,
+      "v10_prob": 91.02,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": []
+}
