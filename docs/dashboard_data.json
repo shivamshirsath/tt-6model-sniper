@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-22 01:45 PM IST",
-  "bankroll": 10000.0,
-  "locked_stake": 800.0,
-  "free_cash": 9200.0,
+  "updated_at": "2026-12-22 03:49 PM IST",
+  "bankroll": 10152.0,
+  "locked_stake": 812.0,
+  "free_cash": 9340.0,
   "scoreboard": {
     "all": {
-      "total": 1,
+      "total": 2,
       "pending": 1,
-      "won": 0,
+      "won": 1,
       "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
-      "roi": 0.0
+      "settled": 1,
+      "wr": 100.0,
+      "staked": 800.0,
+      "net": 152.0,
+      "roi": 19.0
     },
     "tier1": {
       "total": 0,
@@ -28,18 +28,18 @@
     },
     "tier2": {
       "total": 1,
-      "pending": 1,
-      "won": 0,
+      "pending": 0,
+      "won": 1,
       "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
-      "roi": 0.0
+      "settled": 1,
+      "wr": 100.0,
+      "staked": 800.0,
+      "net": 152.0,
+      "roi": 19.0
     },
     "tier3": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -50,6 +50,42 @@
     }
   },
   "pending": [
+    {
+      "id": 2,
+      "created_at": "2026-12-22 15:52:23",
+      "match_date": "2026-12-22",
+      "scan_slot": "03:49 PM IST",
+      "slip_title": "\ud83d\udd25 TIER 3 \u2014 MAX PROFIT (1/3) | S1 | Home +2.5 Sets @ 1.16x",
+      "legs": [
+        {
+          "Pick Key": "M6T3|112|Set Handicap | Home +2.5 Sets",
+          "Match ID": 112,
+          "Game ID": "781522456",
+          "Start TS": 1797944400,
+          "Match Date": "2026-12-22",
+          "IST Time": "18:30 IST",
+          "League": "Pro League",
+          "Match": "Andrey Yakovlev vs Dmitry Narzukov",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.16,
+          "Fair Odds": 1.122,
+          "EV %": 3.31
+        }
+      ],
+      "combined_odds": 1.16,
+      "stake": 812.0,
+      "v14_prob": 89.06,
+      "v13_prob": 89.06,
+      "v12_prob": 89.06,
+      "v11_prob": 89.06,
+      "v10_prob": 89.06,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 1,
       "created_at": "2026-12-22 12:34:35",
@@ -70,7 +106,10 @@
           "Outcome": "Away +2.5 Sets",
           "Bookie Odds": 1.19,
           "Fair Odds": 1.21,
-          "EV %": 8.31
+          "EV %": 8.31,
+          "Actual Score": "2:3",
+          "Leg Result": "Won",
+          "Result Time": "15:15 IST"
         }
       ],
       "combined_odds": 1.19,
@@ -80,10 +119,9 @@
       "v12_prob": 91.02,
       "v11_prob": 91.02,
       "v10_prob": 91.02,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
+      "result": "Won",
+      "payout": 952.0,
+      "net_profit": 152.0
     }
-  ],
-  "history": []
+  ]
 }
