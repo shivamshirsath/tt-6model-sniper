@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy
+pandas
+scipy
+scikit-learn
+joblib
+lightgbm
+xgboost
+catboost
+torch
+playwright
+requests
+beautifulsoup4
+curl_cffi
+lxml

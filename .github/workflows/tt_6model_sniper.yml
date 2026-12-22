@@ -1,0 +1,113 @@
+name: 6-Model 3-Tier TT Sniper
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run Action"
+        type: choice
+        default: "scan_and_grade"
+        options:
+          - scan_and_grade
+          - grade_only
+          - reverify_and_grade
+      tier_mode:
+        description: "Active Tiers"
+        type: choice
+        default: "all_3_tiers"
+        options:
+          - all_3_tiers
+          - zero_loss_only
+          - tier1_only
+      start_bankroll:
+        description: "Starting Bankroll (₹)"
+        type: string
+        default: "10000"
+      lead_mins:
+        description: "Buffer before kickoff (mins)"
+        type: string
+        default: "15"
+      window_hrs:
+        description: "Scan Window (hours)"
+        type: string
+        default: "3.0"
+      base_url:
+        description: "Optional 1xLite Base URL override"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tt-6model-sniper-db-lock
+  cancel-in-progress: false
+
+jobs:
+  run-6model-sniper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Private Repo
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements_cloud.txt"
+
+      - name: Install Python Packages
+        run: pip install -r requirements_cloud.txt
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements_cloud.txt') }}
+
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+          fi
+          playwright install-deps chromium
+
+      - name: Run 6-Model 3-Tier Scan, Auto-Grade & Telegram Alerts
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
+          TIER_MODE: ${{ github.event.inputs.tier_mode || 'all_3_tiers' }}
+          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '10000' }}
+          LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
+          WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
+          MAX_UPWARD_DRIFT: "0.05"
+          BASE_URL: ${{ github.event.inputs.base_url || '' }}
+          NOTIFY_IF_EMPTY: "true"
+        run: python run_6model_cloud.py
+
+      - name: Show Output Inside GitHub Summary
+        if: always()
+        run: |
+          if [ -f LATEST_PICKS.md ]; then
+            cat LATEST_PICKS.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Save Updated DB & State Back to Repo
+        run: |
+          git config user.name "tt-6model-bot"
+          git config user.email "tt-6model-bot@users.noreply.github.com"
+          git add tt_6model_predictions.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_6m.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "6-Model 3-Tier update [skip ci]"
+            git pull --rebase origin HEAD || true
+            git push
+          fi
