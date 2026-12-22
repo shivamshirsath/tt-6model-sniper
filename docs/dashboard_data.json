@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-22 03:49 PM IST",
-  "bankroll": 10152.0,
-  "locked_stake": 812.0,
-  "free_cash": 9340.0,
+  "updated_at": "2026-12-22 07:08 PM IST",
+  "bankroll": 10281.92,
+  "locked_stake": 823.0,
+  "free_cash": 9458.92,
   "scoreboard": {
     "all": {
-      "total": 2,
+      "total": 3,
       "pending": 1,
-      "won": 1,
+      "won": 2,
       "lost": 0,
-      "settled": 1,
+      "settled": 2,
       "wr": 100.0,
-      "staked": 800.0,
-      "net": 152.0,
-      "roi": 19.0
+      "staked": 1612.0,
+      "net": 281.91999999999996,
+      "roi": 17.488833746898262
     },
     "tier1": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -39,17 +39,53 @@
     },
     "tier3": {
       "total": 1,
-      "pending": 1,
-      "won": 0,
+      "pending": 0,
+      "won": 1,
       "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
-      "roi": 0.0
+      "settled": 1,
+      "wr": 100.0,
+      "staked": 812.0,
+      "net": 129.92,
+      "roi": 15.999999999999998
     }
   },
   "pending": [
+    {
+      "id": 3,
+      "created_at": "2026-12-22 19:12:53",
+      "match_date": "2026-12-22",
+      "scan_slot": "07:08 PM IST",
+      "slip_title": "\ud83d\udc8e TIER 1 \u2014 ALL 3 (3/3 LOCK) | S4 | Away +2.5 Sets @ 1.22x",
+      "legs": [
+        {
+          "Pick Key": "M6T1|164|Set Handicap | Away +2.5 Sets",
+          "Match ID": 164,
+          "Game ID": "781515452",
+          "Start TS": 1797952500,
+          "Match Date": "2026-12-22",
+          "IST Time": "20:45 IST",
+          "League": "Pro League",
+          "Match": "Daniil Lunev vs Danila Andreev",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.22,
+          "Fair Odds": 1.156,
+          "EV %": 5.26
+        }
+      ],
+      "combined_odds": 1.22,
+      "stake": 823.0,
+      "v14_prob": 86.28,
+      "v13_prob": 86.28,
+      "v12_prob": 86.28,
+      "v11_prob": 86.28,
+      "v10_prob": 86.28,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 2,
       "created_at": "2026-12-22 15:52:23",
@@ -70,7 +106,10 @@
           "Outcome": "Home +2.5 Sets",
           "Bookie Odds": 1.16,
           "Fair Odds": 1.122,
-          "EV %": 3.31
+          "EV %": 3.31,
+          "Actual Score": "3:1",
+          "Leg Result": "Won",
+          "Result Time": "18:30 IST"
         }
       ],
       "combined_odds": 1.16,
@@ -80,12 +119,10 @@
       "v12_prob": 89.06,
       "v11_prob": 89.06,
       "v10_prob": 89.06,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 941.92,
+      "net_profit": 129.92
+    },
     {
       "id": 1,
       "created_at": "2026-12-22 12:34:35",
