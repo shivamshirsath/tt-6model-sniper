@@ -51,10 +51,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout Private Repo
+      - name: Checkout Private Repo (No LFS yet)
         uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: false
+
+      - name: Cache Models & States (Saves LFS Bandwidth)
+        id: lfs-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            models/*.joblib
+            data/*_state.joblib
+          key: lfs-models-states-v1-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
+
+      - name: Pull LFS Objects Only on Cache Miss
+        if: steps.lfs-cache.outputs.cache-hit != 'true'
+        run: git lfs pull
 
       - name: Setup Python 3.11
         uses: actions/setup-python@v5
