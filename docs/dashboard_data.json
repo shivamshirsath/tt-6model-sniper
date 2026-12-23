@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23 08:50 PM IST",
+  "updated_at": "2026-12-23 09:03 PM IST",
   "bankroll": 9507.01,
-  "locked_stake": 888.0,
-  "free_cash": 8619.01,
+  "locked_stake": 1649.0,
+  "free_cash": 7858.01,
   "scoreboard": {
     "all": {
-      "total": 11,
-      "pending": 1,
+      "total": 12,
+      "pending": 2,
       "won": 8,
       "lost": 2,
       "settled": 10,
@@ -38,8 +38,8 @@
       "roi": -23.481098288897734
     },
     "tier3": {
-      "total": 2,
-      "pending": 0,
+      "total": 3,
+      "pending": 1,
       "won": 2,
       "lost": 0,
       "settled": 2,
@@ -50,6 +50,40 @@
     }
   },
   "pending": [
+    {
+      "id": 12,
+      "created_at": "2026-12-23 21:06:29",
+      "match_date": "2026-12-23",
+      "scan_slot": "09:03 PM IST",
+      "slip_title": "\ud83d\udd25 TIER 3 \u2014 MAX PROFIT (1/3) | S1 | Away +2.5 Sets @ 1.2x",
+      "legs": [
+        {
+          "Pick Key": "M6T3|617|Set Handicap | Away +2.5 Sets",
+          "Match ID": 617,
+          "Game ID": "781694762",
+          "Start TS": 1798050600,
+          "Match Date": "2026-12-24",
+          "IST Time": "00:00 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Dmitry Kulesha vs Evgeny Kuznetsov",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.2,
+          "Fair Odds": 1.193,
+          "EV %": 6.26
+        }
+      ],
+      "combined_odds": 1.2,
+      "stake": 761.0,
+      "v14_prob": 88.55,
+      "v13_prob": 88.55,
+      "v12_prob": 88.55,
+      "v11_prob": 88.55,
+      "v10_prob": 88.55,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 9,
       "created_at": "2026-12-23 18:09:54",
