@@ -1,41 +1,41 @@
 {
-  "updated_at": "2026-12-23 06:06 PM IST",
-  "bankroll": 11102.29,
-  "locked_stake": 3540.0,
-  "free_cash": 7562.29,
+  "updated_at": "2026-12-23 08:18 PM IST",
+  "bankroll": 9507.01,
+  "locked_stake": 888.0,
+  "free_cash": 8619.01,
   "scoreboard": {
     "all": {
       "total": 11,
-      "pending": 4,
-      "won": 7,
-      "lost": 0,
-      "settled": 7,
-      "wr": 100.0,
-      "staked": 5842.0,
-      "net": 1102.29,
-      "roi": 18.868366997603562
+      "pending": 1,
+      "won": 8,
+      "lost": 2,
+      "settled": 10,
+      "wr": 80.0,
+      "staked": 8494.0,
+      "net": -492.99,
+      "roi": -5.803979279491406
     },
     "tier1": {
       "total": 6,
-      "pending": 3,
-      "won": 3,
-      "lost": 0,
-      "settled": 3,
-      "wr": 100.0,
-      "staked": 2532.0,
-      "net": 540.0799999999999,
-      "roi": 21.330173775671405
+      "pending": 1,
+      "won": 4,
+      "lost": 1,
+      "settled": 5,
+      "wr": 80.0,
+      "staked": 4308.0,
+      "net": -179.20000000000005,
+      "roi": -4.159702878365832
     },
     "tier2": {
       "total": 3,
-      "pending": 1,
+      "pending": 0,
       "won": 2,
-      "lost": 0,
-      "settled": 2,
-      "wr": 100.0,
-      "staked": 1637.0,
-      "net": 285.91999999999996,
-      "roi": 17.46609651802077
+      "lost": 1,
+      "settled": 3,
+      "wr": 66.66666666666666,
+      "staked": 2513.0,
+      "net": -590.08,
+      "roi": -23.481098288897734
     },
     "tier3": {
       "total": 2,
@@ -50,74 +50,6 @@
     }
   },
   "pending": [
-    {
-      "id": 11,
-      "created_at": "2026-12-23 18:10:00",
-      "match_date": "2026-12-23",
-      "scan_slot": "06:06 PM IST",
-      "slip_title": "\ud83d\udc8e TIER 1 \u2014 ALL 3 (3/3 LOCK) | S4 | Away +2.5 Sets @ 1.25x",
-      "legs": [
-        {
-          "Pick Key": "M6T1|532|Set Handicap | Away +2.5 Sets",
-          "Match ID": 532,
-          "Game ID": "781947949",
-          "Start TS": 1798036080,
-          "Match Date": "2026-12-23",
-          "IST Time": "19:58 IST",
-          "League": "Setka Cup. Moldova",
-          "Match": "Dorin Cojocaru vs Fiodor Ghimp",
-          "Market": "Set Handicap",
-          "Outcome": "Away +2.5 Sets",
-          "Bookie Odds": 1.25,
-          "Fair Odds": 1.176,
-          "EV %": 9.43
-        }
-      ],
-      "combined_odds": 1.25,
-      "stake": 888.0,
-      "v14_prob": 87.54,
-      "v13_prob": 87.54,
-      "v12_prob": 87.54,
-      "v11_prob": 87.54,
-      "v10_prob": 87.54,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
-    {
-      "id": 10,
-      "created_at": "2026-12-23 18:09:58",
-      "match_date": "2026-12-23",
-      "scan_slot": "06:06 PM IST",
-      "slip_title": "\ud83d\udc8e TIER 1 \u2014 ALL 3 (3/3 LOCK) | S1+S6 | Away +1.5 Sets @ 1.19x",
-      "legs": [
-        {
-          "Pick Key": "M6T1|506|Set Handicap | Away +1.5 Sets",
-          "Match ID": 506,
-          "Game ID": "781706490",
-          "Start TS": 1798032600,
-          "Match Date": "2026-12-23",
-          "IST Time": "19:00 IST",
-          "League": "Pro League. Minsk",
-          "Match": "Petr Kernoga vs Sergei Lysakovskii",
-          "Market": "Set Handicap",
-          "Outcome": "Away +1.5 Sets",
-          "Bookie Odds": 1.19,
-          "Fair Odds": 1.125,
-          "EV %": 4.87
-        }
-      ],
-      "combined_odds": 1.19,
-      "stake": 888.0,
-      "v14_prob": 88.13,
-      "v13_prob": 88.13,
-      "v12_prob": 88.13,
-      "v11_prob": 88.13,
-      "v10_prob": 88.13,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
     {
       "id": 9,
       "created_at": "2026-12-23 18:09:54",
@@ -151,6 +83,82 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
+    }
+  ],
+  "history": [
+    {
+      "id": 11,
+      "created_at": "2026-12-23 18:10:00",
+      "match_date": "2026-12-23",
+      "scan_slot": "06:06 PM IST",
+      "slip_title": "\ud83d\udc8e TIER 1 \u2014 ALL 3 (3/3 LOCK) | S4 | Away +2.5 Sets @ 1.25x",
+      "legs": [
+        {
+          "Pick Key": "M6T1|532|Set Handicap | Away +2.5 Sets",
+          "Match ID": 532,
+          "Game ID": "781947949",
+          "Start TS": 1798036080,
+          "Match Date": "2026-12-23",
+          "IST Time": "19:58 IST",
+          "League": "Setka Cup. Moldova",
+          "Match": "Dorin Cojocaru vs Fiodor Ghimp",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.25,
+          "Fair Odds": 1.176,
+          "EV %": 9.43,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "20:00 IST"
+        }
+      ],
+      "combined_odds": 1.25,
+      "stake": 888.0,
+      "v14_prob": 87.54,
+      "v13_prob": 87.54,
+      "v12_prob": 87.54,
+      "v11_prob": 87.54,
+      "v10_prob": 87.54,
+      "result": "Lost",
+      "payout": 0.0,
+      "net_profit": -888.0
+    },
+    {
+      "id": 10,
+      "created_at": "2026-12-23 18:09:58",
+      "match_date": "2026-12-23",
+      "scan_slot": "06:06 PM IST",
+      "slip_title": "\ud83d\udc8e TIER 1 \u2014 ALL 3 (3/3 LOCK) | S1+S6 | Away +1.5 Sets @ 1.19x",
+      "legs": [
+        {
+          "Pick Key": "M6T1|506|Set Handicap | Away +1.5 Sets",
+          "Match ID": 506,
+          "Game ID": "781706490",
+          "Start TS": 1798032600,
+          "Match Date": "2026-12-23",
+          "IST Time": "19:00 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Petr Kernoga vs Sergei Lysakovskii",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 1.19,
+          "Fair Odds": 1.125,
+          "EV %": 4.87,
+          "Actual Score": "2:3",
+          "Leg Result": "Won",
+          "Result Time": "19:00 IST"
+        }
+      ],
+      "combined_odds": 1.19,
+      "stake": 888.0,
+      "v14_prob": 88.13,
+      "v13_prob": 88.13,
+      "v12_prob": 88.13,
+      "v11_prob": 88.13,
+      "v10_prob": 88.13,
+      "result": "Won",
+      "payout": 1056.72,
+      "net_profit": 168.72
     },
     {
       "id": 8,
@@ -172,7 +180,10 @@
           "Outcome": "Home +1.5 Sets",
           "Bookie Odds": 1.16,
           "Fair Odds": 1.16,
-          "EV %": 4.72
+          "EV %": 4.72,
+          "Actual Score": "1:3",
+          "Leg Result": "Lost",
+          "Result Time": "18:30 IST"
         }
       ],
       "combined_odds": 1.16,
@@ -182,12 +193,10 @@
       "v12_prob": 90.28,
       "v11_prob": 90.28,
       "v10_prob": 90.28,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -876.0
+    },
     {
       "id": 7,
       "created_at": "2026-12-23 13:05:46",
