@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-23 11:04 PM IST",
+  "updated_at": "2026-12-23 11:13 PM IST",
   "strategy": "s6_200_260",
   "bankroll": 8619.0,
-  "locked_stake": 250.0,
-  "free_cash": 8369.0,
+  "locked_stake": 750.0,
+  "free_cash": 7869.0,
   "scoreboard": {
     "all": {
-      "total": 1,
-      "pending": 1,
+      "total": 3,
+      "pending": 3,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -17,8 +17,8 @@
       "roi": 0.0
     },
     "today": {
-      "total": 1,
-      "pending": 1,
+      "total": 3,
+      "pending": 3,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -29,6 +29,74 @@
     }
   },
   "pending": [
+    {
+      "id": 4,
+      "created_at": "2026-12-23 23:15:54",
+      "match_date": "2026-12-23",
+      "scan_slot": "11:13 PM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home +1.5 Sets @ 2.02x",
+      "legs": [
+        {
+          "Pick Key": "S6|15|Set Handicap | Home +1.5 Sets",
+          "Match ID": 15,
+          "Game ID": "781707867",
+          "Start TS": 1798049700,
+          "Match Date": "2026-12-23",
+          "IST Time": "23:45 IST",
+          "League": "Pro League",
+          "Match": "Nikolai Izhikov vs Vladimir Eremin",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 2.02,
+          "Fair Odds": 1.84,
+          "EV %": 9.75
+        }
+      ],
+      "combined_odds": 2.02,
+      "stake": 250.0,
+      "v14_prob": 54.33,
+      "v13_prob": 54.33,
+      "v12_prob": 54.33,
+      "v11_prob": 54.33,
+      "v10_prob": 54.33,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-23 23:15:52",
+      "match_date": "2026-12-23",
+      "scan_slot": "11:13 PM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home ML @ 2.5x",
+      "legs": [
+        {
+          "Pick Key": "S6|32|Moneyline | Home ML",
+          "Match ID": 32,
+          "Game ID": "781762933",
+          "Start TS": 1798050600,
+          "Match Date": "2026-12-24",
+          "IST Time": "00:00 IST",
+          "League": "Pro League",
+          "Match": "Mikhail Chernyavskiy vs Andrey Yakovlev",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.5,
+          "Fair Odds": 2.28,
+          "EV %": 9.88
+        }
+      ],
+      "combined_odds": 2.5,
+      "stake": 250.0,
+      "v14_prob": 43.95,
+      "v13_prob": 43.95,
+      "v12_prob": 43.95,
+      "v11_prob": 43.95,
+      "v10_prob": 43.95,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 2,
       "created_at": "2026-12-23 22:51:43",
