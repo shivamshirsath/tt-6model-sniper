@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23 09:51 AM IST",
+  "updated_at": "2026-12-23 11:31 AM IST",
   "bankroll": 10596.9,
-  "locked_stake": 0,
-  "free_cash": 10596.9,
+  "locked_stake": 848.0,
+  "free_cash": 9748.9,
   "scoreboard": {
     "all": {
-      "total": 4,
-      "pending": 0,
+      "total": 5,
+      "pending": 1,
       "won": 4,
       "lost": 0,
       "settled": 4,
@@ -16,8 +16,8 @@
       "roi": 18.242665036674815
     },
     "tier1": {
-      "total": 1,
-      "pending": 0,
+      "total": 2,
+      "pending": 1,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -49,7 +49,42 @@
       "roi": 15.999999999999998
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 5,
+      "created_at": "2026-12-23 11:35:44",
+      "match_date": "2026-12-23",
+      "scan_slot": "11:31 AM IST",
+      "slip_title": "\ud83d\udc8e TIER 1 \u2014 ALL 3 (3/3 LOCK) | S1+S4 | Home +2.5 Sets @ 1.2x",
+      "legs": [
+        {
+          "Pick Key": "M6T1|389|Set Handicap | Home +2.5 Sets",
+          "Match ID": 389,
+          "Game ID": "781698136",
+          "Start TS": 1798009200,
+          "Match Date": "2026-12-23",
+          "IST Time": "12:30 IST",
+          "League": "Pro League",
+          "Match": "Vladimir Tsybulsky vs Nikita Shchavelev",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.2,
+          "Fair Odds": 1.161,
+          "EV %": 4.32
+        }
+      ],
+      "combined_odds": 1.2,
+      "stake": 848.0,
+      "v14_prob": 86.93,
+      "v13_prob": 86.93,
+      "v12_prob": 86.93,
+      "v11_prob": 86.93,
+      "v10_prob": 86.93,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 4,
