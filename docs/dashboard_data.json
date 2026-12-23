@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-23 02:50 PM IST",
-  "bankroll": 10766.5,
-  "locked_stake": 1722.0,
-  "free_cash": 9044.5,
+  "updated_at": "2026-12-23 03:55 PM IST",
+  "bankroll": 10955.92,
+  "locked_stake": 1737.0,
+  "free_cash": 9218.92,
   "scoreboard": {
     "all": {
-      "total": 7,
+      "total": 8,
       "pending": 2,
-      "won": 5,
+      "won": 6,
       "lost": 0,
-      "settled": 5,
+      "settled": 6,
       "wr": 100.0,
-      "staked": 4120.0,
-      "net": 766.5,
-      "roi": 18.604368932038835
+      "staked": 4981.0,
+      "net": 955.92,
+      "roi": 19.191327042762495
     },
     "tier1": {
       "total": 3,
-      "pending": 1,
-      "won": 2,
+      "pending": 0,
+      "won": 3,
       "lost": 0,
-      "settled": 2,
+      "settled": 3,
       "wr": 100.0,
-      "staked": 1671.0,
-      "net": 350.65999999999997,
-      "roi": 20.985038898862953
+      "staked": 2532.0,
+      "net": 540.0799999999999,
+      "roi": 21.330173775671405
     },
     "tier2": {
-      "total": 2,
-      "pending": 0,
+      "total": 3,
+      "pending": 1,
       "won": 2,
       "lost": 0,
       "settled": 2,
@@ -50,6 +50,40 @@
     }
   },
   "pending": [
+    {
+      "id": 8,
+      "created_at": "2026-12-23 15:59:04",
+      "match_date": "2026-12-23",
+      "scan_slot": "03:55 PM IST",
+      "slip_title": "\ud83d\udee1\ufe0f TIER 2 \u2014 ZERO-LOSS (2/3) | S1+S5 | Home +1.5 Sets @ 1.16x",
+      "legs": [
+        {
+          "Pick Key": "M6T2|494|Set Handicap | Home +1.5 Sets",
+          "Match ID": 494,
+          "Game ID": "781699108",
+          "Start TS": 1798030800,
+          "Match Date": "2026-12-23",
+          "IST Time": "18:30 IST",
+          "League": "Pro League",
+          "Match": "Zalimgeri Abanokov vs Sergey Drykin",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 1.16,
+          "Fair Odds": 1.16,
+          "EV %": 4.72
+        }
+      ],
+      "combined_odds": 1.16,
+      "stake": 876.0,
+      "v14_prob": 90.28,
+      "v13_prob": 90.28,
+      "v12_prob": 90.28,
+      "v11_prob": 90.28,
+      "v10_prob": 90.28,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 7,
       "created_at": "2026-12-23 13:05:46",
@@ -83,7 +117,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 6,
       "created_at": "2026-12-23 13:05:45",
@@ -104,7 +140,10 @@
           "Outcome": "Home +1.5 Sets",
           "Bookie Odds": 1.22,
           "Fair Odds": 1.159,
-          "EV %": 9.18
+          "EV %": 9.18,
+          "Actual Score": "3:0",
+          "Leg Result": "Won",
+          "Result Time": "15:00 IST"
         }
       ],
       "combined_odds": 1.22,
@@ -114,12 +153,10 @@
       "v12_prob": 89.49,
       "v11_prob": 89.49,
       "v10_prob": 89.49,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 1050.42,
+      "net_profit": 189.42
+    },
     {
       "id": 5,
       "created_at": "2026-12-23 11:35:44",
