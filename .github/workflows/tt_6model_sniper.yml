@@ -1,4 +1,4 @@
-name: 6-Model 3-Tier TT Sniper
+name: S6 High-Odds TT Sniper (V18+V22+V23)
 
 on:
   schedule:
@@ -14,18 +14,17 @@ on:
           - scan_and_grade
           - grade_only
           - reverify_and_grade
-      tier_mode:
-        description: "Active Tiers"
+      strategy_mode:
+        description: "Odds Strategy"
         type: choice
-        default: "all_3_tiers"
+        default: "s6_200_260"
         options:
-          - all_3_tiers
-          - zero_loss_only
-          - tier1_only
+          - s6_200_260
+          - s3_180_260
       start_bankroll:
         description: "Starting Bankroll (₹)"
         type: string
-        default: "10000"
+        default: "8619"
       lead_mins:
         description: "Buffer before kickoff (mins)"
         type: string
@@ -47,7 +46,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run-6model-sniper:
+  run-s6-sniper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -93,18 +92,18 @@ jobs:
           fi
           playwright install-deps chromium
 
-      - name: Run 6-Model 3-Tier Scan, Auto-Grade & Telegram Alerts
+      - name: Run S6 High-Odds Scan, Auto-Grade & Telegram Alerts
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
-          TIER_MODE: ${{ github.event.inputs.tier_mode || 'all_3_tiers' }}
-          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '10000' }}
+          STRATEGY_MODE: ${{ github.event.inputs.strategy_mode || 's6_200_260' }}
+          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '8619' }}
           LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
           WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
-          MAX_UPWARD_DRIFT: "0.05"
+          MAX_UPWARD_DRIFT: "0.10"
           BASE_URL: ${{ github.event.inputs.base_url || '' }}
-          NOTIFY_IF_EMPTY: "true"
+          NOTIFY_IF_EMPTY: "false"
         run: python run_6model_cloud.py
 
       - name: Show Output Inside GitHub Summary
@@ -118,9 +117,9 @@ jobs:
         run: |
           git config user.name "tt-6model-bot"
           git config user.email "tt-6model-bot@users.noreply.github.com"
-          git add tt_6model_predictions.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_6m.json 2>/dev/null || true
+          git add tt_s6_high_odds.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_s6.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "6-Model 3-Tier update [skip ci]"
+            git commit -m "S6 High-Odds Sniper update [skip ci]"
             git pull --rebase origin HEAD || true
             git push
           fi
