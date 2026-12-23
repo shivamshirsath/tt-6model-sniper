@@ -92,7 +92,7 @@ jobs:
 
       - name: Install Playwright Chromium
         run: |
-          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != 'true' ]; then
             playwright install chromium
           fi
           playwright install-deps chromium
@@ -102,6 +102,7 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
+          CANCEL_SLIP_IDS: ${{ github.event.inputs.cancel_slip_id || '' }}
           STRATEGY_MODE: ${{ github.event.inputs.strategy_mode || 's6_200_260' }}
           START_BANKROLL: ${{ github.event.inputs.start_bankroll || '8619' }}
           LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
