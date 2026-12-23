@@ -11,6 +11,7 @@ Staking & Risk:
 - ₹250 flat while bankroll < ₹10,000
 - 2.5% compounding once bankroll >= ₹10,000
 - Daily Stop-Loss Brake: pauses new picks for the day if today's net <= -₹1,250
+- Phone Cancel Support: set RUN_MODE=cancel_only & CANCEL_SLIP_IDS="1" (or "1,2")
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import html
 import json
 import os
 import re
+import sqlite3
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -829,6 +831,54 @@ def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict) -> str:
     return "\n".join(lines)
 
 
+def _export_reports(date_str: str, slot_str: str, strategy_mode: str, wallet: dict, sb_all: dict, sb_today: dict, pend: list, settled: list):
+    os.makedirs(os.path.dirname(DASHBOARD_JSON_PATH), exist_ok=True)
+    with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump({
+            "updated_at": f"{date_str} {slot_str}",
+            "strategy": strategy_mode,
+            "bankroll": wallet["equity"], "locked_stake": wallet["locked"], "free_cash": wallet["free_cash"],
+            "scoreboard": {"all": sb_all, "today": sb_today},
+            "pending": pend, "history": settled,
+        }, f, indent=2, default=str)
+
+    md = [
+        "# 🎯 S6 High-Odds Sniper Report (V18 + V22 + V23)",
+        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **Free:** `₹{wallet['free_cash']:,.0f}`",
+        "",
+        "| Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        f"| **Today ({date_str})** | {sb_today['total']} | {sb_today['pending']} | {sb_today['won']}W - {sb_today['lost']}L | {sb_today['wr']:.1f}% | ₹{sb_today['net']:+,.0f} | {sb_today['roi']:+.2f}% |",
+        f"| **🏆 Combined Total** | {sb_all['total']} | {sb_all['pending']} | {sb_all['won']}W - {sb_all['lost']}L | {sb_all['wr']:.1f}% | ₹{sb_all['net']:+,.0f} | {sb_all['roi']:+.2f}% |",
+    ]
+    with open(SUMMARY_MD_PATH, "w", encoding="utf-8") as f:
+        f.write("\n".join(md) + "\n")
+
+
+def cancel_slips_by_ids(raw_ids: str) -> list[int]:
+    """Deletes skipped slip IDs (e.g. '1' or '1, 2') directly from tt_s6_high_odds.db."""
+    ids = []
+    for tok in re.split(r"[,\s]+", str(raw_ids or "").strip()):
+        if tok.isdigit():
+            ids.append(int(tok))
+    if not ids:
+        return []
+
+    deleted = []
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        cur = conn.cursor()
+        for sid in sorted(set(ids)):
+            cur.execute("DELETE FROM slips WHERE id = ?", (sid,))
+            if cur.rowcount > 0:
+                deleted.append(sid)
+        conn.commit()
+    finally:
+        conn.close()
+    print(f"[Cancel] Deleted slip IDs: {deleted}")
+    return deleted
+
+
 def main():
     db_mod.init_db()
     run_mode = str(os.getenv("RUN_MODE", "scan_and_grade")).strip().lower()
@@ -845,6 +895,23 @@ def main():
     now_ist = datetime.now(IST)
     date_str = now_ist.strftime("%Y-%m-%d")
     slot_str = now_ist.strftime("%I:%M %p IST")
+
+    # 0. OPTIONAL: CANCEL SKIPPED SLIPS FROM PHONE (GITHUB ACTIONS)
+    cancel_raw = str(os.getenv("CANCEL_SLIP_IDS", "")).strip()
+    cancelled_ids = cancel_slips_by_ids(cancel_raw) if cancel_raw else []
+    if cancelled_ids or run_mode == "cancel_only":
+        sb_all, sb_today, pend, settled = _scoreboards(date_str)
+        wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
+        if cancelled_ids:
+            ids_txt = ", ".join(f"#{x}" for x in cancelled_ids)
+            send_telegram(
+                f"🗑️ <b>Cancelled Skipped Slip(s): {ids_txt}</b> ({slot_str})\n\n"
+                + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
+            )
+        if run_mode == "cancel_only":
+            _export_reports(date_str, slot_str, strategy_mode, wallet, sb_all, sb_today, pend, settled)
+            print("[Done] Cancel-only run complete.")
+            return
 
     open_odds_store = _load_opening_odds()
     fresh_rows = load_and_sync_all_states(base_url)
@@ -932,27 +999,7 @@ def main():
     # 3. EXPORT JSON + MARKDOWN
     sb_all, sb_today, pend, settled = _scoreboards(date_str)
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
-    os.makedirs(os.path.dirname(DASHBOARD_JSON_PATH), exist_ok=True)
-    with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump({
-            "updated_at": f"{date_str} {slot_str}",
-            "strategy": strategy_mode,
-            "bankroll": wallet["equity"], "locked_stake": wallet["locked"], "free_cash": wallet["free_cash"],
-            "scoreboard": {"all": sb_all, "today": sb_today},
-            "pending": pend, "history": settled,
-        }, f, indent=2, default=str)
-
-    md = [
-        "# 🎯 S6 High-Odds Sniper Report (V18 + V22 + V23)",
-        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **Free:** `₹{wallet['free_cash']:,.0f}`",
-        "",
-        "| Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-        f"| **Today ({date_str})** | {sb_today['total']} | {sb_today['pending']} | {sb_today['won']}W - {sb_today['lost']}L | {sb_today['wr']:.1f}% | ₹{sb_today['net']:+,.0f} | {sb_today['roi']:+.2f}% |",
-        f"| **🏆 Combined Total** | {sb_all['total']} | {sb_all['pending']} | {sb_all['won']}W - {sb_all['lost']}L | {sb_all['wr']:.1f}% | ₹{sb_all['net']:+,.0f} | {sb_all['roi']:+.2f}% |",
-    ]
-    with open(SUMMARY_MD_PATH, "w", encoding="utf-8") as f:
-        f.write("\n".join(md) + "\n")
+    _export_reports(date_str, slot_str, strategy_mode, wallet, sb_all, sb_today, pend, settled)
     print(f"[Done] Wrote {SUMMARY_MD_PATH} & {DASHBOARD_JSON_PATH}")
 
 
