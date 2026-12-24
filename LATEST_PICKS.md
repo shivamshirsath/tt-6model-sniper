@@ -1,5 +1,5 @@
-# 🎯 L3 High-Odds Sniper Report (V23 + V19 + V12)
-**Last Run:** `2026-12-24 05:57 PM IST` | **Bankroll:** `₹8,619` | **Free:** `₹8,119`
+# 🎯 Option B Sniper Report (V10 + V12 + V16 + V23)
+**Last Run:** `2026-12-24 06:53 PM IST` | **Bankroll:** `₹4,000` | **Free:** `₹3,600`
 
 | Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |
 |---|---:|---:|---:|---:|---:|---:|
