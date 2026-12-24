@@ -104,7 +104,7 @@ jobs:
           START_BANKROLL: ${{ github.event.inputs.start_bankroll || '4000' }}
           LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
           WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
-          MAX_UPWARD_DRIFT: "0.10"
+          MAX_UPWARD_DRIFT: "0.00"
           BASE_URL: ${{ github.event.inputs.base_url || '' }}
           NOTIFY_IF_EMPTY: "false"
         run: python run_6model_cloud.py
