@@ -7933,6 +7933,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 782266860,1798140300,Setka Cup. Seoul,5,Konstantin Grinenko,Sergey Khandetsky,3,1,68.0
 782267163,1798140300,Masters. Russia,7,Denis Oleinikov,Nikita Moskovkin,4,2,126.0
 782267253,1798140540,Masters. Russia,7,Denis Vakalov,Viktor Lyashenko,4,0,88.0
+782266307,1798140600,Pro League,5,Sergey Martyukhin,Buyanto Andreev,3,0,62.0
 782266311,1798140600,Pro League,5,Alexander Kuzmin,Vasily Yugov,3,1,74.0
 782266314,1798140600,Pro League. Minsk,5,Ilya Kurilchik,Evgeny Kuznetsov,3,1,81.0
 782266317,1798140600,Pro League,5,Artem Suntsov,Aleksei Naumov,3,2,94.0
@@ -7949,11 +7950,31 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 782268281,1798140900,Setka Cup. America,5,Maxim Mrykh,Vsevolod Lytvyn,1,3,79.0
 782268283,1798140900,Setka Cup. Beijing,5,Vladimir Kuzmych,Avraham Nazrin,2,3,103.0
 782267943,1798141200,Masters. Belarus,7,Ivan Saponenko,Pavel Skrobot,0,4,76.0
+782268257,1798141200,CTT 21. World Championship,7,Tomokazu Harimoto,Simon Gauzy,2,4,104.0
 782268739,1798141380,Masters. Russia,7,Aisen Stepanov,Timofey Metalnikov,4,1,99.0
 782269147,1798141500,Masters. China,7,Xu Bin Hao,Li Shuang,4,2,116.0
 782270356,1798141800,Setka Cup. Rio,5,Dumitru Butnaru,Yurii Sarapanovschi,3,1,69.0
 782270677,1798142040,Masters. Belarus,7,Ilya Samsonov,Artem Poduporin,0,4,77.0
 782271038,1798142100,Setka Cup. Seoul,5,Aleksandr Melashenko,Vadym Slabyshev,1,3,64.0
+782270380,1798142400,Pro League,5,Dmitry Tikhnenko,Evgeniy Ilyukhin,3,1,77.0
+782271358,1798142400,Pro League. Minsk,5,Dmitry Kulesha,Evgeny Kuznetsov,2,3,84.0
 782271613,1798142400,Pro League. Czech Republic,5,Jan Cernik,Erik Mares,0,3,73.0
 782271616,1798142400,Pro League. Czech Republic,5,Filip Zurek,Roman Guliak,0,3,43.0
 782271619,1798142400,Pro League. Czech Republic,5,Jiri Zuzanek,Richard Krejci,0,3,51.0
+782271622,1798142400,Pro League. Czech Republic,5,Dalimil Machander,Lukas Martinak,2,3,85.0
+782271625,1798142400,Pro League. Czech Republic,5,Michal Regner,Martin Sychra,1,3,72.0
+782271708,1798142400,Pro League,5,Vasily Yugov,Konstantin Barchukov,2,3,92.0
+782271713,1798142400,Masters. Belarus,7,Aleksandr Shchadko,Matvey Kuryanovich,0,4,80.0
+782273352,1798142400,Pro League,5,Denis Komarov,Yuri Nozdrunov,1,3,94.0
+782271764,1798142460,Masters. Russia,7,Vyacheslav Fedko,Denis Vakalov,4,3,123.0
+782271799,1798142580,Masters. Belarus,7,Dmitriy Rudov,Ruslan Romanovsky,4,0,72.0
+782271849,1798142700,Masters. Russia,7,Evgeny Toropov,Nikita Moskovkin,3,4,122.0
+782272319,1798142700,Masters. Belarus,7,Pavel Skrobot,Andrey Nikonchuk,2,4,109.0
+782272765,1798142700,Setka Cup. Tokyo,5,Anton Yakovenko,Denis Boltenkov,3,1,80.0
+782272768,1798142700,Setka Cup. Beijing,5,Alexei Rodin,Alexander Pogonov,0,3,55.0
+782272801,1798142700,Setka Cup. America,5,Andrei Derevyanko,Vladimir Sawolyuk,3,1,74.0
+782273761,1798143000,Setka Cup. Mexico,5,Stanislav Casapciuc,Cristian Bambuleac,3,2,86.0
+782272857,1798143300,Pro League,5,Alexander Ivanov,Andrey Prokhorov,0,3,61.0
+782274574,1798143300,Setka Cup. Rio,5,Mihail Copusciu,Yuriy Efros,3,0,54.0
+782276160,1798143900,Setka Cup. Seoul,5,Yan Krol,Konstantin Grinenko,3,1,67.0
+782276587,1798144200,Pro League. Czech Republic,5,Daniel Priesol,Tomas Milkov,0,3,55.0
