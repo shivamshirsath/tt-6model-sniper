@@ -1,0 +1,731 @@
+"""
+V20 Apex Super-Engine (235 Features | 10 Orthogonal Model Families | 5-Fold OOF Context-Aware Stacker).
+
+Run from D:\tt_engine>:
+    python train_v20_tt.py
+
+Saves to:
+    models/v20_tt_master.joblib
+    models/v20_tt_report.json
+"""
+from __future__ import annotations
+
+import copy
+import json
+import math
+import os
+import warnings
+from datetime import datetime, timezone
+
+import joblib
+import lightgbm as lgb
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from catboost import CatBoostClassifier, CatBoostRegressor
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
+from sklearn.model_selection import KFold
+from sklearn.preprocessing import QuantileTransformer
+
+from features_tt_v20 import (
+    SCORELINE_TO_IDX,
+    TT_FEATURES_V20,
+    build_tt_features_v20,
+    load_banned_leagues,
+    load_tt_dataset,
+    mirror_features_v20,
+)
+
+warnings.filterwarnings("ignore")
+os.makedirs("models", exist_ok=True)
+
+try:
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
+    from torch.utils.data import DataLoader, TensorDataset
+    HAS_TORCH = True
+except ImportError:
+    HAS_TORCH = False
+
+CANONICAL_TARGETS = ["ML", "+1.5 Sets", "+2.5 Sets", "Over 3.5 Sets"]
+SCORELINE_MAP = {
+    "ML": [0, 1, 2],
+    "+1.5 Sets": [0, 1, 2, 3],
+    "+2.5 Sets": [0, 1, 2, 3, 4],
+    "Over 3.5 Sets": [1, 2, 3, 4],
+}
+CTX_COLS = ["rd_sum", "abs_elo_slow_diff", "abs_set_elo_diff", "g2_vol_sum", "vol_sum", "h2h_log_meetings"]
+CTX_IDX = [TT_FEATURES_V20.index(c) for c in CTX_COLS]
+
+
+def time_split_4way(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    ts = np.sort(df["Timestamp"].unique())
+    t1, t2, t3 = ts[int(len(ts) * 0.60)], ts[int(len(ts) * 0.70)], ts[int(len(ts) * 0.85)]
+    masks = [
+        df["Timestamp"] < t1,
+        (df["Timestamp"] >= t1) & (df["Timestamp"] < t2),
+        (df["Timestamp"] >= t2) & (df["Timestamp"] < t3),
+        df["Timestamp"] >= t3,
+    ]
+    return {n: df.loc[m].copy().reset_index(drop=True) for n, m in zip(["fit", "es", "cal", "test"], masks)}
+
+
+def bo5_markov_canonical(p_set: np.ndarray) -> dict[str, np.ndarray]:
+    p = np.clip(p_set, 0.04, 0.96)
+    q = 1.0 - p
+    return {
+        "ML": (p ** 3) * (1.0 + 3.0 * q + 6.0 * (q ** 2)),
+        "+1.5 Sets": 1.0 - (q ** 3) * (1.0 + 3.0 * p),
+        "+2.5 Sets": 1.0 - (q ** 3),
+        "Over 3.5 Sets": 1.0 - (p ** 3) - (q ** 3),
+    }
+
+
+def _meta_features(prob_mat: np.ndarray, X_ctx: np.ndarray) -> np.ndarray:
+    p = np.clip(prob_mat, 1e-4, 1.0 - 1e-4)
+    logits = np.log(p / (1.0 - p))
+    p_std = np.std(p, axis=1, keepdims=True)
+    p_rng = (np.max(p, axis=1, keepdims=True) - np.min(p, axis=1, keepdims=True))
+    p_mean = np.mean(p, axis=1, keepdims=True)
+    return np.hstack([np.log(p), -np.log(1.0 - p), logits, p_mean, p_std, p_rng, X_ctx])
+
+
+def expected_calibration_error(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 12) -> float:
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    ece, n = 0.0, len(y_true)
+    for lo, hi in zip(bins[:-1], bins[1:]):
+        m = (y_prob >= lo) & (y_prob < hi if hi < 1.0 else y_prob <= hi)
+        cnt = int(m.sum())
+        if cnt > 0:
+            ece += (cnt / n) * abs(float(y_true[m].mean()) - float(y_prob[m].mean()))
+    return ece
+
+
+if HAS_TORCH:
+    class _PeriodicEmbeddings(nn.Module):
+        def __init__(self, n_num: int, n_freq: int = 4, out_dim: int = 224):
+            super().__init__()
+            self.freqs = nn.Parameter(torch.randn(n_num, n_freq) * 0.2)
+            self.proj = nn.Linear(n_num * n_freq * 2, out_dim)
+            self.norm = nn.LayerNorm(out_dim)
+
+        def forward(self, x):
+            v = 2.0 * math.pi * x.unsqueeze(-1) * self.freqs.unsqueeze(0)
+            emb = torch.cat([torch.sin(v), torch.cos(v)], dim=-1).flatten(1)
+            return self.norm(F.silu(self.proj(emb)))
+
+    class _CrossLayerV2(nn.Module):
+        def __init__(self, dim: int):
+            super().__init__()
+            self.linear = nn.Linear(dim, dim)
+            self.norm = nn.LayerNorm(dim)
+
+        def forward(self, x0, xl):
+            return self.norm(x0 * self.linear(xl) + xl)
+
+    class _ResBlock(nn.Module):
+        def __init__(self, dim: int, dropout: float = 0.25):
+            super().__init__()
+            self.block = nn.Sequential(
+                nn.LayerNorm(dim), nn.Linear(dim, dim), nn.SiLU(), nn.Dropout(dropout),
+                nn.Linear(dim, dim), nn.Dropout(dropout * 0.6),
+            )
+
+        def forward(self, x):
+            return x + self.block(x)
+
+    class PeriodicDCNResNetV20(nn.Module):
+        def __init__(self, n_num: int, n_lg: int, n_grp: int, hidden: int = 384):
+            super().__init__()
+            self.periodic = _PeriodicEmbeddings(n_num, n_freq=4, out_dim=224)
+            self.lg_emb = nn.Embedding(n_lg, 16)
+            self.grp_emb = nn.Embedding(n_grp, 8)
+            in_dim = n_num + 224 + 24
+            self.in_norm = nn.LayerNorm(in_dim)
+            self.c1 = _CrossLayerV2(in_dim)
+            self.c2 = _CrossLayerV2(in_dim)
+            self.res_in = nn.Sequential(
+                nn.Linear(in_dim, hidden), nn.LayerNorm(hidden), nn.SiLU(), nn.Dropout(0.22)
+            )
+            self.r1 = _ResBlock(hidden, dropout=0.25)
+            self.r2 = _ResBlock(hidden, dropout=0.25)
+            self.r3 = _ResBlock(hidden, dropout=0.20)
+            self.head = nn.Sequential(nn.LayerNorm(in_dim + hidden), nn.Linear(in_dim + hidden, 11))
+
+        def forward(self, x_num, x_lg, x_grp):
+            xp = self.periodic(x_num)
+            x0 = self.in_norm(torch.cat([x_num, xp, self.lg_emb(x_lg), self.grp_emb(x_grp)], dim=1))
+            xc = self.c2(x0, self.c1(x0, x0))
+            xr = self.r3(self.r2(self.r1(self.res_in(x0))))
+            return self.head(torch.cat([xc, xr], dim=1))
+
+
+def _nn_predict(model, X_q: np.ndarray, lg: np.ndarray, grp: np.ndarray, device):
+    dl = DataLoader(
+        TensorDataset(
+            torch.from_numpy(X_q.astype(np.float32)),
+            torch.from_numpy(lg.astype(np.int64)),
+            torch.from_numpy(grp.astype(np.int64)),
+        ),
+        batch_size=4096, shuffle=False,
+    )
+    bin_list, sc_list, sp_list = [], [], []
+    model.eval()
+    with torch.no_grad():
+        for xb, lb, gb in dl:
+            out = model(xb.to(device), lb.to(device), gb.to(device))
+            bin_list.append(torch.sigmoid(out[:, :4]).cpu().numpy())
+            sc_list.append(torch.softmax(out[:, 4:10], dim=1).cpu().numpy())
+            sp_list.append(torch.sigmoid(out[:, 10]).cpu().numpy())
+    return np.vstack(bin_list), np.vstack(sc_list), np.concatenate(sp_list)
+
+
+def train_periodic_nn_v20(
+    X_fit_q, lg_fit, grp_fit, y_bin_fit, y_sc_fit, y_sp_fit, w_fit,
+    X_es_q, lg_es, grp_es, y_bin_es, y_sc_es,
+    n_lg: int, n_grp: int,
+):
+    if not HAS_TORCH:
+        print("   PyTorch not installed; skipping PeriodicDCNResNetV20.")
+        return None, None
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"   Training PyTorch Periodic-DCN-ResNet V20 (Top-2 SWA) on [{device}]...")
+    torch.manual_seed(2030)
+    np.random.seed(2030)
+
+    model = PeriodicDCNResNetV20(X_fit_q.shape[1], n_lg, n_grp, hidden=384).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=1.1e-3, weight_decay=5e-4)
+    epochs = 22
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=1e-5)
+
+    dl_fit = DataLoader(
+        TensorDataset(
+            torch.from_numpy(X_fit_q.astype(np.float32)),
+            torch.from_numpy(lg_fit.astype(np.int64)),
+            torch.from_numpy(grp_fit.astype(np.int64)),
+            torch.from_numpy(y_bin_fit.astype(np.float32)),
+            torch.from_numpy(y_sc_fit.astype(np.int64)),
+            torch.from_numpy(y_sp_fit.astype(np.float32)),
+            torch.from_numpy(w_fit.astype(np.float32)),
+        ),
+        batch_size=2048, shuffle=True,
+    )
+    dl_es = DataLoader(
+        TensorDataset(
+            torch.from_numpy(X_es_q.astype(np.float32)),
+            torch.from_numpy(lg_es.astype(np.int64)),
+            torch.from_numpy(grp_es.astype(np.int64)),
+            torch.from_numpy(y_bin_es.astype(np.float32)),
+            torch.from_numpy(y_sc_es.astype(np.int64)),
+        ),
+        batch_size=4096, shuffle=False,
+    )
+
+    top_states = []  # list of (loss, state_dict)
+    best_loss, bad = float("inf"), 0
+    for ep in range(1, epochs + 1):
+        model.train()
+        for xb, lb, gb, yb, ysc, ysp, wb in dl_fit:
+            xb, lb, gb = xb.to(device), lb.to(device), gb.to(device)
+            yb, ysc, ysp, wb = yb.to(device), ysc.to(device), ysp.to(device), wb.to(device)
+            opt.zero_grad(set_to_none=True)
+            out = model(xb, lb, gb)
+            l_bin = F.binary_cross_entropy_with_logits(out[:, :4], yb, reduction="none").mean(dim=1)
+            l_sc = F.cross_entropy(out[:, 4:10], ysc, reduction="none", label_smoothing=0.01)
+            l_sp = F.binary_cross_entropy_with_logits(out[:, 10], ysp, reduction="none")
+            loss = ((l_bin + 0.35 * l_sc + 1.25 * l_sp) * wb).mean()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+            opt.step()
+        sched.step()
+
+        model.eval()
+        es_losses = []
+        with torch.no_grad():
+            for xb, lb, gb, yb, ysc in dl_es:
+                out = model(xb.to(device), lb.to(device), gb.to(device))
+                es_losses.append(F.binary_cross_entropy_with_logits(out[:, :4], yb.to(device)).item())
+        vl = float(np.mean(es_losses))
+        st_cpu = copy.deepcopy({k: v.cpu() for k, v in model.state_dict().items()})
+        top_states.append((vl, st_cpu))
+        top_states.sort(key=lambda x: x[0])
+        top_states = top_states[:2]
+
+        if vl < best_loss - 1e-5:
+            best_loss = vl
+            bad = 0
+        else:
+            bad += 1
+            if bad >= 4:
+                print(f"      Early stopped at epoch {ep} | Best ES Binary Loss: {best_loss:.5f}")
+                break
+
+    # Average top-2 checkpoints (SWA-style smoothing)
+    if len(top_states) == 2:
+        avg_state = {k: 0.5 * (top_states[0][1][k] + top_states[1][1][k]) for k in top_states[0][1]}
+    else:
+        avg_state = top_states[0][1]
+
+    model.load_state_dict({k: v.to(device) for k, v in avg_state.items()})
+    nn_art = {"state_dict": avg_state, "n_num": X_fit_q.shape[1], "n_lg": n_lg, "n_grp": n_grp}
+    return model, nn_art
+
+
+def _build_tree_frames(X_num: np.ndarray, lg: np.ndarray, grp: np.ndarray, n_lg: int, n_grp: int):
+    X_tree = pd.DataFrame(X_num, columns=TT_FEATURES_V20)
+    X_tree["league_id"] = lg.astype(np.int32)
+    X_tree["group_id"] = grp.astype(np.int32)
+    X_xgb = X_tree.copy()
+    X_xgb["league_id"] = pd.Categorical(X_xgb["league_id"], categories=list(range(n_lg)))
+    X_xgb["group_id"] = pd.Categorical(X_xgb["group_id"], categories=list(range(n_grp)))
+    return X_tree, X_xgb
+
+
+def _canonical_raw_preds_v20(art: dict, X_num: np.ndarray, lg: np.ndarray, grp: np.ndarray, nn_model=None, device=None):
+    X_tree, X_xgb = _build_tree_frames(X_num, lg, grp, art["n_lg"], art["n_grp"])
+    X_q = art["qt"].transform(X_num).astype(np.float32)
+    X_ctx = X_q[:, CTX_IDX]
+
+    if nn_model is not None:
+        nn_bin, nn_sc, nn_sp = _nn_predict(nn_model, X_q, lg, grp, device)
+    else:
+        n = len(X_num)
+        nn_bin = np.full((n, 4), 0.5, dtype=np.float32)
+        nn_sc = np.full((n, 6), 1.0 / 6.0, dtype=np.float32)
+        nn_sp = np.full(n, 0.5, dtype=np.float32)
+
+    sc_lgb = art["sc_engine"]["lgb"].predict_proba(X_tree)
+    sc_cat = art["sc_engine"]["cat"].predict_proba(X_tree)
+    sc_xgb = art["sc_engine"]["xgb"].predict_proba(X_xgb)
+
+    sp_eng = art["sp_engine"]
+    sp_cols = [
+        np.clip(sp_eng["lgb"].predict(X_tree), 0.04, 0.96),
+        np.clip(sp_eng["cat"].predict(X_tree), 0.04, 0.96),
+        np.clip(sp_eng["xgb"].predict(X_xgb), 0.04, 0.96),
+    ]
+    if nn_model is not None:
+        sp_cols.append(np.clip(nn_sp, 0.04, 0.96))
+    p_set = np.clip(sp_eng["blender"].predict(np.column_stack(sp_cols)), 0.04, 0.96)
+    mk_map = bo5_markov_canonical(p_set)
+
+    probs, stds = {}, {}
+    for idx, t_name in enumerate(CANONICAL_TARGETS):
+        b = art["markets"][t_name]
+        p_lgb = b["lgb"].predict_proba(X_tree)[:, 1]
+        p_et = b["lgb_et"].predict_proba(X_tree)[:, 1]
+        p_cat = b["cat"].predict_proba(X_tree)[:, 1]
+        p_xgb = b["xgb"].predict_proba(X_xgb)[:, 1]
+        p_lr = b["lr"].predict_proba(X_q)[:, 1]
+        p_mk = mk_map[t_name]
+        p_sc_lgb = sc_lgb[:, SCORELINE_MAP[t_name]].sum(axis=1)
+        p_sc_cat = sc_cat[:, SCORELINE_MAP[t_name]].sum(axis=1)
+        p_sc_xgb = sc_xgb[:, SCORELINE_MAP[t_name]].sum(axis=1)
+
+        if nn_model is not None:
+            p_nn_b = nn_bin[:, idx]
+            p_nn_s = nn_sc[:, SCORELINE_MAP[t_name]].sum(axis=1)
+            stack = np.column_stack([p_lgb, p_et, p_cat, p_xgb, p_sc_lgb, p_sc_cat, p_sc_xgb, p_nn_b, p_nn_s, p_lr, p_mk])
+            std_arr = np.std(np.column_stack([p_lgb, p_et, p_cat, p_xgb, p_sc_lgb, p_sc_cat, p_sc_xgb, p_nn_b, p_mk]), axis=1)
+        else:
+            stack = np.column_stack([p_lgb, p_et, p_cat, p_xgb, p_sc_lgb, p_sc_cat, p_sc_xgb, p_lr, p_mk])
+            std_arr = np.std(np.column_stack([p_lgb, p_et, p_cat, p_xgb, p_sc_lgb, p_sc_cat, p_sc_xgb, p_mk]), axis=1)
+
+        mf = _meta_features(stack, X_ctx)
+        w = b["meta_weights"]
+        p_m1 = b["meta_lr"].predict_proba(mf)[:, 1]
+        p_m2 = b["meta_lgb"].predict_proba(mf)[:, 1]
+        p_m3 = b["meta_cat"].predict_proba(mf)[:, 1]
+        probs[t_name] = w[0] * p_m1 + w[1] * p_m2 + w[2] * p_m3
+        stds[t_name] = std_arr
+    return probs, stds
+
+
+def predict_v20_dataframe(art: dict, df: pd.DataFrame):
+    X_num = np.nan_to_num(df[TT_FEATURES_V20].values.astype(np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+    lg = df["League"].map(art["lg_vocab"]).fillna(0).astype(np.int64).values
+    grp = df["LeagueGroup"].map(art["grp_vocab"]).fillna(0).astype(np.int64).values
+
+    nn_model, device = None, None
+    if HAS_TORCH and art.get("nn_art") is not None:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        na = art["nn_art"]
+        nn_model = PeriodicDCNResNetV20(na["n_num"], na["n_lg"], na["n_grp"], hidden=384).to(device)
+        nn_model.load_state_dict({k: v.to(device) for k, v in na["state_dict"].items()})
+        nn_model.eval()
+
+    p_dir, s_dir = _canonical_raw_preds_v20(art, X_num, lg, grp, nn_model, device)
+    p_swp, s_swp = _canonical_raw_preds_v20(art, mirror_features_v20(X_num), lg, grp, nn_model, device)
+
+    h_ml = 0.5 * (p_dir["ML"] + (1.0 - p_swp["ML"]))
+    a_ml = 1.0 - h_ml
+    h_p15 = np.maximum(p_dir["+1.5 Sets"], h_ml)
+    a_p15 = np.maximum(p_swp["+1.5 Sets"], a_ml)
+    h_m15, a_m15 = 1.0 - a_p15, 1.0 - h_p15
+    h_p25 = np.maximum(p_dir["+2.5 Sets"], h_p15)
+    a_p25 = np.maximum(p_swp["+2.5 Sets"], a_p15)
+    ov35 = 0.5 * (p_dir["Over 3.5 Sets"] + p_swp["Over 3.5 Sets"])
+    un35 = 1.0 - ov35
+
+    probs_out = {
+        "Home ML": h_ml, "Away ML": a_ml,
+        "Home -1.5 Sets": h_m15, "Away -1.5 Sets": a_m15,
+        "Home +1.5 Sets": h_p15, "Away +1.5 Sets": a_p15,
+        "Home +2.5 Sets": h_p25, "Away +2.5 Sets": a_p25,
+        "Over 3.5 Sets": ov35, "Under 3.5 Sets": un35,
+    }
+    ml_std = 0.5 * (s_dir["ML"] + s_swp["ML"])
+    ov_std = 0.5 * (s_dir["Over 3.5 Sets"] + s_swp["Over 3.5 Sets"])
+    stds_out = {
+        "Home ML": ml_std, "Away ML": ml_std,
+        "Home -1.5 Sets": s_swp["+1.5 Sets"], "Away -1.5 Sets": s_dir["+1.5 Sets"],
+        "Home +1.5 Sets": s_dir["+1.5 Sets"], "Away +1.5 Sets": s_swp["+1.5 Sets"],
+        "Home +2.5 Sets": s_dir["+2.5 Sets"], "Away +2.5 Sets": s_swp["+2.5 Sets"],
+        "Over 3.5 Sets": ov_std, "Under 3.5 Sets": ov_std,
+    }
+    return probs_out, stds_out
+
+
+def _extract_canonical_targets(df: pd.DataFrame):
+    hs, as_ = df["HomeSets"].values.astype(int), df["AwaySets"].values.astype(int)
+    y_bin = np.column_stack([
+        (hs > as_).astype(np.float32),
+        ((hs - as_) >= -1).astype(np.float32),
+        ((hs - as_) >= -2).astype(np.float32),
+        ((hs + as_) >= 4).astype(np.float32),
+    ])
+    y_sc = np.array([SCORELINE_TO_IDX[(int(h), int(a))] for h, a in zip(hs, as_)], dtype=np.int64)
+    y_sp = (hs / np.maximum(hs + as_, 1)).astype(np.float32)
+    return y_bin, y_sc, y_sp
+
+
+def _mirror_targets(y_bin, y_sc, y_sp, df):
+    hs, as_ = df["HomeSets"].values.astype(int), df["AwaySets"].values.astype(int)
+    y_bin_m = np.column_stack([
+        (as_ > hs).astype(np.float32),
+        ((as_ - hs) >= -1).astype(np.float32),
+        ((as_ - hs) >= -2).astype(np.float32),
+        ((hs + as_) >= 4).astype(np.float32),
+    ])
+    return y_bin_m, 5 - y_sc, 1.0 - y_sp
+
+
+def _fit_oof_meta_stacker(mf_cal: np.ndarray, y_c: np.ndarray, seed: int):
+    """5-fold OOF blending to find optimal non-overfitting weights across LR, LGB, and CatBoost."""
+    kf = KFold(n_splits=5, shuffle=True, random_state=seed)
+    oof1 = np.zeros(len(y_c), dtype=np.float64)
+    oof2 = np.zeros(len(y_c), dtype=np.float64)
+    oof3 = np.zeros(len(y_c), dtype=np.float64)
+
+    for tr_i, va_i in kf.split(mf_cal):
+        m1 = LogisticRegression(C=0.20, max_iter=400).fit(mf_cal[tr_i], y_c[tr_i])
+        m2 = lgb.LGBMClassifier(
+            n_estimators=140, learning_rate=0.03, num_leaves=7, max_depth=3,
+            min_child_samples=300, subsample=0.8, colsample_bytree=0.8,
+            reg_lambda=50.0, random_state=seed, verbose=-1, n_jobs=-1
+        ).fit(mf_cal[tr_i], y_c[tr_i])
+        m3 = CatBoostClassifier(
+            iterations=220, learning_rate=0.03, depth=3, l2_leaf_reg=35.0,
+            random_seed=seed, verbose=0, thread_count=-1
+        ).fit(mf_cal[tr_i], y_c[tr_i])
+        oof1[va_i] = m1.predict_proba(mf_cal[va_i])[:, 1]
+        oof2[va_i] = m2.predict_proba(mf_cal[va_i])[:, 1]
+        oof3[va_i] = m3.predict_proba(mf_cal[va_i])[:, 1]
+
+    best_w, best_ll = (0.4, 0.3, 0.3), 1e9
+    for w1 in np.linspace(0.1, 0.8, 15):
+        for w2 in np.linspace(0.0, 0.9 - w1, 15):
+            w3 = max(0.0, 1.0 - w1 - w2)
+            p_b = np.clip(w1 * oof1 + w2 * oof2 + w3 * oof3, 1e-6, 1.0 - 1e-6)
+            ll = float(log_loss(y_c, p_b))
+            if ll < best_ll:
+                best_ll, best_w = ll, (round(float(w1), 3), round(float(w2), 3), round(float(w3), 3))
+
+    meta_lr = LogisticRegression(C=0.20, max_iter=400).fit(mf_cal, y_c)
+    meta_lgb = lgb.LGBMClassifier(
+        n_estimators=140, learning_rate=0.03, num_leaves=7, max_depth=3,
+        min_child_samples=300, subsample=0.8, colsample_bytree=0.8,
+        reg_lambda=50.0, random_state=seed, verbose=-1, n_jobs=-1
+    ).fit(mf_cal, y_c)
+    meta_cat = CatBoostClassifier(
+        iterations=220, learning_rate=0.03, depth=3, l2_leaf_reg=35.0,
+        random_seed=seed, verbose=0, thread_count=-1
+    ).fit(mf_cal, y_c)
+    return meta_lr, meta_lgb, meta_cat, best_w
+
+
+def main():
+    print("=" * 104)
+    print("V20 APEX SUPER-ENGINE | 235 Features | 10 Orthogonal Families | 5-Fold OOF Context Stacker")
+    print("=" * 104)
+
+    banned = load_banned_leagues()
+    raw = load_tt_dataset(banned_leagues=banned)
+    print(f"1. Loaded {len(raw):,} raw matches | Building zero-leakage V20 features (235 num + 2 cat)...")
+    full_df = build_tt_features_v20(raw, min_player_games=8)
+
+    df = full_df[full_df["BestOf"].eq(5)].copy().reset_index(drop=True)
+    parts = time_split_4way(df)
+    fit_df, es_df, cal_df, te_df = parts["fit"], parts["es"], parts["cal"], parts["test"]
+    print(f"   Bo5 Rows: {len(df):,} | Fit: {len(fit_df):,} (x2={len(fit_df)*2:,}) | ES: {len(es_df):,} | Cal: {len(cal_df):,} | TEST: {len(te_df):,}")
+
+    lg_counts = fit_df["League"].value_counts()
+    lg_vocab = {lg: idx + 1 for idx, lg in enumerate(lg_counts[lg_counts >= 100].index)}
+    grp_counts = fit_df["LeagueGroup"].value_counts()
+    grp_vocab = {g: idx + 1 for idx, g in enumerate(grp_counts[grp_counts >= 100].index)}
+    n_lg, n_grp = len(lg_vocab) + 1, len(grp_vocab) + 1
+
+    def _split_arrays(d):
+        X = np.nan_to_num(d[TT_FEATURES_V20].values.astype(np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+        lg = d["League"].map(lg_vocab).fillna(0).astype(np.int64).values
+        grp = d["LeagueGroup"].map(grp_vocab).fillna(0).astype(np.int64).values
+        yb, ysc, ysp = _extract_canonical_targets(d)
+        return X, lg, grp, yb, ysc, ysp
+
+    X_fit0, lg_fit0, grp_fit0, yb_fit0, ysc_fit0, ysp_fit0 = _split_arrays(fit_df)
+    X_es0, lg_es0, grp_es0, yb_es0, ysc_es0, ysp_es0 = _split_arrays(es_df)
+    X_cal0, lg_cal0, grp_cal0, yb_cal0, ysc_cal0, ysp_cal0 = _split_arrays(cal_df)
+
+    yb_fit_m, ysc_fit_m, ysp_fit_m = _mirror_targets(yb_fit0, ysc_fit0, ysp_fit0, fit_df)
+    X_fit = np.vstack([X_fit0, mirror_features_v20(X_fit0)])
+    lg_fit, grp_fit = np.concatenate([lg_fit0, lg_fit0]), np.concatenate([grp_fit0, grp_fit0])
+    yb_fit = np.vstack([yb_fit0, yb_fit_m])
+    ysc_fit, ysp_fit = np.concatenate([ysc_fit0, ysc_fit_m]), np.concatenate([ysp_fit0, ysp_fit_m])
+
+    w_base = np.exp(np.linspace(-0.85, 0.0, len(fit_df))).astype(np.float32)
+    w_fit = np.concatenate([w_base, w_base])
+    sets_base = (fit_df["HomeSets"].values + fit_df["AwaySets"].values).astype(np.float32)
+    w_fit_sets = w_fit * np.concatenate([sets_base, sets_base])
+
+    yb_cal_m, _, ysp_cal_m = _mirror_targets(yb_cal0, ysc_cal0, ysp_cal0, cal_df)
+    X_cal = np.vstack([X_cal0, mirror_features_v20(X_cal0)])
+    lg_cal, grp_cal = np.concatenate([lg_cal0, lg_cal0]), np.concatenate([grp_cal0, grp_cal0])
+    yb_cal, ysp_cal = np.vstack([yb_cal0, yb_cal_m]), np.concatenate([ysp_cal0, ysp_cal_m])
+
+    qt = QuantileTransformer(n_quantiles=1000, output_distribution="normal", random_state=2030)
+    X_fit_q = qt.fit_transform(X_fit).astype(np.float32)
+    X_es_q = qt.transform(X_es0).astype(np.float32)
+    X_cal_q = qt.transform(X_cal).astype(np.float32)
+    X_cal_ctx = X_cal_q[:, CTX_IDX]
+
+    X_fit_tree, X_fit_xgb = _build_tree_frames(X_fit, lg_fit, grp_fit, n_lg, n_grp)
+    X_es_tree, X_es_xgb = _build_tree_frames(X_es0, lg_es0, grp_es0, n_lg, n_grp)
+    X_cal_tree, X_cal_xgb = _build_tree_frames(X_cal, lg_cal, grp_cal, n_lg, n_grp)
+
+    # 2. Periodic-DCN-ResNet V20 Multi-Task NN (Top-2 SWA)
+    print("2. Training Periodic-DCN-ResNet V20 Multi-Task Network...")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu") if HAS_TORCH else None
+    nn_model, nn_art = train_periodic_nn_v20(
+        X_fit_q, lg_fit, grp_fit, yb_fit, ysc_fit, ysp_fit, w_fit,
+        X_es_q, lg_es0, grp_es0, yb_es0, ysc_es0, n_lg, n_grp,
+    )
+    nn_bin_cal, nn_sc_cal, nn_sp_cal = _nn_predict(nn_model, X_cal_q, lg_cal, grp_cal, device) if nn_model is not None else (None, None, None)
+
+    # 3. 3-Family 6-Class Exact Scoreline Engine (LGB + CatBoost + XGBoost)
+    print("3. Training 6-Class Exact Bo5 Scoreline Ensembles (LGB + CatBoost + XGBoost)...")
+    sc_lgb = lgb.LGBMClassifier(
+        objective="multiclass", num_class=6, n_estimators=1600, learning_rate=0.02,
+        num_leaves=63, subsample=0.8, colsample_bytree=0.55, min_child_samples=150,
+        reg_lambda=30.0, random_state=2030, verbose=-1, n_jobs=-1
+    ).fit(
+        X_fit_tree, ysc_fit, sample_weight=w_fit,
+        eval_set=[(X_es_tree, ysc_es0)],
+        categorical_feature=["league_id", "group_id"],
+        callbacks=[lgb.early_stopping(50, verbose=False)],
+    )
+    sc_cat = CatBoostClassifier(
+        loss_function="MultiClass", iterations=1600, learning_rate=0.035, depth=6,
+        l2_leaf_reg=25.0, random_seed=2030, verbose=0, thread_count=-1
+    ).fit(
+        X_fit_tree, ysc_fit, sample_weight=w_fit,
+        cat_features=["league_id", "group_id"],
+        eval_set=(X_es_tree, ysc_es0), early_stopping_rounds=60,
+    )
+    sc_xgb = xgb.XGBClassifier(
+        objective="multi:softprob", num_class=6, n_estimators=1400, learning_rate=0.025,
+        max_depth=6, subsample=0.8, colsample_bytree=0.55, min_child_weight=80,
+        reg_lambda=30.0, tree_method="hist", enable_categorical=True, max_cat_to_onehot=4,
+        eval_metric="mlogloss", early_stopping_rounds=50, random_state=2030, n_jobs=-1
+    ).fit(
+        X_fit_xgb, ysc_fit, sample_weight=w_fit,
+        eval_set=[(X_es_xgb, ysc_es0)], verbose=False,
+    )
+    cal_sc_lgb = sc_lgb.predict_proba(X_cal_tree)
+    cal_sc_cat = sc_cat.predict_proba(X_cal_tree)
+    cal_sc_xgb = sc_xgb.predict_proba(X_cal_xgb)
+
+    # 4. Bo5 Set-Share Markov Engine
+    print("4. Training Bo5 Set-Share Markov Engine...")
+    sp_lgb = lgb.LGBMRegressor(
+        n_estimators=1600, learning_rate=0.02, num_leaves=63, subsample=0.8,
+        colsample_bytree=0.55, min_child_samples=120, reg_lambda=25.0,
+        random_state=2030, verbose=-1, n_jobs=-1
+    ).fit(
+        X_fit_tree, ysp_fit, sample_weight=w_fit_sets,
+        eval_set=[(X_es_tree, ysp_es0)],
+        categorical_feature=["league_id", "group_id"],
+        callbacks=[lgb.early_stopping(50, verbose=False)],
+    )
+    sp_cat = CatBoostRegressor(
+        iterations=1800, learning_rate=0.03, depth=6, l2_leaf_reg=20.0,
+        random_seed=2030, verbose=0, thread_count=-1
+    ).fit(
+        X_fit_tree, ysp_fit, sample_weight=w_fit_sets,
+        cat_features=["league_id", "group_id"],
+        eval_set=(X_es_tree, ysp_es0), early_stopping_rounds=60,
+    )
+    sp_xgb = xgb.XGBRegressor(
+        n_estimators=1600, learning_rate=0.02, max_depth=6, subsample=0.8,
+        colsample_bytree=0.55, min_child_weight=60, reg_lambda=25.0,
+        tree_method="hist", enable_categorical=True, max_cat_to_onehot=4,
+        early_stopping_rounds=50, random_state=2030, n_jobs=-1
+    ).fit(
+        X_fit_xgb, ysp_fit, sample_weight=w_fit_sets,
+        eval_set=[(X_es_xgb, ysp_es0)], verbose=False,
+    )
+    sp_cal_cols = [
+        np.clip(sp_lgb.predict(X_cal_tree), 0.04, 0.96),
+        np.clip(sp_cat.predict(X_cal_tree), 0.04, 0.96),
+        np.clip(sp_xgb.predict(X_cal_xgb), 0.04, 0.96),
+    ]
+    if nn_sp_cal is not None:
+        sp_cal_cols.append(np.clip(nn_sp_cal, 0.04, 0.96))
+    sp_blender = Ridge(alpha=30.0, positive=True).fit(np.column_stack(sp_cal_cols), ysp_cal)
+    mk_cal = bo5_markov_canonical(np.clip(sp_blender.predict(np.column_stack(sp_cal_cols)), 0.04, 0.96))
+
+    # 5. 4 Canonical Market Ensembles (10 Families + 5-Fold OOF Meta-Stacker)
+    print("5. Training 4 Canonical Market Ensembles + 5-Fold OOF Meta-Stackers...")
+    markets = {}
+    for idx, t_name in enumerate(CANONICAL_TARGETS):
+        print(f"   [{idx+1}/4] Training [{t_name}] on {len(X_fit):,} mirrored rows...")
+        y_f, y_e, y_c = yb_fit[:, idx].astype(int), yb_es0[:, idx].astype(int), yb_cal[:, idx].astype(int)
+
+        m_lgb = lgb.LGBMClassifier(
+            n_estimators=1800, learning_rate=0.02, num_leaves=63, subsample=0.8,
+            colsample_bytree=0.55, min_child_samples=120, reg_lambda=25.0,
+            random_state=2030 + idx, verbose=-1, n_jobs=-1
+        ).fit(
+            X_fit_tree, y_f, sample_weight=w_fit,
+            eval_set=[(X_es_tree, y_e)],
+            categorical_feature=["league_id", "group_id"],
+            callbacks=[lgb.early_stopping(50, verbose=False)],
+        )
+        m_lgb_et = lgb.LGBMClassifier(
+            extra_trees=True, n_estimators=2000, learning_rate=0.02, num_leaves=95,
+            subsample=0.8, colsample_bytree=0.50, min_child_samples=150, reg_lambda=35.0,
+            random_state=3030 + idx, verbose=-1, n_jobs=-1
+        ).fit(
+            X_fit_tree, y_f, sample_weight=w_fit,
+            eval_set=[(X_es_tree, y_e)],
+            categorical_feature=["league_id", "group_id"],
+            callbacks=[lgb.early_stopping(50, verbose=False)],
+        )
+        m_cat = CatBoostClassifier(
+            iterations=1800, learning_rate=0.03, depth=6, l2_leaf_reg=20.0,
+            random_seed=2030 + idx, verbose=0, thread_count=-1
+        ).fit(
+            X_fit_tree, y_f, sample_weight=w_fit,
+            cat_features=["league_id", "group_id"],
+            eval_set=(X_es_tree, y_e), early_stopping_rounds=60,
+        )
+        m_xgb = xgb.XGBClassifier(
+            n_estimators=1800, learning_rate=0.02, max_depth=6, subsample=0.8,
+            colsample_bytree=0.55, min_child_weight=60, reg_lambda=25.0,
+            tree_method="hist", enable_categorical=True, max_cat_to_onehot=4,
+            eval_metric="logloss", early_stopping_rounds=50, random_state=2030 + idx, n_jobs=-1
+        ).fit(
+            X_fit_xgb, y_f, sample_weight=w_fit,
+            eval_set=[(X_es_xgb, y_e)], verbose=False,
+        )
+        m_lr = LogisticRegression(C=0.15, max_iter=300).fit(X_fit_q, y_f, sample_weight=w_fit)
+
+        c_lgb = m_lgb.predict_proba(X_cal_tree)[:, 1]
+        c_et = m_lgb_et.predict_proba(X_cal_tree)[:, 1]
+        c_cat = m_cat.predict_proba(X_cal_tree)[:, 1]
+        c_xgb = m_xgb.predict_proba(X_cal_xgb)[:, 1]
+        c_lr = m_lr.predict_proba(X_cal_q)[:, 1]
+        c_mk = mk_cal[t_name]
+        c_sc_lgb = cal_sc_lgb[:, SCORELINE_MAP[t_name]].sum(axis=1)
+        c_sc_cat = cal_sc_cat[:, SCORELINE_MAP[t_name]].sum(axis=1)
+        c_sc_xgb = cal_sc_xgb[:, SCORELINE_MAP[t_name]].sum(axis=1)
+
+        if nn_bin_cal is not None:
+            c_nn_b = nn_bin_cal[:, idx]
+            c_nn_s = nn_sc_cal[:, SCORELINE_MAP[t_name]].sum(axis=1)
+            cal_stack = np.column_stack([c_lgb, c_et, c_cat, c_xgb, c_sc_lgb, c_sc_cat, c_sc_xgb, c_nn_b, c_nn_s, c_lr, c_mk])
+        else:
+            cal_stack = np.column_stack([c_lgb, c_et, c_cat, c_xgb, c_sc_lgb, c_sc_cat, c_sc_xgb, c_lr, c_mk])
+
+        mf_cal = _meta_features(cal_stack, X_cal_ctx)
+        meta_lr, meta_lgb, meta_cat, meta_w = _fit_oof_meta_stacker(mf_cal, y_c, seed=2030 + idx)
+        print(f"      Optimal OOF Meta Weights (LR/LGB/Cat): {meta_w}")
+
+        markets[t_name] = {
+            "lgb": m_lgb, "lgb_et": m_lgb_et, "cat": m_cat, "xgb": m_xgb, "lr": m_lr,
+            "meta_lr": meta_lr, "meta_lgb": meta_lgb, "meta_cat": meta_cat, "meta_weights": meta_w,
+        }
+
+    bundle = {
+        "version": "V20_ApexSuperEngine",
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "features": TT_FEATURES_V20,
+        "lg_vocab": lg_vocab, "grp_vocab": grp_vocab, "n_lg": n_lg, "n_grp": n_grp,
+        "qt": qt, "nn_art": nn_art,
+        "sc_engine": {"lgb": sc_lgb, "cat": sc_cat, "xgb": sc_xgb},
+        "sp_engine": {"lgb": sp_lgb, "cat": sp_cat, "xgb": sp_xgb, "blender": sp_blender},
+        "markets": markets,
+    }
+
+    # 6. Strictly Unseen Test Audit + Head-to-Head vs V18 & V19
+    print("\n6. Running Full TTA Audit on Strictly Unseen Bo5 Test Set...")
+    te_probs, te_stds = predict_v20_dataframe(bundle, te_df)
+    hs_te, as_te = te_df["HomeSets"].values, te_df["AwaySets"].values
+    te_truth = {
+        "Home ML": (hs_te > as_te).astype(int),
+        "Away ML": (as_te > hs_te).astype(int),
+        "Home -1.5 Sets": ((hs_te - as_te) >= 2).astype(int),
+        "Away -1.5 Sets": ((as_te - hs_te) >= 2).astype(int),
+        "Home +1.5 Sets": ((hs_te - as_te) >= -1).astype(int),
+        "Away +1.5 Sets": ((as_te - hs_te) >= -1).astype(int),
+        "Home +2.5 Sets": ((hs_te - as_te) >= -2).astype(int),
+        "Away +2.5 Sets": ((as_te - hs_te) >= -2).astype(int),
+        "Over 3.5 Sets": ((hs_te + as_te) >= 4).astype(int),
+        "Under 3.5 Sets": ((hs_te + as_te) <= 3).astype(int),
+    }
+
+    v18_rep = json.load(open("models/v18_tt_report.json")).get("markets", {}) if os.path.exists("models/v18_tt_report.json") else {}
+    v19_rep = json.load(open("models/v19_tt_report.json")).get("markets", {}) if os.path.exists("models/v19_tt_report.json") else {}
+
+    n_te = len(te_df)
+    n_days = max(1, len(np.unique(te_df["Timestamp"].values // 86400)))
+    print("\n" + "=" * 118)
+    print(f"V20 APEX SUPER-ENGINE AUDIT ON {n_te:,} STRICTLY UNSEEN Bo5 MATCHES ({n_days} days) — vs V18 & V19")
+    print("=" * 118)
+    print(f"{'Market':16s} | {'LogLoss':8s} | {'vs V18 LL':10s} | {'vs V19 LL':10s} | {'Brier':8s} | {'AUC':7s} | {'ECE':7s} | {'Acc50':6s}")
+    print("-" * 118)
+
+    report = {"version": "V20_ApexSuperEngine", "unseen_matches": n_te, "unseen_days": n_days, "markets": {}}
+    for m_name, y_m in te_truth.items():
+        p_m = te_probs[m_name]
+        ll = float(log_loss(y_m, np.clip(p_m, 1e-6, 1.0 - 1e-6)))
+        bs = float(brier_score_loss(y_m, p_m))
+        auc = float(roc_auc_score(y_m, p_m))
+        ece = float(expected_calibration_error(y_m, p_m))
+        acc = float(accuracy_score(y_m, p_m >= 0.5))
+        report["markets"][m_name] = {"log_loss": round(ll, 5), "brier": round(bs, 5), "auc": round(auc, 5), "ece": round(ece, 5)}
+
+        d18 = f"{ll - float(v18_rep[m_name]['log_loss']):+.5f}" if m_name in v18_rep else "—"
+        d19 = f"{ll - float(v19_rep[m_name]['log_loss']):+.5f}" if m_name in v19_rep else "—"
+        print(f"{m_name:16s} | {ll:8.5f} | {d18:10s} | {d19:10s} | {bs:8.5f} | {auc:7.4f} | {ece:7.4f} | {acc*100:5.1f}%")
+
+    joblib.dump(bundle, "models/v20_tt_master.joblib", compress=3)
+    with open("models/v20_tt_report.json", "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    print("\nSaved V20 Apex Super-Engine to models/v20_tt_master.joblib")
+
+
+if __name__ == "__main__":
+    main()
