@@ -1,9 +1,6 @@
 name: S6 High-Odds TT Sniper (V18+V22+V23)
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
-
   workflow_dispatch:
     inputs:
       mode:
