@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-24 08:33 AM IST",
+  "updated_at": "2026-12-24 09:03 AM IST",
   "strategy": "s6_200_260",
-  "bankroll": 8749.0,
-  "locked_stake": 750.0,
+  "bankroll": 8499.0,
+  "locked_stake": 500.0,
   "free_cash": 7999.0,
   "scoreboard": {
     "all": {
       "total": 7,
-      "pending": 3,
+      "pending": 2,
       "won": 2,
-      "lost": 2,
-      "settled": 4,
-      "wr": 50.0,
-      "staked": 1000.0,
-      "net": 130.0,
-      "roi": 13.0
+      "lost": 3,
+      "settled": 5,
+      "wr": 40.0,
+      "staked": 1250.0,
+      "net": -120.0,
+      "roi": -9.6
     },
     "today": {
       "total": 4,
-      "pending": 3,
+      "pending": 2,
       "won": 0,
-      "lost": 1,
-      "settled": 1,
+      "lost": 2,
+      "settled": 2,
       "wr": 0.0,
-      "staked": 250.0,
-      "net": -250.0,
+      "staked": 500.0,
+      "net": -500.0,
       "roi": -100.0
     }
   },
@@ -59,40 +59,6 @@
       "v12_prob": 45.7,
       "v11_prob": 45.7,
       "v10_prob": 45.7,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
-    {
-      "id": 8,
-      "created_at": "2026-12-24 07:14:20",
-      "match_date": "2026-12-24",
-      "scan_slot": "07:12 AM IST",
-      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home ML @ 2.45x",
-      "legs": [
-        {
-          "Pick Key": "S6|102|Moneyline | Home ML",
-          "Match ID": 102,
-          "Game ID": "781873648",
-          "Start TS": 1798082100,
-          "Match Date": "2026-12-24",
-          "IST Time": "08:45 IST",
-          "League": "Setka Cup",
-          "Match": "Vladimir Korobko vs Vladyslav Kovalchuk",
-          "Market": "Moneyline",
-          "Outcome": "Home ML",
-          "Bookie Odds": 2.45,
-          "Fair Odds": 2.22,
-          "EV %": 10.47
-        }
-      ],
-      "combined_odds": 2.45,
-      "stake": 250.0,
-      "v14_prob": 45.09,
-      "v13_prob": 45.09,
-      "v12_prob": 45.09,
-      "v11_prob": 45.09,
-      "v10_prob": 45.09,
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
@@ -133,6 +99,43 @@
     }
   ],
   "history": [
+    {
+      "id": 8,
+      "created_at": "2026-12-24 07:14:20",
+      "match_date": "2026-12-24",
+      "scan_slot": "07:12 AM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home ML @ 2.45x",
+      "legs": [
+        {
+          "Pick Key": "S6|102|Moneyline | Home ML",
+          "Match ID": 102,
+          "Game ID": "781873648",
+          "Start TS": 1798082100,
+          "Match Date": "2026-12-24",
+          "IST Time": "08:45 IST",
+          "League": "Setka Cup",
+          "Match": "Vladimir Korobko vs Vladyslav Kovalchuk",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.45,
+          "Fair Odds": 2.22,
+          "EV %": 10.47,
+          "Actual Score": "1:3",
+          "Leg Result": "Lost",
+          "Result Time": "08:45 IST"
+        }
+      ],
+      "combined_odds": 2.45,
+      "stake": 250.0,
+      "v14_prob": 45.09,
+      "v13_prob": 45.09,
+      "v12_prob": 45.09,
+      "v11_prob": 45.09,
+      "v10_prob": 45.09,
+      "result": "Lost",
+      "payout": 0.0,
+      "net_profit": -250.0
+    },
     {
       "id": 5,
       "created_at": "2026-12-24 00:49:01",
