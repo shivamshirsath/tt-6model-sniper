@@ -1,11 +1,11 @@
 """
-Headless Cloud Runner for S6 High-Odds Consensus Table Tennis Sniper
-Models: V18 + V22 + V23 (Simple Average Consensus)
+Headless Cloud Runner for L3 High-Odds Orthogonal Table Tennis Sniper
+Models: V23 + V19 + V12 (2x GBDT/DL + 1x Non-GBDT Orthogonal Consensus)
 Markets: Home ML, Away ML, Home +1.5 Sets, Away +1.5 Sets (Max 1 best-EV pick/match)
 
 Strategies:
-- s6_200_260 (Default): Odds 2.00x - 2.60x | EV 8.0% - 20.0% | Model Std <= 3.0%
-- s3_180_260 (Optional): Odds 1.80x - 2.60x | EV 8.0% - 20.0% | Model Std <= 3.0%
+- l3_standard (Default): Odds 2.00x - 2.60x | Each Model EV >= 3.0% | Avg EV 8.0% - 20.0% | Std <= 3.5%
+- l4_strict   (Optional): Odds 2.00x - 2.60x | Each Model EV >= 5.0% | Avg EV 8.0% - 20.0% | Std <= 2.5%
 
 Staking & Risk:
 - ₹250 flat while bankroll < ₹10,000
@@ -29,10 +29,10 @@ import numpy as np
 import pandas as pd
 
 import db_tt as db_mod
-import engine_tt_v18 as eng18
-import engine_tt_v22 as eng22
+import engine_tt_v12 as eng12
+import engine_tt_v19 as eng19
 import engine_tt_v23 as eng23
-from features_tt_v18 import norm_league
+from features_tt_v19 import norm_league
 from odds_scraper_tt import (
     create_1xlite_booking_code,
     scrape_1xlite_tt_odds,
@@ -49,16 +49,16 @@ from scraper_tt import (
 )
 
 # =====================================================================
-# FRESH UNIFIED DATABASE FOR S6 HIGH-ODDS SNIPER
+# FRESH UNIFIED DATABASE FOR L3 (V23 + V19 + V12) HIGH-ODDS SNIPER
 # =====================================================================
-DB_PATH = "tt_s6_high_odds.db"
+DB_PATH = "tt_l3_high_odds.db"
 for _attr in ("DB_FILE", "DB_PATH", "DB_NAME", "DEFAULT_DB_PATH"):
     if hasattr(db_mod, _attr):
         setattr(db_mod, _attr, DB_PATH)
 
 ENGINES = {
-    "V18": (eng18, os.path.join("data", "v18_state.joblib"), "run_v18_engine"),
-    "V22": (eng22, os.path.join("data", "v22_state.joblib"), "run_v22_engine"),
+    "V12": (eng12, os.path.join("data", "v10_state.joblib"), "run_v12_engine"),
+    "V19": (eng19, os.path.join("data", "v19_state.joblib"), "run_v19_engine"),
     "V23": (eng23, os.path.join("data", "v23_state.joblib"), "run_v23_engine"),
 }
 for _m_eng, _, _ in ENGINES.values():
@@ -66,7 +66,7 @@ for _m_eng, _, _ in ENGINES.values():
         _m_eng.DEFAULT_DB_PATH = DB_PATH
 
 RECENT_RESULTS_CSV = os.path.join("data", "cloud_recent_results.csv")
-OPENING_ODDS_PATH = os.path.join("data", "opening_odds_s6.json")
+OPENING_ODDS_PATH = os.path.join("data", "opening_odds_l3.json")
 SUMMARY_MD_PATH = "LATEST_PICKS.md"
 DASHBOARD_JSON_PATH = os.path.join("docs", "dashboard_data.json")
 
@@ -84,10 +84,10 @@ BANNED_LEAGUES_EXTRA = {
     "tt-cup. czech republic",
 }
 
-# Strategy presets: (min_odd, max_odd, min_ev_pct, max_ev_pct, max_std_pct, label)
+# Strategy presets: (min_odd, max_odd, min_each_ev_pct, min_avg_ev_pct, max_avg_ev_pct, max_std_pct, label)
 STRATEGY_PRESETS = {
-    "s6_200_260": (2.00, 2.60, 8.0, 20.0, 3.0, "🎯 S6 HIGH-ODDS"),
-    "s3_180_260": (1.80, 2.60, 8.0, 20.0, 3.0, "🎯 S3 HIGH-ODDS"),
+    "l3_standard": (2.00, 2.60, 3.0, 8.0, 20.0, 3.5, "🎯 L3 HIGH-ODDS"),
+    "l4_strict":   (2.00, 2.60, 5.0, 8.0, 20.0, 2.5, "💎 L4 STRICT"),
 }
 
 FLAT_STAKE_RECOVERY = 250.0
@@ -121,14 +121,13 @@ def _env_bool(name: str, default: bool) -> bool:
     return default
 
 
-def _is_banned_league(league_name: str, known_lg=None) -> bool:
+def _is_banned_league(league_name: str) -> bool:
     raw_low = str(league_name or "").strip().lower()
     if raw_low in BANNED_LEAGUES_EXTRA:
         return True
-    if known_lg is not None:
-        norm_lg = eng18.normalize_league_v18(league_name or "", known_lg)
-        if norm_lg in eng18.BLACKLIST_LEAGUES or str(norm_lg).strip().lower() in BANNED_LEAGUES_EXTRA:
-            return True
+    bl = getattr(eng19, "BLACKLIST_LEAGUES", set()) or set()
+    if league_name in bl or raw_low in {str(x).strip().lower() for x in bl}:
+        return True
     return False
 
 
@@ -212,7 +211,7 @@ def _get_odds_drift(store: dict, match_id: int, u_key: str, current_odd: float) 
 
 
 # =====================================================================
-# 1. 3-MODEL STATE LOADER (V18, V22, V23) + LIVE RESULT REPLAY
+# 1. 3-MODEL STATE LOADER (V12, V19, V23) + LIVE RESULT REPLAY
 # =====================================================================
 def load_and_sync_all_states(base_url: str) -> list[dict]:
     loaded = {}
@@ -283,7 +282,7 @@ def load_and_sync_all_states(base_url: str) -> list[dict]:
         eng._CACHE["max_csv_ts"] = max(max_csv_ts, mts)
         replayed_log.append(f"{tag}:{len(sub)}")
 
-    print(f"[State] Loaded V18/V22/V23 states | Replayed -> {', '.join(replayed_log)}")
+    print(f"[State] Loaded V12/V19/V23 states | Replayed -> {', '.join(replayed_log)}")
     return fresh_rows
 
 
@@ -416,8 +415,9 @@ def _eval_leg(outcome_lbl: str, hs: int, as_: int) -> str:
     return "Pending"
 
 
-def _is_high_odds_slip(sl: dict) -> bool:
-    return "HIGH-ODDS" in str(sl.get("slip_title") or "").upper()
+def _is_l3_slip(sl: dict) -> bool:
+    t = str(sl.get("slip_title") or "").upper()
+    return ("HIGH-ODDS" in t) or ("L4 STRICT" in t)
 
 
 def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = False) -> list[dict]:
@@ -511,7 +511,7 @@ def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = F
             slip_res, payout, net = "Pending", 0.0, 0.0
 
         db_mod.update_slip_grade(sl["id"], legs, slip_res, payout, net)
-        if slip_res in ("Won", "Lost") and prev_res != slip_res and _is_high_odds_slip(sl):
+        if slip_res in ("Won", "Lost") and prev_res != slip_res and _is_l3_slip(sl):
             sl_copy = dict(sl)
             sl_copy.update({"legs": legs, "result": slip_res, "payout": payout, "net_profit": net})
             newly_settled.append(sl_copy)
@@ -528,7 +528,6 @@ def _has_ml_or_p15_odds(bookie: dict) -> bool:
 
 
 def run_headless_scan(base_url: str, lead_mins: int, window_hrs: float, max_gap: int, fresh_rows: list[dict], open_odds_store: dict) -> tuple[int, int, int]:
-    bundle = eng18._load_bundle()
     live_games, line_games = fetch_1xlite_live_and_line_tt(base_url, headless=True)
     selected, f_stats = filter_immediate_next_window(
         live_games, line_games,
@@ -537,7 +536,7 @@ def run_headless_scan(base_url: str, lead_mins: int, window_hrs: float, max_gap:
         existing_keys=db_mod.get_existing_match_keys(),
     )
 
-    clean_sel = [g for g in selected if not _is_banned_league(g.get("league", ""), bundle["known_lg"])]
+    clean_sel = [g for g in selected if not _is_banned_league(g.get("league", ""))]
 
     scraped_ok, just_scraped_mids = 0, set()
     for g in clean_sel:
@@ -581,7 +580,7 @@ def run_headless_scan(base_url: str, lead_mins: int, window_hrs: float, max_gap:
                 continue
             if "masters" in str(m.get("league") or "").lower() or int(m.get("best_of") or 5) == 7:
                 continue
-            if _is_banned_league(m.get("league", ""), bundle["known_lg"]):
+            if _is_banned_league(m.get("league", "")):
                 continue
             bookie = m.get("bookie_odds") or {}
             _record_opening_odds(open_odds_store, mid, bookie)
@@ -604,7 +603,7 @@ def run_headless_scan(base_url: str, lead_mins: int, window_hrs: float, max_gap:
 
 
 # =====================================================================
-# 4. S6 HIGH-ODDS CONSENSUS EVALUATOR (V18 + V22 + V23)
+# 4. L3 HIGH-ODDS ORTHOGONAL EVALUATOR (V23 + V19 + V12)
 # =====================================================================
 def _extract_probs(oo: dict) -> dict[str, dict]:
     out = {}
@@ -649,10 +648,9 @@ def build_high_odds_picks(
     open_odds_store: dict,
     strategy_mode: str,
 ) -> list[dict]:
-    min_o, max_o, min_ev, max_ev, max_std, strat_label = STRATEGY_PRESETS.get(
-        strategy_mode, STRATEGY_PRESETS["s6_200_260"]
+    min_o, max_o, min_each_ev, min_avg_ev, max_avg_ev, max_std, strat_label = STRATEGY_PRESETS.get(
+        strategy_mode, STRATEGY_PRESETS["l3_standard"]
     )
-    bundle = eng18._load_bundle()
 
     now_ist = datetime.now(IST)
     dates_check = [now_ist.strftime("%Y-%m-%d"), (now_ist + timedelta(days=1)).strftime("%Y-%m-%d")]
@@ -678,7 +676,7 @@ def build_high_odds_picks(
             bookie = m.get("bookie_odds") or {}
             if not bookie or int(m.get("best_of") or 5) == 7:
                 continue
-            if _is_banned_league(m.get("league", ""), bundle["known_lg"]):
+            if _is_banned_league(m.get("league", "")):
                 continue
 
             gid_s = str(m.get("game_id") or "").strip()
@@ -689,7 +687,7 @@ def build_high_odds_picks(
             if h_norm in pending_players or a_norm in pending_players:
                 continue
 
-            # Run V18, V22, V23 on this match
+            # Run V23, V19, V12 on this match
             model_probs = {}
             is_blacklisted = False
             for tag, (eng, _, fn_name) in ENGINES.items():
@@ -704,7 +702,7 @@ def build_high_odds_picks(
 
             best_for_match = None
             for out_lbl in ALLOWED_OUTCOMES:
-                ref_info = model_probs["V22"].get(out_lbl) or model_probs["V18"].get(out_lbl)
+                ref_info = model_probs["V23"].get(out_lbl) or model_probs["V19"].get(out_lbl)
                 if not ref_info:
                     continue
                 u_key = ref_info["u_key"]
@@ -718,22 +716,28 @@ def build_high_odds_picks(
 
                 ps = [
                     model_probs[mn][out_lbl]["prob_pct"]
-                    for mn in ("V18", "V22", "V23")
+                    for mn in ("V23", "V19", "V12")
                     if out_lbl in model_probs[mn]
                 ]
                 if len(ps) < 3:
+                    continue
+
+                # Every single model must individually clear min_each_ev
+                min_p = float(np.min(ps))
+                min_ev_pct = ((min_p / 100.0) * b_odd - 1.0) * 100.0
+                if min_ev_pct < min_each_ev:
                     continue
 
                 avg_p = float(np.mean(ps))
                 std_p = float(np.std(ps))
                 ev_pct = ((avg_p / 100.0) * b_odd - 1.0) * 100.0
 
-                if std_p > max_std or not (min_ev <= ev_pct <= max_ev):
+                if std_p > max_std or not (min_avg_ev <= ev_pct <= max_avg_ev):
                     continue
 
                 cand = {
                     "strat_label": strat_label,
-                    "Pick Key": f"S6|{mid}|{u_key}",
+                    "Pick Key": f"L3|{mid}|{u_key}",
                     "U Key": u_key, "Match ID": mid, "Game ID": gid_s,
                     "Start TS": st_ts, "Match Date": m["match_date"],
                     "IST Time": m["ist_time"], "League": m["league"],
@@ -745,7 +749,7 @@ def build_high_odds_picks(
                     "Model Std": round(std_p, 2), "EV %": round(ev_pct, 2),
                     "Model Probs": {
                         mn: round(model_probs[mn][out_lbl]["prob_pct"], 1)
-                        for mn in ("V18", "V22", "V23")
+                        for mn in ("V23", "V19", "V12")
                     },
                     "URL": m.get("odds_url", ""),
                 }
@@ -756,7 +760,7 @@ def build_high_odds_picks(
                 picks.append(best_for_match)
 
     picks.sort(key=lambda x: (-x["EV %"], x["Model Std"]))
-    print(f"[Pool] Found {len(picks)} S6 High-Odds picks ({min_o:.2f}x-{max_o:.2f}x | EV {min_ev:.0f}-{max_ev:.0f}% | Std<={max_std:.1f}%)")
+    print(f"[Pool] Found {len(picks)} V23+V19+V12 picks ({min_o:.2f}x-{max_o:.2f}x | EachEV>={min_each_ev:.0f}% | AvgEV {min_avg_ev:.0f}-{max_avg_ev:.0f}% | Std<={max_std:.1f}%)")
     return picks
 
 
@@ -793,7 +797,7 @@ def _calc_board(slips: list[dict]) -> dict:
 
 
 def _scoreboards(today_date: str):
-    all_slips = [s for s in (db_mod.get_slips(None) or []) if _is_high_odds_slip(s)]
+    all_slips = [s for s in (db_mod.get_slips(None) or []) if _is_l3_slip(s)]
     today_slips = [s for s in all_slips if str(s.get("match_date") or "") == today_date]
     pend = sorted([s for s in all_slips if s.get("result") not in ("Won", "Lost")], key=lambda x: int(x.get("id") or 0), reverse=True)
     settled = sorted([s for s in all_slips if s.get("result") in ("Won", "Lost")], key=lambda x: int(x.get("id") or 0), reverse=True)
@@ -822,7 +826,7 @@ def _wallet_snapshot(start_bankroll: float, sb_all: dict, pending_slips: list[di
 
 def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict) -> str:
     lines = [
-        "<b>📈 S6 High-Odds Scoreboard (V18+V22+V23)</b>",
+        "<b>📈 L3 High-Odds Scoreboard (V23+V19+V12)</b>",
         f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
         f"• <b>Overall:</b> {sb_all['won']}W - {sb_all['lost']}L ({sb_all['wr']:.1f}% WR) | <b>Pending:</b> {sb_all['pending']}",
         f"• <b>Net Profit:</b> <b>₹{sb_all['net']:+,.0f}</b> | <b>ROI:</b> <b>{sb_all['roi']:+.2f}%</b>",
@@ -843,7 +847,7 @@ def _export_reports(date_str: str, slot_str: str, strategy_mode: str, wallet: di
         }, f, indent=2, default=str)
 
     md = [
-        "# 🎯 S6 High-Odds Sniper Report (V18 + V22 + V23)",
+        "# 🎯 L3 High-Odds Sniper Report (V23 + V19 + V12)",
         f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **Free:** `₹{wallet['free_cash']:,.0f}`",
         "",
         "| Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |",
@@ -856,7 +860,7 @@ def _export_reports(date_str: str, slot_str: str, strategy_mode: str, wallet: di
 
 
 def cancel_slips_by_ids(raw_ids: str) -> list[int]:
-    """Deletes skipped slip IDs (e.g. '1' or '1, 2') directly from tt_s6_high_odds.db."""
+    """Deletes skipped slip IDs (e.g. '1' or '1, 2') directly from tt_l3_high_odds.db."""
     ids = []
     for tok in re.split(r"[,\s]+", str(raw_ids or "").strip()):
         if tok.isdigit():
@@ -882,7 +886,7 @@ def cancel_slips_by_ids(raw_ids: str) -> list[int]:
 def main():
     db_mod.init_db()
     run_mode = str(os.getenv("RUN_MODE", "scan_and_grade")).strip().lower()
-    strategy_mode = str(os.getenv("STRATEGY_MODE", "s6_200_260")).strip().lower()
+    strategy_mode = str(os.getenv("STRATEGY_MODE", "l3_standard")).strip().lower()
     base_url = str(os.getenv("BASE_URL", "")).strip() or DEFAULT_BASE_URL
     lead_mins = _env_int("LEAD_MINS", 15)
     window_hrs = _env_float("WINDOW_HRS", 3.0)
@@ -922,7 +926,7 @@ def main():
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
 
     if newly_settled or run_mode in ("reverify_and_grade", "grade_only"):
-        lines = [f"<b>📊 S6 Settlement Update ({slot_str})</b>"]
+        lines = [f"<b>📊 L3 Settlement Update ({slot_str})</b>"]
         for sl in newly_settled:
             icon = "✅ WON" if sl["result"] == "Won" else "❌ LOST"
             lines.append(f"<b>{icon} | Slip #{sl['id']}</b> ({sl['combined_odds']}x | Net: <b>₹{sl['net_profit']:+,.0f}</b>)")
@@ -932,7 +936,7 @@ def main():
         lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today))
         send_telegram("\n".join(lines))
 
-    # 2. SCAN & EVALUATE S6 HIGH-ODDS PICKS
+    # 2. SCAN & EVALUATE L3 HIGH-ODDS PICKS
     new_locked = []
     if run_mode not in ("grade_only", "reverify_and_grade"):
         scanned_n, _, refreshed_n = run_headless_scan(base_url, lead_mins, window_hrs, max_gap, fresh_rows, open_odds_store)
@@ -989,7 +993,7 @@ def main():
         wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
         if not new_locked and notify_empty:
             send_telegram(
-                f"ℹ️ <b>S6 Scan Done ({slot_str})</b>\n"
+                f"ℹ️ <b>L3 Scan Done ({slot_str})</b>\n"
                 f"New: {scanned_n} | Refreshed: {refreshed_n} | Picks: <b>0</b>\n\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
             )
