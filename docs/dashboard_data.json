@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-24 10:38 PM IST",
+  "updated_at": "2026-12-24 11:39 PM IST",
   "strategy": "dual_tier_200_260",
   "bankroll": 4000.0,
-  "locked_stake": 600.0,
-  "free_cash": 3400.0,
+  "locked_stake": 200.0,
+  "free_cash": 3800.0,
   "scoreboard": {
     "all": {
       "total": 3,
-      "pending": 3,
-      "won": 0,
-      "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
+      "pending": 1,
+      "won": 1,
+      "lost": 1,
+      "settled": 2,
+      "wr": 50.0,
+      "staked": 400.0,
+      "net": 0.0,
       "roi": 0.0
     },
     "today": {
       "total": 3,
-      "pending": 3,
-      "won": 0,
-      "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
+      "pending": 1,
+      "won": 1,
+      "lost": 1,
+      "settled": 2,
+      "wr": 50.0,
+      "staked": 400.0,
+      "net": 0.0,
       "roi": 0.0
     }
   },
@@ -62,7 +62,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 2,
       "created_at": "2026-12-24 22:18:36",
@@ -83,7 +85,10 @@
           "Outcome": "Away +1.5 Sets",
           "Bookie Odds": 2.2,
           "Fair Odds": 2.03,
-          "EV %": 8.41
+          "EV %": 8.41,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "22:45 IST"
         }
       ],
       "combined_odds": 2.2,
@@ -93,9 +98,9 @@
       "v12_prob": 49.28,
       "v11_prob": 49.28,
       "v10_prob": 49.28,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
+      "net_profit": -200.0
     },
     {
       "id": 1,
@@ -117,7 +122,10 @@
           "Outcome": "Home ML",
           "Bookie Odds": 2.0,
           "Fair Odds": 1.82,
-          "EV %": 9.71
+          "EV %": 9.71,
+          "Actual Score": "3:0",
+          "Leg Result": "Won",
+          "Result Time": "23:05 IST"
         }
       ],
       "combined_odds": 2.0,
@@ -127,10 +135,9 @@
       "v12_prob": 54.85,
       "v11_prob": 54.85,
       "v10_prob": 54.85,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
+      "result": "Won",
+      "payout": 400.0,
+      "net_profit": 200.0
     }
-  ],
-  "history": []
+  ]
 }
