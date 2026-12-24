@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-24 10:15 PM IST",
+  "updated_at": "2026-12-24 10:23 PM IST",
   "strategy": "dual_tier_200_260",
   "bankroll": 4000.0,
-  "locked_stake": 500.0,
-  "free_cash": 3500.0,
+  "locked_stake": 400.0,
+  "free_cash": 3600.0,
   "scoreboard": {
     "all": {
-      "total": 3,
-      "pending": 3,
+      "total": 2,
+      "pending": 2,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -17,8 +17,8 @@
       "roi": 0.0
     },
     "today": {
-      "total": 3,
-      "pending": 3,
+      "total": 2,
+      "pending": 2,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -29,40 +29,6 @@
     }
   },
   "pending": [
-    {
-      "id": 3,
-      "created_at": "2026-12-24 22:18:38",
-      "match_date": "2026-12-24",
-      "scan_slot": "10:15 PM IST",
-      "slip_title": "\u26a1 TIER 2 (V22+V23) | Home ML @ 2.35x",
-      "legs": [
-        {
-          "Pick Key": "V22V23|34|Moneyline | Home ML",
-          "Match ID": 34,
-          "Game ID": "781921210",
-          "Start TS": 1798137000,
-          "Match Date": "2026-12-25",
-          "IST Time": "00:00 IST",
-          "League": "Pro League. Minsk",
-          "Match": "Evgeny Kuznetsov vs Igor Martychan",
-          "Market": "Moneyline",
-          "Outcome": "Home ML",
-          "Bookie Odds": 2.35,
-          "Fair Odds": 2.07,
-          "EV %": 13.58
-        }
-      ],
-      "combined_odds": 2.35,
-      "stake": 100.0,
-      "v14_prob": 48.33,
-      "v13_prob": 48.33,
-      "v12_prob": 48.33,
-      "v11_prob": 48.33,
-      "v10_prob": 48.33,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
     {
       "id": 2,
       "created_at": "2026-12-24 22:18:36",
