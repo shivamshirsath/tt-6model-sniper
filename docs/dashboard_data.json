@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-24 08:29 AM IST",
+  "updated_at": "2026-12-24 08:33 AM IST",
   "strategy": "s6_200_260",
-  "bankroll": 9039.0,
+  "bankroll": 8749.0,
   "locked_stake": 750.0,
-  "free_cash": 8289.0,
+  "free_cash": 7999.0,
   "scoreboard": {
     "all": {
-      "total": 8,
+      "total": 7,
       "pending": 3,
-      "won": 3,
+      "won": 2,
       "lost": 2,
-      "settled": 5,
-      "wr": 60.0,
-      "staked": 1250.0,
-      "net": 420.0,
-      "roi": 33.6
+      "settled": 4,
+      "wr": 50.0,
+      "staked": 1000.0,
+      "net": 130.0,
+      "roi": 13.0
     },
     "today": {
-      "total": 5,
+      "total": 4,
       "pending": 3,
-      "won": 1,
+      "won": 0,
       "lost": 1,
-      "settled": 2,
-      "wr": 50.0,
-      "staked": 500.0,
-      "net": 40.0,
-      "roi": 8.0
+      "settled": 1,
+      "wr": 0.0,
+      "staked": 250.0,
+      "net": -250.0,
+      "roi": -100.0
     }
   },
   "pending": [
@@ -133,43 +133,6 @@
     }
   ],
   "history": [
-    {
-      "id": 6,
-      "created_at": "2026-12-24 02:43:08",
-      "match_date": "2026-12-24",
-      "scan_slot": "02:40 AM IST",
-      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Away ML @ 2.16x",
-      "legs": [
-        {
-          "Pick Key": "S6|78|Moneyline | Away ML",
-          "Match ID": 78,
-          "Game ID": "781834308",
-          "Start TS": 1798065000,
-          "Match Date": "2026-12-24",
-          "IST Time": "04:00 IST",
-          "League": "Setka Cup",
-          "Match": "Yaroslav Vorsulyak vs Vitaly Krohmal",
-          "Market": "Moneyline",
-          "Outcome": "Away ML",
-          "Bookie Odds": 2.16,
-          "Fair Odds": 1.94,
-          "EV %": 11.61,
-          "Actual Score": "2:3",
-          "Leg Result": "Won",
-          "Result Time": "04:00 IST"
-        }
-      ],
-      "combined_odds": 2.16,
-      "stake": 250.0,
-      "v14_prob": 51.67,
-      "v13_prob": 51.67,
-      "v12_prob": 51.67,
-      "v11_prob": 51.67,
-      "v10_prob": 51.67,
-      "result": "Won",
-      "payout": 540.0,
-      "net_profit": 290.0
-    },
     {
       "id": 5,
       "created_at": "2026-12-24 00:49:01",
