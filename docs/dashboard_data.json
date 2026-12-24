@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-24 10:23 PM IST",
+  "updated_at": "2026-12-24 10:38 PM IST",
   "strategy": "dual_tier_200_260",
   "bankroll": 4000.0,
-  "locked_stake": 400.0,
-  "free_cash": 3600.0,
+  "locked_stake": 600.0,
+  "free_cash": 3400.0,
   "scoreboard": {
     "all": {
-      "total": 2,
-      "pending": 2,
+      "total": 3,
+      "pending": 3,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -17,8 +17,8 @@
       "roi": 0.0
     },
     "today": {
-      "total": 2,
-      "pending": 2,
+      "total": 3,
+      "pending": 3,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -29,6 +29,40 @@
     }
   },
   "pending": [
+    {
+      "id": 4,
+      "created_at": "2026-12-24 22:40:25",
+      "match_date": "2026-12-24",
+      "scan_slot": "10:38 PM IST",
+      "slip_title": "\ud83d\udd25 TIER 1 (V22+V23) | Away ML @ 2.07x",
+      "legs": [
+        {
+          "Pick Key": "V22V23|38|Moneyline | Away ML",
+          "Match ID": 38,
+          "Game ID": "782050410",
+          "Start TS": 1798137300,
+          "Match Date": "2026-12-25",
+          "IST Time": "00:05 IST",
+          "League": "Setka Cup",
+          "Match": "Victor Sharpay vs Valentyn Chumak",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.07,
+          "Fair Odds": 1.86,
+          "EV %": 11.57
+        }
+      ],
+      "combined_odds": 2.07,
+      "stake": 200.0,
+      "v14_prob": 53.9,
+      "v13_prob": 53.9,
+      "v12_prob": 53.9,
+      "v11_prob": 53.9,
+      "v10_prob": 53.9,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 2,
       "created_at": "2026-12-24 22:18:36",
