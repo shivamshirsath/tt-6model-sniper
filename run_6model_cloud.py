@@ -5,17 +5,17 @@ Markets: Home ML, Away ML, Home +1.5 Sets, Away +1.5 Sets (Max 1 best-EV pick/ma
 
 Strategies:
 - dual_tier_200_260 (Default):
-    * 🔥 Tier 1 (2.00x - 2.30x): Full Stake (₹200 flat | ₹100 if BR < ₹3,000 | 2.5% if BR >= ₹8,000)
-    * ⚡ Tier 2 (2.31x - 2.60x): Half Stake (₹100 flat | ₹50 if BR < ₹3,000 | 1.25% if BR >= ₹8,000)
+  - 🔥 Tier 1 (2.00x - 2.30x): Full Stake (₹200 flat | ₹100 if BR < ₹3,000 | 2.5% if BR >= ₹8,000)
+  - ⚡ Tier 2 (2.31x - 2.60x): Half Stake (₹100 flat | ₹50 if BR < ₹3,000 | 1.25% if BR >= ₹8,000)
 - tier1_200_230 (Optional):
-    * 🔥 Tier 1 Only (2.00x - 2.30x): Full Stake
+  - 🔥 Tier 1 Only (2.00x - 2.30x): Full Stake
 
 Locked Anti-Trap Filters:
-- Symmetric Freshness (both 0 prior today OR both 1+ prior today)
+- Symmetric Freshness (session-based 6h gap: both 0 prior in session OR both 1+ prior)
 - Rest >= 45 mins since backed player's last match
 - Cut Backed Player swept 0-3 in last match
 - Cut Backed Player last 2 matches = W-L
-- Cut Opponent 0W-2L today
+- Cut Opponent 0W-2L in current session
 - Cut Backed Player lost last 2 H2H to this opponent
 - Live Odds Guard: MAX_UPWARD_DRIFT = 0.00 (blocks rising odds)
 - Daily Stop-Loss Brake: pauses new picks if today's net <= -₹450
@@ -99,6 +99,7 @@ STRATEGY_PRESETS = {
 
 TIER1_MAX_ODD = 2.30
 MIN_REST_MINS = 45.0
+SESSION_GAP_MINS = 360.0  # 6 hours gap defines a fresh session (midnight-safe)
 
 STEP_DOWN_THRESHOLD = 3000.0
 STEP_DOWN_STAKE = 100.0
@@ -284,13 +285,13 @@ def _update_clv_closing(match_id: int, odds: dict):
 
 
 # =====================================================================
-# 1. V22 + V23 STATE LOADER + INTRADAY TRACKER BUILDER
+# 1. V22 + V23 STATE LOADER + SESSION/INTRADAY TRACKER BUILDER
 # =====================================================================
 class IntradayStateTracker:
-    """Chronological pre-match intraday, form, H2H, and rest tracker (zero leakage)."""
+    """Chronological pre-match session, form, H2H, and rest tracker (zero leakage)."""
 
     def __init__(self, history_df: pd.DataFrame):
-        self.day_hist = defaultdict(list)
+        self.recent_matches = defaultdict(list)  # player -> list[(ts, "W"|"L")]
         self.all_hist = defaultdict(lambda: deque(maxlen=5))
         self.h2h_hist = defaultdict(lambda: deque(maxlen=5))
         self.last_score: dict[str, tuple[int, int]] = {}
@@ -307,7 +308,6 @@ class IntradayStateTracker:
             hs, as_ = int(getattr(r, "HomeSets", 0) or 0), int(getattr(r, "AwaySets", 0) or 0)
             if hs == as_:
                 continue
-            day = datetime.fromtimestamp(ts, tz=IST).strftime("%Y-%m-%d")
             h = norm_player(str(getattr(r, "HomeTeam", "") or ""))
             a = norm_player(str(getattr(r, "AwayTeam", "") or ""))
             if not h or not a:
@@ -315,15 +315,15 @@ class IntradayStateTracker:
             pair = (min(h, a), max(h, a))
 
             if hs > as_:
-                self.day_hist[(h, day)].append("W")
+                self.recent_matches[h].append((ts, "W"))
                 self.all_hist[h].append("W")
-                self.day_hist[(a, day)].append("L")
+                self.recent_matches[a].append((ts, "L"))
                 self.all_hist[a].append("L")
                 self.h2h_hist[pair].append(h)
             else:
-                self.day_hist[(a, day)].append("W")
+                self.recent_matches[a].append((ts, "W"))
                 self.all_hist[a].append("W")
-                self.day_hist[(h, day)].append("L")
+                self.recent_matches[h].append((ts, "L"))
                 self.all_hist[h].append("L")
                 self.h2h_hist[pair].append(a)
 
@@ -331,6 +331,24 @@ class IntradayStateTracker:
             self.last_score[a] = (as_, hs)
             self.last_ts[h] = ts
             self.last_ts[a] = ts
+
+    def get_session_hist(self, player: str, target_ts: int, gap_mins: float = SESSION_GAP_MINS) -> str:
+        """Returns chronological W/L string for the player's current continuous session."""
+        matches = self.recent_matches.get(player)
+        if not matches:
+            return ""
+        gap_secs = gap_mins * 60.0
+        ref_ts = target_ts
+        sess = []
+        for ts, res in reversed(matches):
+            if ts >= target_ts:
+                continue
+            if (ref_ts - ts) > gap_secs:
+                break
+            sess.append(res)
+            ref_ts = ts
+        sess.reverse()
+        return "".join(sess)
 
 
 def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTracker]:
@@ -388,7 +406,7 @@ def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTr
         a = merged[has_id].drop_duplicates(subset=["MatchID"], keep="last")
         b = merged[~has_id].drop_duplicates(subset=["Timestamp", "HomeTeam", "AwayTeam", "HomeSets", "AwaySets"], keep="last")
         merged = pd.concat([a, b], ignore_index=True).sort_values(["Timestamp", "MatchID"], kind="mergesort").reset_index(drop=True)
-        # Keep last 14 days in cloud_recent_results.csv for Intraday/H2H/Form tracking
+        # Keep last 14 days in cloud_recent_results.csv for Session/H2H/Form tracking
         keep_cut = int((now_utc - timedelta(days=14)).timestamp())
         merged = merged[merged["Timestamp"] >= min(min_base_ts, keep_cut)].copy()
         os.makedirs("data", exist_ok=True)
@@ -832,12 +850,11 @@ def build_v22_v23_picks(
             if h_norm in pending_players or a_norm in pending_players:
                 continue
 
-            # Pre-match intraday & form context
-            day_key = datetime.fromtimestamp(st_ts, tz=IST).strftime("%Y-%m-%d")
-            h_day = "".join(tracker.day_hist[(h_norm, day_key)])
-            a_day = "".join(tracker.day_hist[(a_norm, day_key)])
+            # Pre-match session & form context (midnight-safe 6-hour session window)
+            h_sess = tracker.get_session_hist(h_norm, st_ts, SESSION_GAP_MINS)
+            a_sess = tracker.get_session_hist(a_norm, st_ts, SESSION_GAP_MINS)
             # 1. Symmetric Freshness Filter
-            if (len(h_day) == 0) != (len(a_day) == 0):
+            if (len(h_sess) == 0) != (len(a_sess) == 0):
                 continue
 
             h_all, a_all = "".join(tracker.all_hist[h_norm]), "".join(tracker.all_hist[a_norm])
@@ -895,12 +912,12 @@ def build_v22_v23_picks(
                 is_h = out_lbl.startswith("Home")
                 opp = a_norm if is_h else h_norm
                 bp_all = h_all if is_h else a_all
-                opp_day = a_day if is_h else h_day
+                opp_sess = a_sess if is_h else h_sess
                 bp_ls, opp_ls = (h_ls, a_ls) if is_h else (a_ls, h_ls)
                 bp_rest = h_rest if is_h else a_rest
                 h2h_lost2 = len(h2h_list) >= 2 and all(w == opp for w in h2h_list[-2:])
 
-                if opp_day == "LL" or bp_all.endswith("WL") or bp_ls == (0, 3) or bp_rest < MIN_REST_MINS or h2h_lost2:
+                if opp_sess == "LL" or bp_all.endswith("WL") or bp_ls == (0, 3) or bp_rest < MIN_REST_MINS or h2h_lost2:
                     continue
 
                 tier = 1 if b_odd <= TIER1_MAX_ODD else 2
@@ -909,7 +926,7 @@ def build_v22_v23_picks(
                     badges.append("💎 AvgP >= 50%")
                 if sum(opp_ls) == 5:
                     badges.append("⚡ Opp 5-Set War")
-                if len(h_day) == 0 and len(a_day) == 0:
+                if len(h_sess) == 0 and len(a_sess) == 0:
                     badges.append("🧊 0v0 Fresh")
 
                 cand = {
