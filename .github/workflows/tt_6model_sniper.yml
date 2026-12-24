@@ -1,4 +1,4 @@
-name: V22+V23 Dual-Tier TT Sniper
+name: Option A — MAJORITY 6-Model TT Sniper
 
 on:
   workflow_dispatch:
@@ -16,17 +16,10 @@ on:
         description: "Cancel Slip ID(s) (e.g. 1 or 1,2)"
         type: string
         default: ""
-      strategy_mode:
-        description: "Odds Strategy"
-        type: choice
-        default: "dual_tier_200_260"
-        options:
-          - dual_tier_200_260
-          - tier1_200_230
       start_bankroll:
         description: "Starting Bankroll (₹)"
         type: string
-        default: "4000"
+        default: "5000"
       lead_mins:
         description: "Buffer before kickoff (mins)"
         type: string
@@ -48,7 +41,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run-v22-v23-sniper:
+  run-majority-6m-sniper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -64,7 +57,7 @@ jobs:
           path: |
             models/*.joblib
             data/*_state.joblib
-          key: lfs-models-states-v22v23-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
+          key: lfs-models-states-majority6m-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
 
       - name: Pull LFS Objects Only on Cache Miss
         if: steps.lfs-cache.outputs.cache-hit != 'true'
@@ -94,14 +87,13 @@ jobs:
           fi
           playwright install-deps chromium
 
-      - name: Run V22+V23 Dual-Tier Scan, Auto-Grade & Telegram Alerts
+      - name: Run Option A MAJORITY 6M Scan, Auto-Grade & Telegram Alerts
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
           CANCEL_SLIP_IDS: ${{ github.event.inputs.cancel_slip_id || '' }}
-          STRATEGY_MODE: ${{ github.event.inputs.strategy_mode || 'dual_tier_200_260' }}
-          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '4000' }}
+          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '5000' }}
           LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
           WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
           MAX_UPWARD_DRIFT: "0.00"
@@ -120,9 +112,9 @@ jobs:
         run: |
           git config user.name "tt-6model-bot"
           git config user.email "tt-6model-bot@users.noreply.github.com"
-          git add tt_v22_v23_sniper.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_v22_v23.json 2>/dev/null || true
+          git add tt_majority_6m.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_majority.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "V22+V23 Dual-Tier Sniper update [skip ci]"
+            git commit -m "Option A MAJORITY 6M Sniper update [skip ci]"
             git pull --rebase origin HEAD || true
             git push
           fi

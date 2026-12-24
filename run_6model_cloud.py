@@ -1,24 +1,19 @@
 """
-Headless Cloud Runner for V22 + V23 Dual-Tier TT Sniper
-Models: V22 + V23 (Consensus: Each EV >= 4.0% | Avg EV 6.0%-16.0% | Std <= 2.5%)
-Markets: Home ML, Away ML, Home +1.5 Sets, Away +1.5 Sets (Max 1 best-EV pick/match)
-
-Strategies:
-- dual_tier_200_260 (Default):
-  - 🔥 Tier 1 (2.00x - 2.30x): Full Stake (₹200 flat | ₹100 if BR < ₹3,000 | 2.5% if BR >= ₹8,000)
-  - ⚡ Tier 2 (2.31x - 2.60x): Half Stake (₹100 flat | ₹50 if BR < ₹3,000 | 1.25% if BR >= ₹8,000)
-- tier1_200_230 (Optional):
-  - 🔥 Tier 1 Only (2.00x - 2.30x): Full Stake
-
-Locked Anti-Trap Filters:
-- Symmetric Freshness (session-based 6h gap: both 0 prior in session OR both 1+ prior)
-- Rest >= 45 mins since backed player's last match
-- Cut Backed Player swept 0-3 in last match
-- Cut Backed Player last 2 matches = W-L
-- Cut Opponent 0W-2L in current session
-- Cut Backed Player lost last 2 H2H to this opponent
-- Live Odds Guard: MAX_UPWARD_DRIFT = 0.00 (blocks rising odds)
-- Daily Stop-Loss Brake: pauses new picks if today's net <= -₹450
+Headless Cloud Runner for Option A — MAJORITY 6-Model TT Sniper (V18–V23)
+Models:
+  - Elite-5 Consensus: V19, V20, V21, V22, V23 (Avg EV >= 5.0% | Min Model EV >= 2.0%)
+  - Independent Brain Agreement: V18, V22, V23 (Std <= 3.0% base / <= 2.5% R5 & R6)
+Markets: Home ML, Away ML, Home +1.5 Sets, Away +1.5 Sets (Best-of-5 leagues only)
+Odds Band: 2.00x - 2.45x | Live Odds Guard: MAX_UPWARD_DRIFT = 0.00
+3-Edge Base (Must hit >= 1):
+  1. +1.5 Sets Market
+  2. Opponent just played a 5-Set War (3-2 / 2-3)
+  3. Low-Chaos Matchup (Rolling 8-match Brier Error <= 0.23)
+Majority Gate (At least 2 of 3 rules must pass):
+  - R1: Sym(6h) & Opp != 0W-2L & BP Rest >= 45m & Odds <= 2.45
+  - R6: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Opp didn't win 3-0 & Odds <= 2.45
+  - R5: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Odds 2.12-2.45 & No 06-12 IST
+Bankroll & Staking: ₹5,000 Start | Pure 2.5% Compounding (starts at ₹125, rounded to ₹5) | No Daily Stop-Loss
 """
 from __future__ import annotations
 
@@ -37,6 +32,10 @@ import numpy as np
 import pandas as pd
 
 import db_tt as db_mod
+import engine_tt_v18 as eng18
+import engine_tt_v19 as eng19
+import engine_tt_v20 as eng20
+import engine_tt_v21 as eng21
 import engine_tt_v22 as eng22
 import engine_tt_v23 as eng23
 from features_tt_v22 import norm_league
@@ -56,23 +55,30 @@ from scraper_tt import (
 )
 
 # =====================================================================
-# DEDICATED DATABASE FOR V22 + V23 DUAL-TIER SNIPER
+# DEDICATED DATABASE FOR OPTION A (MAJORITY 6-MODEL)
 # =====================================================================
-DB_PATH = "tt_v22_v23_sniper.db"
+DB_PATH = "tt_majority_6m.db"
 for _attr in ("DB_FILE", "DB_PATH", "DB_NAME", "DEFAULT_DB_PATH"):
     if hasattr(db_mod, _attr):
         setattr(db_mod, _attr, DB_PATH)
 
 ENGINES = {
+    "V18": (eng18, os.path.join("data", "v18_state.joblib"), "run_v18_engine"),
+    "V19": (eng19, os.path.join("data", "v19_state.joblib"), "run_v19_engine"),
+    "V20": (eng20, os.path.join("data", "v20_state.joblib"), "run_v20_engine"),
+    "V21": (eng21, None, "run_v21_engine"),
     "V22": (eng22, os.path.join("data", "v22_state.joblib"), "run_v22_engine"),
     "V23": (eng23, os.path.join("data", "v23_state.joblib"), "run_v23_engine"),
 }
+ELITE5 = ("V19", "V20", "V21", "V22", "V23")
+INDEP3 = ("V18", "V22", "V23")
+
 for _m_eng, _, _ in ENGINES.values():
     if hasattr(_m_eng, "DEFAULT_DB_PATH"):
         _m_eng.DEFAULT_DB_PATH = DB_PATH
 
 RECENT_RESULTS_CSV = os.path.join("data", "cloud_recent_results.csv")
-OPENING_ODDS_PATH = os.path.join("data", "opening_odds_v22_v23.json")
+OPENING_ODDS_PATH = os.path.join("data", "opening_odds_majority.json")
 SUMMARY_MD_PATH = "LATEST_PICKS.md"
 DASHBOARD_JSON_PATH = os.path.join("docs", "dashboard_data.json")
 
@@ -91,22 +97,14 @@ BANNED_LEAGUES_EXTRA = {
     "tt-cup. czech republic",
 }
 
-# Strategy presets: (min_odd, max_odd, min_each_ev_pct, min_avg_ev_pct, max_avg_ev_pct, max_std_pct)
-STRATEGY_PRESETS = {
-    "dual_tier_200_260": (2.00, 2.60, 4.0, 6.0, 16.0, 2.5),
-    "tier1_200_230":     (2.00, 2.30, 4.0, 6.0, 16.0, 2.5),
-}
-
-TIER1_MAX_ODD = 2.30
+MIN_ODD = 2.00
+MAX_ODD = 2.45
+MIN_AVG_EV = 5.0
+MIN_EACH_EV = 2.0
+MAX_BASE_STD = 3.0
 MIN_REST_MINS = 45.0
-SESSION_GAP_MINS = 360.0  # 6 hours gap defines a fresh session (midnight-safe)
-
-STEP_DOWN_THRESHOLD = 3000.0
-STEP_DOWN_STAKE = 100.0
-STANDARD_FLAT_STAKE = 200.0
-COMPOUND_START = 8000.0
-COMPOUND_PCT = 0.025
-DAILY_STOP_LOSS = -450.0
+SESSION_GAP_MINS = 360.0  # 6-hour continuous session window (midnight-safe)
+COMPOUND_PCT = 0.025      # 2.5% compounding
 
 
 def _env_float(name: str, default: float) -> float:
@@ -134,11 +132,26 @@ def _env_bool(name: str, default: bool) -> bool:
     return default
 
 
+def _league_family(league_name: str) -> str:
+    s = str(league_name or "").strip().lower()
+    if "pro league" in s or "liga pro" in s:
+        return "ProLeague"
+    if "setka" in s:
+        return "SetkaCup"
+    if "tt-cup" in s or "tt cup" in s:
+        return "TT-Cup"
+    if "elite" in s:
+        return "EliteSeries"
+    return "Other"
+
+
 def _is_banned_league(league_name: str) -> bool:
     raw_low = str(league_name or "").strip().lower()
-    if raw_low in BANNED_LEAGUES_EXTRA:
+    if raw_low in BANNED_LEAGUES_EXTRA or "masters" in raw_low:
         return True
-    for eng in (eng22, eng23):
+    if _league_family(raw_low) == "Other":
+        return True
+    for eng, _, _ in ENGINES.values():
         bl = getattr(eng, "BLACKLIST_LEAGUES", set()) or set()
         if league_name in bl or raw_low in {str(x).strip().lower() for x in bl}:
             return True
@@ -285,55 +298,69 @@ def _update_clv_closing(match_id: int, odds: dict):
 
 
 # =====================================================================
-# 1. V22 + V23 STATE LOADER + SESSION/INTRADAY TRACKER BUILDER
+# 1. 6-MODEL STATE LOADER + SESSION/CHAOS TRACKER BUILDER
 # =====================================================================
 class IntradayStateTracker:
-    """Chronological pre-match session, form, H2H, and rest tracker (zero leakage)."""
+    """Chronological pre-match session, last-score, rest, and rolling Brier chaos tracker."""
 
     def __init__(self, history_df: pd.DataFrame):
         self.recent_matches = defaultdict(list)  # player -> list[(ts, "W"|"L")]
-        self.all_hist = defaultdict(lambda: deque(maxlen=5))
-        self.h2h_hist = defaultdict(lambda: deque(maxlen=5))
         self.last_score: dict[str, tuple[int, int]] = {}
         self.last_ts: dict[str, int] = {}
+        self.player_brier = defaultdict(lambda: deque(maxlen=8))
 
-        if history_df is None or history_df.empty:
-            return
+        if history_df is not None and not history_df.empty:
+            df_s = history_df.sort_values(["Timestamp", "MatchID"], kind="mergesort")
+            for r in df_s.itertuples(index=False):
+                ts = int(getattr(r, "Timestamp", 0) or 0)
+                if ts <= 0:
+                    continue
+                hs, as_ = int(getattr(r, "HomeSets", 0) or 0), int(getattr(r, "AwaySets", 0) or 0)
+                if hs == as_:
+                    continue
+                h = norm_player(str(getattr(r, "HomeTeam", "") or ""))
+                a = norm_player(str(getattr(r, "AwayTeam", "") or ""))
+                if not h or not a:
+                    continue
+                if hs > as_:
+                    self.recent_matches[h].append((ts, "W"))
+                    self.recent_matches[a].append((ts, "L"))
+                else:
+                    self.recent_matches[a].append((ts, "W"))
+                    self.recent_matches[h].append((ts, "L"))
+                self.last_score[h] = (hs, as_)
+                self.last_score[a] = (as_, hs)
+                self.last_ts[h] = ts
+                self.last_ts[a] = ts
 
-        df_s = history_df.sort_values(["Timestamp", "MatchID"], kind="mergesort")
-        for r in df_s.itertuples(index=False):
-            ts = int(getattr(r, "Timestamp", 0) or 0)
-            if ts <= 0:
-                continue
-            hs, as_ = int(getattr(r, "HomeSets", 0) or 0), int(getattr(r, "AwaySets", 0) or 0)
-            if hs == as_:
-                continue
-            h = norm_player(str(getattr(r, "HomeTeam", "") or ""))
-            a = norm_player(str(getattr(r, "AwayTeam", "") or ""))
-            if not h or not a:
-                continue
-            pair = (min(h, a), max(h, a))
-
-            if hs > as_:
-                self.recent_matches[h].append((ts, "W"))
-                self.all_hist[h].append("W")
-                self.recent_matches[a].append((ts, "L"))
-                self.all_hist[a].append("L")
-                self.h2h_hist[pair].append(h)
-            else:
-                self.recent_matches[a].append((ts, "W"))
-                self.all_hist[a].append("W")
-                self.recent_matches[h].append((ts, "L"))
-                self.all_hist[h].append("L")
-                self.h2h_hist[pair].append(a)
-
-            self.last_score[h] = (hs, as_)
-            self.last_score[a] = (as_, hs)
-            self.last_ts[h] = ts
-            self.last_ts[a] = ts
+        # Populate rolling Brier chaos from finished DB matches that have bookie odds
+        try:
+            finished = []
+            for row in db_mod.get_all_matches():
+                m = db_mod.get_match_by_id(row[0])
+                if not m or m.get("status") != "Finished":
+                    continue
+                sc = str(m.get("actual_score") or "")
+                if ":" not in sc:
+                    continue
+                hs, as_ = [int(x) for x in sc.split(":", 1)]
+                if hs == as_:
+                    continue
+                bookie = m.get("bookie_odds") or {}
+                h_o = float(bookie.get("Moneyline | Home ML") or bookie.get("Home ML") or 0.0)
+                a_o = float(bookie.get("Moneyline | Away ML") or bookie.get("Away ML") or 0.0)
+                if h_o > 1.01 and a_o > 1.01:
+                    finished.append((int(m.get("start_ts") or 0), norm_player(m["home_team"]), norm_player(m["away_team"]), hs, as_, h_o, a_o))
+            finished.sort(key=lambda x: x[0])
+            for _, h, a, hs, as_, h_o, a_o in finished:
+                fair_h = (1.0 / h_o) / ((1.0 / h_o) + (1.0 / a_o))
+                err = (fair_h - (1.0 if hs > as_ else 0.0)) ** 2
+                self.player_brier[h].append(err)
+                self.player_brier[a].append(err)
+        except Exception:
+            pass
 
     def get_session_hist(self, player: str, target_ts: int, gap_mins: float = SESSION_GAP_MINS) -> str:
-        """Returns chronological W/L string for the player's current continuous session."""
         matches = self.recent_matches.get(player)
         if not matches:
             return ""
@@ -350,11 +377,18 @@ class IntradayStateTracker:
         sess.reverse()
         return "".join(sess)
 
+    def get_avg_chaos(self, h_norm: str, a_norm: str) -> float:
+        hc = float(np.mean(self.player_brier[h_norm])) if len(self.player_brier[h_norm]) >= 3 else 0.25
+        ac = float(np.mean(self.player_brier[a_norm])) if len(self.player_brier[a_norm]) >= 3 else 0.25
+        return 0.5 * (hc + ac)
+
 
 def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTracker]:
     state_cache = {}
     min_base_ts = 10**18
     for tag, (eng, st_path, _) in ENGINES.items():
+        if not st_path:
+            continue
         if st_path not in state_cache:
             if not os.path.exists(st_path):
                 raise FileNotFoundError(f"Missing {st_path} for {tag}. Export it locally and commit to data/.")
@@ -406,7 +440,6 @@ def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTr
         a = merged[has_id].drop_duplicates(subset=["MatchID"], keep="last")
         b = merged[~has_id].drop_duplicates(subset=["Timestamp", "HomeTeam", "AwayTeam", "HomeSets", "AwaySets"], keep="last")
         merged = pd.concat([a, b], ignore_index=True).sort_values(["Timestamp", "MatchID"], kind="mergesort").reset_index(drop=True)
-        # Keep last 14 days in cloud_recent_results.csv for Session/H2H/Form tracking
         keep_cut = int((now_utc - timedelta(days=14)).timestamp())
         merged = merged[merged["Timestamp"] >= min(min_base_ts, keep_cut)].copy()
         os.makedirs("data", exist_ok=True)
@@ -417,6 +450,8 @@ def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTr
     max_csv_ts = int(merged["Timestamp"].max()) if not merged.empty else 0
     replayed_log = []
     for tag, (eng, st_path, _) in ENGINES.items():
+        if not st_path:
+            continue
         st, mts = state_cache[st_path]
         sub = merged[merged["Timestamp"] > mts] if not merged.empty else pd.DataFrame()
         if not sub.empty and hasattr(eng, "_feed_dataframe_to_state"):
@@ -425,7 +460,7 @@ def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTr
         eng._CACHE["max_csv_ts"] = max(max_csv_ts, mts)
         replayed_log.append(f"{tag}:{len(sub)}")
 
-    print(f"[State] Loaded V22/V23 states | Replayed -> {', '.join(replayed_log)} | Tracker rows: {len(merged)}")
+    print(f"[State] Loaded 6-Model states | Replayed -> {', '.join(replayed_log)} | Tracker rows: {len(merged)}")
     return fresh_rows, tracker
 
 
@@ -553,14 +588,12 @@ def _eval_leg(outcome_lbl: str, hs: int, as_: int) -> str:
     if outcome_lbl == "Away ML": return "Won" if diff < 0 else "Lost"
     if outcome_lbl == "Home +1.5 Sets": return "Won" if diff >= -1 else "Lost"
     if outcome_lbl == "Away +1.5 Sets": return "Won" if diff <= 1 else "Lost"
-    if outcome_lbl == "Home +2.5 Sets": return "Won" if diff >= -2 else "Lost"
-    if outcome_lbl == "Away +2.5 Sets": return "Won" if diff <= 2 else "Lost"
     return "Pending"
 
 
-def _is_v22v23_slip(sl: dict) -> bool:
+def _is_majority_slip(sl: dict) -> bool:
     t = str(sl.get("slip_title") or "").upper()
-    return ("TIER 1" in t) or ("TIER 2" in t) or ("V22+V23" in t)
+    return ("MAJORITY" in t) or ("6M" in t)
 
 
 def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = False) -> list[dict]:
@@ -654,7 +687,7 @@ def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = F
             slip_res, payout, net = "Pending", 0.0, 0.0
 
         db_mod.update_slip_grade(sl["id"], legs, slip_res, payout, net)
-        if slip_res in ("Won", "Lost") and prev_res != slip_res and _is_v22v23_slip(sl):
+        if slip_res in ("Won", "Lost") and prev_res != slip_res and _is_majority_slip(sl):
             sl_copy = dict(sl)
             sl_copy.update({"legs": legs, "result": slip_res, "payout": payout, "net_profit": net})
             newly_settled.append(sl_copy)
@@ -680,7 +713,6 @@ def run_headless_scan(
 ) -> tuple[int, int, int, set[str]]:
     live_games, line_games = fetch_1xlite_live_and_line_tt(base_url, headless=True)
 
-    # Track players currently playing a live match right now
     live_players = set()
     for lg in (live_games or []):
         for k in ("home_team", "away_team"):
@@ -701,8 +733,6 @@ def run_headless_scan(
     for g in clean_sel:
         h_prev = extract_player_last5_from_results(fresh_rows, g["home_team"], g["start_ts"], 5)
         a_prev = extract_player_last5_from_results(fresh_rows, g["away_team"], g["start_ts"], 5)
-        if "masters" in str(g.get("league", "")).lower():
-            g["best_of"] = 7
         mid = db_mod.save_match(
             g["game_id"], g["start_ts"], g["ist_time"], g["match_date"],
             g["league"], g["best_of"], g["home_team"], g["away_team"],
@@ -738,9 +768,7 @@ def run_headless_scan(
             st_ts = int(m.get("start_ts") or 0)
             if st_ts < min_start_ts or st_ts > full_horizon:
                 continue
-            if "masters" in str(m.get("league") or "").lower() or int(m.get("best_of") or 5) == 7:
-                continue
-            if _is_banned_league(m.get("league", "")):
+            if int(m.get("best_of") or 5) != 5 or _is_banned_league(m.get("league", "")):
                 continue
             bookie = m.get("bookie_odds") or {}
             _record_opening_odds(open_odds_store, mid, bookie)
@@ -764,7 +792,7 @@ def run_headless_scan(
 
 
 # =====================================================================
-# 4. V22 + V23 DUAL-TIER CONSENSUS & ANTI-TRAP EVALUATOR
+# 4. OPTION A — MAJORITY 6-MODEL EVALUATOR
 # =====================================================================
 def _extract_probs(oo: dict) -> dict[str, dict]:
     out = {}
@@ -775,7 +803,6 @@ def _extract_probs(oo: dict) -> dict[str, dict]:
                 "u_key": item["u_key"],
                 "market": item["market"],
                 "prob_pct": float(item["prob_pct"]),
-                "fair_odds": item.get("fair_odds", 0.0),
             }
     return out
 
@@ -802,19 +829,14 @@ def _get_used_matches_and_pending_players() -> tuple[set[int], set[str], set[str
     return used_mids, used_gids, pending_players
 
 
-def build_v22_v23_picks(
+def build_majority_6m_picks(
     lead_mins: int,
     window_hrs: float,
     max_upward_drift: float,
     open_odds_store: dict,
-    strategy_mode: str,
     tracker: IntradayStateTracker,
     live_players: set[str],
 ) -> tuple[list[dict], list[dict]]:
-    min_o, max_o, min_each_ev, min_avg_ev, max_avg_ev, max_std = STRATEGY_PRESETS.get(
-        strategy_mode, STRATEGY_PRESETS["dual_tier_200_260"]
-    )
-
     now_ist = datetime.now(IST)
     dates_check = [now_ist.strftime("%Y-%m-%d"), (now_ist + timedelta(days=1)).strftime("%Y-%m-%d")]
     now_ts = int(datetime.now(timezone.utc).timestamp())
@@ -837,9 +859,7 @@ def build_v22_v23_picks(
             if st_ts < min_start_ts or st_ts > max_start_ts:
                 continue
             bookie = m.get("bookie_odds") or {}
-            if not bookie or int(m.get("best_of") or 5) == 7:
-                continue
-            if _is_banned_league(m.get("league", "")):
+            if not bookie or int(m.get("best_of") or 5) != 5 or _is_banned_league(m.get("league", "")):
                 continue
 
             gid_s = str(m.get("game_id") or "").strip()
@@ -850,22 +870,20 @@ def build_v22_v23_picks(
             if h_norm in pending_players or a_norm in pending_players:
                 continue
 
-            # Pre-match session & form context (midnight-safe 6-hour session window)
             h_sess = tracker.get_session_hist(h_norm, st_ts, SESSION_GAP_MINS)
             a_sess = tracker.get_session_hist(a_norm, st_ts, SESSION_GAP_MINS)
-            # 1. Symmetric Freshness Filter
-            if (len(h_sess) == 0) != (len(a_sess) == 0):
+            is_sym = (len(h_sess) == 0) == (len(a_sess) == 0)
+            if not is_sym:
                 continue
 
-            h_all, a_all = "".join(tracker.all_hist[h_norm]), "".join(tracker.all_hist[a_norm])
             h_ls = tracker.last_score.get(h_norm, (0, 0))
             a_ls = tracker.last_score.get(a_norm, (0, 0))
             h_rest = (st_ts - tracker.last_ts[h_norm]) / 60.0 if h_norm in tracker.last_ts else 999.0
             a_rest = (st_ts - tracker.last_ts[a_norm]) / 60.0 if a_norm in tracker.last_ts else 999.0
-            pair = (min(h_norm, a_norm), max(h_norm, a_norm))
-            h2h_list = list(tracker.h2h_hist[pair])
+            avg_chaos = tracker.get_avg_chaos(h_norm, a_norm)
+            hr_ist = datetime.fromtimestamp(st_ts, tz=IST).hour
 
-            # Run V22 and V23
+            # Run all 6 models (V18-V23)
             model_probs = {}
             is_blacklisted = False
             for tag, (eng, _, fn_name) in ENGINES.items():
@@ -880,71 +898,70 @@ def build_v22_v23_picks(
 
             best_for_match = None
             for out_lbl in ALLOWED_OUTCOMES:
-                ref_info = model_probs["V22"].get(out_lbl) or model_probs["V23"].get(out_lbl)
-                if not ref_info:
+                if any(out_lbl not in model_probs[t] for t in ENGINES):
                     continue
+                ref_info = model_probs["V22"][out_lbl]
                 u_key = ref_info["u_key"]
                 b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
-                if not (min_o <= b_odd <= max_o):
+                if not (MIN_ODD <= b_odd <= MAX_ODD):
                     continue
 
-                # Strict Live Odds Guard: block any upward drift (> 0.00)
                 drift = _get_odds_drift(open_odds_store, mid, u_key, b_odd)
                 if drift > max_upward_drift:
                     continue
 
-                if out_lbl not in model_probs["V22"] or out_lbl not in model_probs["V23"]:
-                    continue
-                p22 = model_probs["V22"][out_lbl]["prob_pct"]
-                p23 = model_probs["V23"][out_lbl]["prob_pct"]
+                e5_probs = [model_probs[t][out_lbl]["prob_pct"] / 100.0 for t in ELITE5]
+                i3_probs = [model_probs[t][out_lbl]["prob_pct"] / 100.0 for t in INDEP3]
+                avg_p = float(np.mean(e5_probs))
+                avg_ev = (avg_p * b_odd - 1.0) * 100.0
+                min_e5_ev = (min(e5_probs) * b_odd - 1.0) * 100.0
+                std_i3 = float(np.std(i3_probs)) * 100.0
 
-                min_ev_pct = ((min(p22, p23) / 100.0) * b_odd - 1.0) * 100.0
-                if min_ev_pct < min_each_ev:
-                    continue
-
-                avg_p = (p22 + p23) / 2.0
-                std_p = float(np.std([p22, p23]))
-                ev_pct = ((avg_p / 100.0) * b_odd - 1.0) * 100.0
-                if std_p > max_std or not (min_avg_ev <= ev_pct <= max_avg_ev):
+                if avg_ev < MIN_AVG_EV or min_e5_ev < MIN_EACH_EV or std_i3 > MAX_BASE_STD:
                     continue
 
-                # Hard Anti-Trap Filters
                 is_h = out_lbl.startswith("Home")
-                opp = a_norm if is_h else h_norm
-                bp_all = h_all if is_h else a_all
                 opp_sess = a_sess if is_h else h_sess
-                bp_ls, opp_ls = (h_ls, a_ls) if is_h else (a_ls, h_ls)
+                opp_ls = a_ls if is_h else h_ls
                 bp_rest = h_rest if is_h else a_rest
-                h2h_lost2 = len(h2h_list) >= 2 and all(w == opp for w in h2h_list[-2:])
 
-                if opp_sess == "LL" or bp_all.endswith("WL") or bp_ls == (0, 3) or bp_rest < MIN_REST_MINS or h2h_lost2:
+                # 3-Edge Base
+                is_p15 = "+1.5" in out_lbl
+                opp_5set = (sum(opp_ls) == 5)
+                low_chaos = (avg_chaos <= 0.23)
+                if not (is_p15 or opp_5set or low_chaos):
                     continue
 
-                tier = 1 if b_odd <= TIER1_MAX_ODD else 2
-                badges = []
-                if avg_p >= 50.0:
-                    badges.append("💎 AvgP >= 50%")
-                if sum(opp_ls) == 5:
-                    badges.append("⚡ Opp 5-Set War")
-                if len(h_sess) == 0 and len(a_sess) == 0:
-                    badges.append("🧊 0v0 Fresh")
+                # Option A Majority Rules (at least 2 of 3 must pass)
+                opp_not_ll = (opp_sess != "LL")
+                opp_swept_win = (opp_ls == (3, 0))
+                r1 = is_sym and opp_not_ll and (bp_rest >= MIN_REST_MINS) and (b_odd <= MAX_ODD)
+                r6 = is_sym and opp_not_ll and (std_i3 <= 2.5) and (not opp_swept_win) and (b_odd <= MAX_ODD)
+                r5 = is_sym and opp_not_ll and (std_i3 <= 2.5) and (2.12 < b_odd <= MAX_ODD) and (not (6 <= hr_ist < 12))
+                hits = int(r1) + int(r6) + int(r5)
+                if hits < 2:
+                    continue
+
+                triggers = [t for t, f in [("💎 +1.5 Sets", is_p15), ("⚡ Opp 5-Set", opp_5set), ("🎯 Low-Chaos", low_chaos)] if f]
+                rules_hit = [rn for rn, f in [("R1", r1), ("R5", r5), ("R6", r6)] if f]
 
                 cand = {
-                    "tier": tier,
-                    "strat_label": "🔥 TIER 1 (V22+V23)" if tier == 1 else "⚡ TIER 2 (V22+V23)",
-                    "badges": badges,
-                    "Pick Key": f"V22V23|{mid}|{u_key}",
+                    "hits": hits,
+                    "strat_label": f"🏆 MAJORITY 6M ({hits}/3)",
+                    "triggers": triggers,
+                    "rules_hit": rules_hit,
+                    "Pick Key": f"MAJ6M|{mid}|{u_key}",
                     "U Key": u_key, "Match ID": mid, "Game ID": gid_s,
                     "Start TS": st_ts, "Match Date": m["match_date"],
                     "IST Time": m["ist_time"], "League": m["league"],
                     "Match": f"{m['home_team']} vs {m['away_team']}",
                     "Home Norm": h_norm, "Away Norm": a_norm,
                     "Market": ref_info["market"], "Outcome": out_lbl,
-                    "Bookie Odds": b_odd, "Fair Odds": round(100.0 / max(avg_p, 1.0), 2),
-                    "Drift": drift, "Avg Prob": round(avg_p, 2),
-                    "Model Std": round(std_p, 2), "EV %": round(ev_pct, 2),
-                    "Min EV %": round(min_ev_pct, 2),
-                    "Model Probs": {"V22": round(p22, 1), "V23": round(p23, 1)},
+                    "Bookie Odds": b_odd, "Fair Odds": round(1.0 / max(avg_p, 0.01), 2),
+                    "Drift": drift, "Avg Prob": round(avg_p * 100.0, 2),
+                    "Model Std": round(std_i3, 2), "EV %": round(avg_ev, 2),
+                    "Min EV %": round(min_e5_ev, 2),
+                    "Model Probs": {t: round(model_probs[t][out_lbl]["prob_pct"], 1) for t in ENGINES},
                     "URL": m.get("odds_url", ""),
                     "recheck_ist": datetime.fromtimestamp(max(st_ts - 600, 0), tz=IST).strftime("%H:%M IST"),
                 }
@@ -957,9 +974,9 @@ def build_v22_v23_picks(
                 else:
                     ready_picks.append(best_for_match)
 
-    ready_picks.sort(key=lambda x: (x["tier"], -x["EV %"], x["Model Std"]))
+    ready_picks.sort(key=lambda x: (-x["hits"], -x["EV %"], x["Model Std"]))
     recheck_picks.sort(key=lambda x: x["Start TS"])
-    print(f"[Pool] V22+V23 Ready: {len(ready_picks)} | Live-Overlap Watchlist: {len(recheck_picks)}")
+    print(f"[Pool] MAJORITY 6M Ready: {len(ready_picks)} | Live-Overlap Watchlist: {len(recheck_picks)}")
     return ready_picks, recheck_picks
 
 
@@ -996,7 +1013,7 @@ def _calc_board(slips: list[dict]) -> dict:
 
 
 def _scoreboards(today_date: str):
-    all_slips = [s for s in (db_mod.get_slips(None) or []) if _is_v22v23_slip(s)]
+    all_slips = [s for s in (db_mod.get_slips(None) or []) if _is_majority_slip(s)]
     today_slips = [s for s in all_slips if str(s.get("match_date") or "") == today_date]
     pend = sorted([s for s in all_slips if s.get("result") not in ("Won", "Lost")], key=lambda x: int(x.get("id") or 0), reverse=True)
     settled = sorted([s for s in all_slips if s.get("result") in ("Won", "Lost")], key=lambda x: int(x.get("id") or 0), reverse=True)
@@ -1007,52 +1024,42 @@ def _wallet_snapshot(start_bankroll: float, sb_all: dict, pending_slips: list[di
     equity = max(500.0, round(start_bankroll + float(sb_all["net"]), 2))
     locked = round(sum(float(s.get("stake") or 0.0) for s in pending_slips), 2)
     free_cash = round(max(0.0, equity - locked), 2)
-    if equity < STEP_DOWN_THRESHOLD:
-        t1_stake = STEP_DOWN_STAKE
-        stake_lbl = "Step-Down"
-    elif equity < COMPOUND_START:
-        t1_stake = STANDARD_FLAT_STAKE
-        stake_lbl = "Flat"
-    else:
-        t1_stake = max(200.0, round(equity * COMPOUND_PCT, 0))
-        stake_lbl = f"{COMPOUND_PCT * 100:.1f}%"
-    t2_stake = round(t1_stake / 2.0, 0)
+    # Pure 2.5% compounding, rounded to nearest ₹5 (₹125 on ₹5,000)
+    stake = max(50.0, round((equity * COMPOUND_PCT) / 5.0) * 5.0)
     return {
         "equity": equity,
         "locked": locked,
         "free_cash": free_cash,
-        "t1_stake": t1_stake,
-        "t2_stake": t2_stake,
-        "stake_lbl": stake_lbl,
+        "stake": stake,
         "scan_cap": round(equity * 0.25, 0),
     }
 
 
 def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict) -> str:
-    lines = [
-        "<b>📈 V22+V23 Dual-Tier Scoreboard</b>",
-        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
+    return "\n".join([
+        "<b>📈 Option A — MAJORITY 6M Scoreboard</b>",
+        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Next Stake (2.5%):</b> ₹{wallet['stake']:,.0f}",
+        f"• <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
         f"• <b>Overall:</b> {sb_all['won']}W - {sb_all['lost']}L ({sb_all['wr']:.1f}% WR) | <b>Pending:</b> {sb_all['pending']}",
         f"• <b>Net Profit:</b> <b>₹{sb_all['net']:+,.0f}</b> | <b>ROI:</b> <b>{sb_all['roi']:+.2f}%</b>",
         f"• <b>Today:</b> {sb_today['won']}W - {sb_today['lost']}L | Net: <b>₹{sb_today['net']:+,.0f}</b>",
-    ]
-    return "\n".join(lines)
+    ])
 
 
-def _export_reports(date_str: str, slot_str: str, strategy_mode: str, wallet: dict, sb_all: dict, sb_today: dict, pend: list, settled: list):
+def _export_reports(date_str: str, slot_str: str, wallet: dict, sb_all: dict, sb_today: dict, pend: list, settled: list):
     os.makedirs(os.path.dirname(DASHBOARD_JSON_PATH), exist_ok=True)
     with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump({
             "updated_at": f"{date_str} {slot_str}",
-            "strategy": strategy_mode,
+            "strategy": "option_a_majority_6m",
             "bankroll": wallet["equity"], "locked_stake": wallet["locked"], "free_cash": wallet["free_cash"],
             "scoreboard": {"all": sb_all, "today": sb_today},
             "pending": pend, "history": settled,
         }, f, indent=2, default=str)
 
     md = [
-        "# 🎯 V22 + V23 Dual-Tier Sniper Report",
-        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **Free:** `₹{wallet['free_cash']:,.0f}`",
+        "# 🏆 Option A — MAJORITY 6-Model Sniper Report",
+        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **2.5% Stake:** `₹{wallet['stake']:,.0f}`",
         "",
         "| Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -1064,13 +1071,9 @@ def _export_reports(date_str: str, slot_str: str, strategy_mode: str, wallet: di
 
 
 def cancel_slips_by_ids(raw_ids: str) -> list[int]:
-    ids = []
-    for tok in re.split(r"[,\s]+", str(raw_ids or "").strip()):
-        if tok.isdigit():
-            ids.append(int(tok))
+    ids = [int(tok) for tok in re.split(r"[,\s]+", str(raw_ids or "").strip()) if tok.isdigit()]
     if not ids:
         return []
-
     deleted = []
     conn = sqlite3.connect(DB_PATH)
     try:
@@ -1091,13 +1094,12 @@ def main():
     _init_clv_table()
 
     run_mode = str(os.getenv("RUN_MODE", "scan_and_grade")).strip().lower()
-    strategy_mode = str(os.getenv("STRATEGY_MODE", "dual_tier_200_260")).strip().lower()
     base_url = str(os.getenv("BASE_URL", "")).strip() or DEFAULT_BASE_URL
     lead_mins = _env_int("LEAD_MINS", 15)
     window_hrs = _env_float("WINDOW_HRS", 3.0)
     max_gap = _env_int("MAX_GAP", 1)
     max_upward_drift = _env_float("MAX_UPWARD_DRIFT", 0.00)
-    start_bankroll = _env_float("START_BANKROLL", 4000.0)
+    start_bankroll = _env_float("START_BANKROLL", 5000.0)
     notify_empty = _env_bool("NOTIFY_IF_EMPTY", True)
     reverify_all = (run_mode == "reverify_and_grade") or _env_bool("REVERIFY_ALL", False)
 
@@ -1105,7 +1107,7 @@ def main():
     date_str = now_ist.strftime("%Y-%m-%d")
     slot_str = now_ist.strftime("%I:%M %p IST")
 
-    # 0. OPTIONAL: CANCEL SKIPPED SLIPS FROM PHONE
+    # 0. OPTIONAL: CANCEL SKIPPED SLIPS
     cancel_raw = str(os.getenv("CANCEL_SLIP_IDS", "")).strip()
     cancelled_ids = cancel_slips_by_ids(cancel_raw) if cancel_raw else []
     if cancelled_ids or run_mode == "cancel_only":
@@ -1118,8 +1120,7 @@ def main():
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
             )
         if run_mode == "cancel_only":
-            _export_reports(date_str, slot_str, strategy_mode, wallet, sb_all, sb_today, pend, settled)
-            print("[Done] Cancel-only run complete.")
+            _export_reports(date_str, slot_str, wallet, sb_all, sb_today, pend, settled)
             return
 
     open_odds_store = _load_opening_odds()
@@ -1131,7 +1132,7 @@ def main():
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
 
     if newly_settled or run_mode in ("reverify_and_grade", "grade_only"):
-        lines = [f"<b>📊 V22+V23 Settlement Update ({slot_str})</b>"]
+        lines = [f"<b>📊 MAJORITY 6M Settlement Update ({slot_str})</b>"]
         for sl in newly_settled:
             icon = "✅ WON" if sl["result"] == "Won" else "❌ LOST"
             lines.append(f"<b>{icon} | Slip #{sl['id']}</b> ({sl['combined_odds']}x | Net: <b>₹{sl['net_profit']:+,.0f}</b>)")
@@ -1141,7 +1142,7 @@ def main():
         lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today))
         send_telegram("\n".join(lines))
 
-    # 2. SCAN & EVALUATE V22+V23 DUAL-TIER PICKS
+    # 2. SCAN & EVALUATE OPTION A PICKS (NO DAILY STOP-LOSS)
     new_locked, recheck_sent = [], 0
     if run_mode not in ("grade_only", "reverify_and_grade"):
         scanned_n, _, refreshed_n, live_players = run_headless_scan(
@@ -1149,80 +1150,73 @@ def main():
         )
         _save_opening_odds(open_odds_store)
 
-        if sb_today["net"] <= DAILY_STOP_LOSS:
-            print(f"[Brake] Daily stop-loss hit (₹{sb_today['net']:+,.0f} <= ₹{DAILY_STOP_LOSS:,.0f}). Pausing new picks today.")
-            send_telegram(
-                f"🛑 <b>Daily Stop-Loss Hit (₹{sb_today['net']:+,.0f})</b> — New picks paused for today.\n\n"
-                + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
-            )
-        else:
-            ready_picks, recheck_picks = build_v22_v23_picks(
-                lead_mins, window_hrs, max_upward_drift, open_odds_store, strategy_mode, tracker, live_players
-            )
-            used_players_run = set()
-            avail_cash = min(wallet["scan_cap"], wallet["free_cash"])
+        ready_picks, recheck_picks = build_majority_6m_picks(
+            lead_mins, window_hrs, max_upward_drift, open_odds_store, tracker, live_players
+        )
+        used_players_run = set()
+        avail_cash = min(wallet["scan_cap"], wallet["free_cash"])
 
-            for pk in ready_picks:
-                pls = {pk["Home Norm"], pk["Away Norm"]}
-                if not pls.isdisjoint(used_players_run):
-                    continue
-                stake = wallet["t1_stake"] if pk["tier"] == 1 else wallet["t2_stake"]
-                if avail_cash < stake:
-                    continue
+        for pk in ready_picks:
+            pls = {pk["Home Norm"], pk["Away Norm"]}
+            if not pls.isdisjoint(used_players_run):
+                continue
+            stake = wallet["stake"]
+            if avail_cash < stake:
+                continue
 
-                title = f"{pk['strat_label']} | {pk['Outcome']} @ {pk['Bookie Odds']}x"
-                db_legs = [{
-                    "Pick Key": pk["Pick Key"], "Match ID": pk["Match ID"], "Game ID": pk["Game ID"],
-                    "Start TS": pk["Start TS"], "Match Date": pk["Match Date"], "IST Time": pk["IST Time"],
-                    "League": pk["League"], "Match": pk["Match"], "Market": pk["Market"],
-                    "Outcome": pk["Outcome"], "Bookie Odds": pk["Bookie Odds"], "Fair Odds": pk["Fair Odds"],
-                    "EV %": pk["EV %"],
-                }]
-                ch = {"V14 %": pk["Avg Prob"], "V13 %": pk["Avg Prob"], "V12 %": pk["Avg Prob"], "V11.5 %": pk["Avg Prob"], "V10 %": pk["Avg Prob"]}
-                sid, is_new = db_mod.save_slip(date_str, slot_str, title, db_legs, pk["Bookie Odds"], stake, ch)
-                if not is_new:
-                    continue
+            title = f"{pk['strat_label']} | {pk['Outcome']} @ {pk['Bookie Odds']}x"
+            db_legs = [{
+                "Pick Key": pk["Pick Key"], "Match ID": pk["Match ID"], "Game ID": pk["Game ID"],
+                "Start TS": pk["Start TS"], "Match Date": pk["Match Date"], "IST Time": pk["IST Time"],
+                "League": pk["League"], "Match": pk["Match"], "Market": pk["Market"],
+                "Outcome": pk["Outcome"], "Bookie Odds": pk["Bookie Odds"], "Fair Odds": pk["Fair Odds"],
+                "EV %": pk["EV %"],
+            }]
+            ch = {"V14 %": pk["Avg Prob"], "V13 %": pk["Avg Prob"], "V12 %": pk["Avg Prob"], "V11.5 %": pk["Avg Prob"], "V10 %": pk["Avg Prob"]}
+            sid, is_new = db_mod.save_slip(date_str, slot_str, title, db_legs, pk["Bookie Odds"], stake, ch)
+            if not is_new:
+                continue
 
-                _log_clv_alert(pk["Match ID"], pk["U Key"], pk["Outcome"], pk["Bookie Odds"])
-                avail_cash -= stake
-                used_players_run.update(pls)
-                code = _try_booking_code(base_url, pk)
-                new_locked.append(pk)
+            _log_clv_alert(pk["Match ID"], pk["U Key"], pk["Outcome"], pk["Bookie Odds"])
+            avail_cash -= stake
+            used_players_run.update(pls)
+            code = _try_booking_code(base_url, pk)
+            new_locked.append(pk)
 
-                mp_txt = f"V22:{pk['Model Probs']['V22']}% | V23:{pk['Model Probs']['V23']}%"
-                est_ret = round(stake * pk["Bookie Odds"], 0)
-                badge_txt = " | ".join(html.escape(b) for b in pk["badges"]) if pk["badges"] else "Standard Locked"
-                msg = [
-                    f"<b>{pk['strat_label']} #{sid}</b>",
-                    f"<b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Stake ({wallet['stake_lbl']}):</b> <b>₹{stake:,.0f}</b> | <b>Return:</b> ₹{est_ret:,.0f}",
-                    f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> (Min {pk['Min EV %']:+.1f}% | Std {pk['Model Std']:.1f}%)",
-                    "",
-                    f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
-                    f"↳ Pick: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b>",
-                    f"↳ Models: <code>{mp_txt}</code> (Avg: <b>{pk['Avg Prob']:.1f}%</b>)",
-                    f"🏷️ {badge_txt}",
-                ]
-                if code:
-                    msg.append(f"\n🎟️ <b>1xLite Code:</b> <code>{html.escape(code)}</code>")
-                send_telegram("\n".join(msg))
+            mp_txt = " | ".join(f"{t}:{pk['Model Probs'][t]}%" for t in ELITE5)
+            est_ret = round(stake * pk["Bookie Odds"], 0)
+            trig_txt = " + ".join(pk["triggers"])
+            rules_txt = ",".join(pk["rules_hit"])
+            msg = [
+                f"<b>{pk['strat_label']} #{sid}</b> [{rules_txt}]",
+                f"<b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Stake (2.5%):</b> <b>₹{stake:,.0f}</b> | <b>Return:</b> ₹{est_ret:,.0f}",
+                f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> (Min {pk['Min EV %']:+.1f}% | Std {pk['Model Std']:.1f}%)",
+                "",
+                f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
+                f"↳ Pick: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b>",
+                f"↳ Elite-5: <code>{mp_txt}</code> (Avg: <b>{pk['Avg Prob']:.1f}%</b>)",
+                f"🏷️ {html.escape(trig_txt)}",
+            ]
+            if code:
+                msg.append(f"\n🎟️ <b>1xLite Code:</b> <code>{html.escape(code)}</code>")
+            send_telegram("\n".join(msg))
 
-            # Send Watchlist Re-Check alerts for qualifying matches with an active live overlap
-            for pk in recheck_picks:
-                recheck_sent += 1
-                msg = [
-                    f"⏳ <b>WATCHLIST — RE-CHECK AT {html.escape(pk['recheck_ist'])}</b>",
-                    "<i>(Earlier match still live — re-run scan once finished)</i>",
-                    "",
-                    f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
-                    f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | EV: <b>{pk['EV %']:+.1f}%</b>",
-                ]
-                send_telegram("\n".join(msg))
+        for pk in recheck_picks:
+            recheck_sent += 1
+            msg = [
+                f"⏳ <b>WATCHLIST — RE-CHECK AT {html.escape(pk['recheck_ist'])}</b>",
+                "<i>(Earlier match still live — re-run scan once finished)</i>",
+                "",
+                f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
+                f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | EV: <b>{pk['EV %']:+.1f}%</b>",
+            ]
+            send_telegram("\n".join(msg))
 
         sb_all, sb_today, pend, settled = _scoreboards(date_str)
         wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
         if not new_locked and recheck_sent == 0 and notify_empty:
             send_telegram(
-                f"ℹ️ <b>V22+V23 Scan Done ({slot_str})</b>\n"
+                f"ℹ️ <b>MAJORITY 6M Scan Done ({slot_str})</b>\n"
                 f"New: {scanned_n} | Refreshed: {refreshed_n} | Picks: <b>0</b>\n\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
             )
@@ -1232,7 +1226,7 @@ def main():
     # 3. EXPORT JSON + MARKDOWN
     sb_all, sb_today, pend, settled = _scoreboards(date_str)
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
-    _export_reports(date_str, slot_str, strategy_mode, wallet, sb_all, sb_today, pend, settled)
+    _export_reports(date_str, slot_str, wallet, sb_all, sb_today, pend, settled)
     print(f"[Done] Wrote {SUMMARY_MD_PATH} & {DASHBOARD_JSON_PATH}")
 
 
