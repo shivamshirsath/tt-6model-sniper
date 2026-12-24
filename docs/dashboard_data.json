@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-24 03:16 PM IST",
+  "updated_at": "2026-12-24 03:44 PM IST",
   "strategy": "s6_200_260",
   "bankroll": 8646.5,
-  "locked_stake": 500.0,
-  "free_cash": 8146.5,
+  "locked_stake": 750.0,
+  "free_cash": 7896.5,
   "scoreboard": {
     "all": {
-      "total": 9,
-      "pending": 2,
+      "total": 10,
+      "pending": 3,
       "won": 3,
       "lost": 4,
       "settled": 7,
@@ -17,8 +17,8 @@
       "roi": 1.5714285714285716
     },
     "today": {
-      "total": 6,
-      "pending": 2,
+      "total": 7,
+      "pending": 3,
       "won": 1,
       "lost": 3,
       "settled": 4,
@@ -29,6 +29,40 @@
     }
   },
   "pending": [
+    {
+      "id": 12,
+      "created_at": "2026-12-24 15:48:03",
+      "match_date": "2026-12-24",
+      "scan_slot": "03:44 PM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home ML @ 2.15x",
+      "legs": [
+        {
+          "Pick Key": "S6|198|Moneyline | Home ML",
+          "Match ID": 198,
+          "Game ID": "782170841",
+          "Start TS": 1798117500,
+          "Match Date": "2026-12-24",
+          "IST Time": "18:35 IST",
+          "League": "Setka Cup",
+          "Match": "Vitaly Krohmal vs Avraham Nazrin",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.15,
+          "Fair Odds": 1.93,
+          "EV %": 11.21
+        }
+      ],
+      "combined_odds": 2.15,
+      "stake": 250.0,
+      "v14_prob": 51.73,
+      "v13_prob": 51.73,
+      "v12_prob": 51.73,
+      "v11_prob": 51.73,
+      "v10_prob": 51.73,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 11,
       "created_at": "2026-12-24 15:18:50",
