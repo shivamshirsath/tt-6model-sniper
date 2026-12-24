@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-24 07:12 AM IST",
+  "updated_at": "2026-12-24 08:29 AM IST",
   "strategy": "s6_200_260",
   "bankroll": 9039.0,
-  "locked_stake": 500.0,
-  "free_cash": 8539.0,
+  "locked_stake": 750.0,
+  "free_cash": 8289.0,
   "scoreboard": {
     "all": {
-      "total": 7,
-      "pending": 2,
+      "total": 8,
+      "pending": 3,
       "won": 3,
       "lost": 2,
       "settled": 5,
@@ -17,8 +17,8 @@
       "roi": 33.6
     },
     "today": {
-      "total": 4,
-      "pending": 2,
+      "total": 5,
+      "pending": 3,
       "won": 1,
       "lost": 1,
       "settled": 2,
@@ -29,6 +29,40 @@
     }
   },
   "pending": [
+    {
+      "id": 9,
+      "created_at": "2026-12-24 08:30:57",
+      "match_date": "2026-12-24",
+      "scan_slot": "08:29 AM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home ML @ 2.53x",
+      "legs": [
+        {
+          "Pick Key": "S6|111|Moneyline | Home ML",
+          "Match ID": 111,
+          "Game ID": "781879608",
+          "Start TS": 1798085100,
+          "Match Date": "2026-12-24",
+          "IST Time": "09:35 IST",
+          "League": "Setka Cup",
+          "Match": "Andrey Peretyatko vs Danylo Us",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.53,
+          "Fair Odds": 2.19,
+          "EV %": 15.62
+        }
+      ],
+      "combined_odds": 2.53,
+      "stake": 250.0,
+      "v14_prob": 45.7,
+      "v13_prob": 45.7,
+      "v12_prob": 45.7,
+      "v11_prob": 45.7,
+      "v10_prob": 45.7,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 8,
       "created_at": "2026-12-24 07:14:20",
