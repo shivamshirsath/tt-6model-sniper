@@ -1,6 +1,9 @@
-name: L3 High-Odds TT Sniper (V23+V19+V12)
+name: Option B TT Sniper (V10+V12+V16+V23)
 
 on:
+  schedule:
+    - cron: '*/30 * * * *'
+
   workflow_dispatch:
     inputs:
       mode:
@@ -19,14 +22,14 @@ on:
       strategy_mode:
         description: "Odds Strategy"
         type: choice
-        default: "l3_standard"
+        default: "b_200_260"
         options:
-          - l3_standard
-          - l4_strict
+          - b_200_260
+          - a_180_260
       start_bankroll:
         description: "Starting Bankroll (₹)"
         type: string
-        default: "8619"
+        default: "4000"
       lead_mins:
         description: "Buffer before kickoff (mins)"
         type: string
@@ -48,7 +51,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run-l3-sniper:
+  run-option-b-sniper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -64,7 +67,7 @@ jobs:
           path: |
             models/*.joblib
             data/*_state.joblib
-          key: lfs-models-states-v2-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
+          key: lfs-models-states-optb-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
 
       - name: Pull LFS Objects Only on Cache Miss
         if: steps.lfs-cache.outputs.cache-hit != 'true'
@@ -94,14 +97,14 @@ jobs:
           fi
           playwright install-deps chromium
 
-      - name: Run L3 High-Odds Scan, Auto-Grade & Telegram Alerts
+      - name: Run Option B Scan, Auto-Grade & Telegram Alerts
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
           CANCEL_SLIP_IDS: ${{ github.event.inputs.cancel_slip_id || '' }}
-          STRATEGY_MODE: ${{ github.event.inputs.strategy_mode || 'l3_standard' }}
-          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '8619' }}
+          STRATEGY_MODE: ${{ github.event.inputs.strategy_mode || 'b_200_260' }}
+          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '4000' }}
           LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
           WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
           MAX_UPWARD_DRIFT: "0.10"
@@ -120,9 +123,9 @@ jobs:
         run: |
           git config user.name "tt-6model-bot"
           git config user.email "tt-6model-bot@users.noreply.github.com"
-          git add tt_l3_high_odds.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_l3.json 2>/dev/null || true
+          git add tt_option_b_sniper.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_opt_b.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "L3 High-Odds Sniper update [skip ci]"
+            git commit -m "Option B Sniper update [skip ci]"
             git pull --rebase origin HEAD || true
             git push
           fi
