@@ -1,34 +1,104 @@
 {
-  "updated_at": "2026-12-24 09:03 AM IST",
+  "updated_at": "2026-12-24 03:16 PM IST",
   "strategy": "s6_200_260",
-  "bankroll": 8499.0,
+  "bankroll": 8646.5,
   "locked_stake": 500.0,
-  "free_cash": 7999.0,
+  "free_cash": 8146.5,
   "scoreboard": {
     "all": {
-      "total": 7,
+      "total": 9,
       "pending": 2,
-      "won": 2,
-      "lost": 3,
-      "settled": 5,
-      "wr": 40.0,
-      "staked": 1250.0,
-      "net": -120.0,
-      "roi": -9.6
+      "won": 3,
+      "lost": 4,
+      "settled": 7,
+      "wr": 42.857142857142854,
+      "staked": 1750.0,
+      "net": 27.5,
+      "roi": 1.5714285714285716
     },
     "today": {
-      "total": 4,
+      "total": 6,
       "pending": 2,
-      "won": 0,
-      "lost": 2,
-      "settled": 2,
-      "wr": 0.0,
-      "staked": 500.0,
-      "net": -500.0,
-      "roi": -100.0
+      "won": 1,
+      "lost": 3,
+      "settled": 4,
+      "wr": 25.0,
+      "staked": 1000.0,
+      "net": -352.5,
+      "roi": -35.25
     }
   },
   "pending": [
+    {
+      "id": 11,
+      "created_at": "2026-12-24 15:18:50",
+      "match_date": "2026-12-24",
+      "scan_slot": "03:16 PM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Home ML @ 2.11x",
+      "legs": [
+        {
+          "Pick Key": "S6|179|Moneyline | Home ML",
+          "Match ID": 179,
+          "Game ID": "782052977",
+          "Start TS": 1798113000,
+          "Match Date": "2026-12-24",
+          "IST Time": "17:20 IST",
+          "League": "Setka Cup",
+          "Match": "Aleksandr Leonenko vs Alexandr Mytsyk",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.11,
+          "Fair Odds": 1.92,
+          "EV %": 9.83
+        }
+      ],
+      "combined_odds": 2.11,
+      "stake": 250.0,
+      "v14_prob": 52.05,
+      "v13_prob": 52.05,
+      "v12_prob": 52.05,
+      "v11_prob": 52.05,
+      "v10_prob": 52.05,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 10,
+      "created_at": "2026-12-24 15:18:48",
+      "match_date": "2026-12-24",
+      "scan_slot": "03:16 PM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Away +1.5 Sets @ 2.1x",
+      "legs": [
+        {
+          "Pick Key": "S6|154|Set Handicap | Away +1.5 Sets",
+          "Match ID": 154,
+          "Game ID": "782037740",
+          "Start TS": 1798108200,
+          "Match Date": "2026-12-24",
+          "IST Time": "16:00 IST",
+          "League": "Pro League",
+          "Match": "Victor Rakhmanovsky vs Dmitry Bogdanov",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 2.1,
+          "Fair Odds": 1.85,
+          "EV %": 13.65
+        }
+      ],
+      "combined_odds": 2.1,
+      "stake": 250.0,
+      "v14_prob": 54.12,
+      "v13_prob": 54.12,
+      "v12_prob": 54.12,
+      "v11_prob": 54.12,
+      "v10_prob": 54.12,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 9,
       "created_at": "2026-12-24 08:30:57",
@@ -49,7 +119,10 @@
           "Outcome": "Home ML",
           "Bookie Odds": 2.53,
           "Fair Odds": 2.19,
-          "EV %": 15.62
+          "EV %": 15.62,
+          "Actual Score": "0:3",
+          "Leg Result": "Lost",
+          "Result Time": "09:35 IST"
         }
       ],
       "combined_odds": 2.53,
@@ -59,46 +132,10 @@
       "v12_prob": 45.7,
       "v11_prob": 45.7,
       "v10_prob": 45.7,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
+      "net_profit": -250.0
     },
-    {
-      "id": 7,
-      "created_at": "2026-12-24 07:14:18",
-      "match_date": "2026-12-24",
-      "scan_slot": "07:12 AM IST",
-      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Away ML @ 2.59x",
-      "legs": [
-        {
-          "Pick Key": "S6|106|Moneyline | Away ML",
-          "Match ID": 106,
-          "Game ID": "781878285",
-          "Start TS": 1798084500,
-          "Match Date": "2026-12-24",
-          "IST Time": "09:25 IST",
-          "League": "Setka Cup",
-          "Match": "Dmitrii Derevinskii vs Aleksandr Melashenko",
-          "Market": "Moneyline",
-          "Outcome": "Away ML",
-          "Bookie Odds": 2.59,
-          "Fair Odds": 2.33,
-          "EV %": 11.16
-        }
-      ],
-      "combined_odds": 2.59,
-      "stake": 250.0,
-      "v14_prob": 42.92,
-      "v13_prob": 42.92,
-      "v12_prob": 42.92,
-      "v11_prob": 42.92,
-      "v10_prob": 42.92,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
     {
       "id": 8,
       "created_at": "2026-12-24 07:14:20",
@@ -135,6 +172,43 @@
       "result": "Lost",
       "payout": 0.0,
       "net_profit": -250.0
+    },
+    {
+      "id": 7,
+      "created_at": "2026-12-24 07:14:18",
+      "match_date": "2026-12-24",
+      "scan_slot": "07:12 AM IST",
+      "slip_title": "\ud83c\udfaf S6 HIGH-ODDS | Away ML @ 2.59x",
+      "legs": [
+        {
+          "Pick Key": "S6|106|Moneyline | Away ML",
+          "Match ID": 106,
+          "Game ID": "781878285",
+          "Start TS": 1798084500,
+          "Match Date": "2026-12-24",
+          "IST Time": "09:25 IST",
+          "League": "Setka Cup",
+          "Match": "Dmitrii Derevinskii vs Aleksandr Melashenko",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.59,
+          "Fair Odds": 2.33,
+          "EV %": 11.16,
+          "Actual Score": "2:3",
+          "Leg Result": "Won",
+          "Result Time": "09:25 IST"
+        }
+      ],
+      "combined_odds": 2.59,
+      "stake": 250.0,
+      "v14_prob": 42.92,
+      "v13_prob": 42.92,
+      "v12_prob": 42.92,
+      "v11_prob": 42.92,
+      "v10_prob": 42.92,
+      "result": "Won",
+      "payout": 647.5,
+      "net_profit": 397.5
     },
     {
       "id": 5,
