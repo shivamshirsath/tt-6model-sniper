@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-25 10:14 AM IST",
+  "updated_at": "2026-12-25 11:53 AM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 5125.0,
-  "locked_stake": 260.0,
+  "bankroll": 4995.0,
+  "locked_stake": 130.0,
   "free_cash": 4865.0,
   "scoreboard": {
     "all": {
       "total": 3,
-      "pending": 2,
+      "pending": 1,
       "won": 1,
-      "lost": 0,
-      "settled": 1,
-      "wr": 100.0,
-      "staked": 125.0,
-      "net": 125.0,
-      "roi": 100.0
+      "lost": 1,
+      "settled": 2,
+      "wr": 50.0,
+      "staked": 255.0,
+      "net": -5.0,
+      "roi": -1.9607843137254901
     },
     "today": {
       "total": 3,
-      "pending": 2,
+      "pending": 1,
       "won": 1,
-      "lost": 0,
-      "settled": 1,
-      "wr": 100.0,
-      "staked": 125.0,
-      "net": 125.0,
-      "roi": 100.0
+      "lost": 1,
+      "settled": 2,
+      "wr": 50.0,
+      "staked": 255.0,
+      "net": -5.0,
+      "roi": -1.9607843137254901
     }
   },
   "pending": [
@@ -62,7 +62,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 2,
       "created_at": "2026-12-25 09:59:51",
@@ -83,7 +85,10 @@
           "Outcome": "Away +1.5 Sets",
           "Bookie Odds": 2.28,
           "Fair Odds": 2.16,
-          "EV %": 5.44
+          "EV %": 5.44,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "11:30 IST"
         }
       ],
       "combined_odds": 2.28,
@@ -93,12 +98,10 @@
       "v12_prob": 46.25,
       "v11_prob": 46.25,
       "v10_prob": 46.25,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -130.0
+    },
     {
       "id": 1,
       "created_at": "2026-12-25 02:19:14",
