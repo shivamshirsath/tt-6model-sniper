@@ -1,34 +1,35 @@
 {
-  "updated_at": "2026-12-25 12:24 PM IST",
+  "updated_at": "2026-12-25 01:28 PM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 4995.0,
-  "locked_stake": 130.0,
+  "bankroll": 4865.0,
+  "locked_stake": 0,
   "free_cash": 4865.0,
   "scoreboard": {
     "all": {
       "total": 3,
-      "pending": 1,
+      "pending": 0,
       "won": 1,
-      "lost": 1,
-      "settled": 2,
-      "wr": 50.0,
-      "staked": 255.0,
-      "net": -5.0,
-      "roi": -1.9607843137254901
+      "lost": 2,
+      "settled": 3,
+      "wr": 33.33333333333333,
+      "staked": 385.0,
+      "net": -135.0,
+      "roi": -35.064935064935064
     },
     "today": {
       "total": 3,
-      "pending": 1,
+      "pending": 0,
       "won": 1,
-      "lost": 1,
-      "settled": 2,
-      "wr": 50.0,
-      "staked": 255.0,
-      "net": -5.0,
-      "roi": -1.9607843137254901
+      "lost": 2,
+      "settled": 3,
+      "wr": 33.33333333333333,
+      "staked": 385.0,
+      "net": -135.0,
+      "roi": -35.064935064935064
     }
   },
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": 4,
       "created_at": "2026-12-25 10:08:16",
@@ -49,7 +50,10 @@
           "Outcome": "Away ML",
           "Bookie Odds": 2.45,
           "Fair Odds": 2.13,
-          "EV %": 14.93
+          "EV %": 14.93,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "13:05 IST"
         }
       ],
       "combined_odds": 2.45,
@@ -59,12 +63,10 @@
       "v12_prob": 46.91,
       "v11_prob": 46.91,
       "v10_prob": 46.91,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -130.0
+    },
     {
       "id": 2,
       "created_at": "2026-12-25 09:59:51",
