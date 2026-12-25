@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-25 10:04 AM IST",
+  "updated_at": "2026-12-25 10:14 AM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5125.0,
-  "locked_stake": 390.0,
-  "free_cash": 4735.0,
+  "locked_stake": 260.0,
+  "free_cash": 4865.0,
   "scoreboard": {
     "all": {
-      "total": 4,
-      "pending": 3,
+      "total": 3,
+      "pending": 2,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -17,8 +17,8 @@
       "roi": 100.0
     },
     "today": {
-      "total": 4,
-      "pending": 3,
+      "total": 3,
+      "pending": 2,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -59,40 +59,6 @@
       "v12_prob": 46.91,
       "v11_prob": 46.91,
       "v10_prob": 46.91,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
-    {
-      "id": 3,
-      "created_at": "2026-12-25 09:59:52",
-      "match_date": "2026-12-25",
-      "scan_slot": "09:56 AM IST",
-      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Home +1.5 Sets @ 2.28x",
-      "legs": [
-        {
-          "Pick Key": "MAJ6M|51|Set Handicap | Home +1.5 Sets",
-          "Match ID": 51,
-          "Game ID": "782169111",
-          "Start TS": 1798176600,
-          "Match Date": "2026-12-25",
-          "IST Time": "11:00 IST",
-          "League": "Pro League. Minsk",
-          "Match": "Aleksandr Kazak vs Aleksei Shubin",
-          "Market": "Set Handicap",
-          "Outcome": "Home +1.5 Sets",
-          "Bookie Odds": 2.28,
-          "Fair Odds": 2.17,
-          "EV %": 5.19
-        }
-      ],
-      "combined_odds": 2.28,
-      "stake": 130.0,
-      "v14_prob": 46.13,
-      "v13_prob": 46.13,
-      "v12_prob": 46.13,
-      "v11_prob": 46.13,
-      "v10_prob": 46.13,
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
