@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-25 09:56 AM IST",
+  "updated_at": "2026-12-25 10:04 AM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5125.0,
-  "locked_stake": 260.0,
-  "free_cash": 4865.0,
+  "locked_stake": 390.0,
+  "free_cash": 4735.0,
   "scoreboard": {
     "all": {
-      "total": 3,
-      "pending": 2,
+      "total": 4,
+      "pending": 3,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -17,8 +17,8 @@
       "roi": 100.0
     },
     "today": {
-      "total": 3,
-      "pending": 2,
+      "total": 4,
+      "pending": 3,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -29,6 +29,40 @@
     }
   },
   "pending": [
+    {
+      "id": 4,
+      "created_at": "2026-12-25 10:08:16",
+      "match_date": "2026-12-25",
+      "scan_slot": "10:04 AM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (3/3) | Away ML @ 2.45x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|88|Moneyline | Away ML",
+          "Match ID": 88,
+          "Game ID": "782302824",
+          "Start TS": 1798184100,
+          "Match Date": "2026-12-25",
+          "IST Time": "13:05 IST",
+          "League": "Setka Cup",
+          "Match": "Avraham Nazrin vs Vitaly Krohmal",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.45,
+          "Fair Odds": 2.13,
+          "EV %": 14.93
+        }
+      ],
+      "combined_odds": 2.45,
+      "stake": 130.0,
+      "v14_prob": 46.91,
+      "v13_prob": 46.91,
+      "v12_prob": 46.91,
+      "v11_prob": 46.91,
+      "v10_prob": 46.91,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 3,
       "created_at": "2026-12-25 09:59:52",
