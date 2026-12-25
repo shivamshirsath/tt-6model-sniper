@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-25 03:03 PM IST",
+  "updated_at": "2026-12-25 03:34 PM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 4865.0,
-  "locked_stake": 0,
-  "free_cash": 4865.0,
+  "locked_stake": 120.0,
+  "free_cash": 4745.0,
   "scoreboard": {
     "all": {
-      "total": 3,
-      "pending": 0,
+      "total": 4,
+      "pending": 1,
       "won": 1,
       "lost": 2,
       "settled": 3,
@@ -17,8 +17,8 @@
       "roi": -35.064935064935064
     },
     "today": {
-      "total": 3,
-      "pending": 0,
+      "total": 4,
+      "pending": 1,
       "won": 1,
       "lost": 2,
       "settled": 3,
@@ -28,7 +28,42 @@
       "roi": -35.064935064935064
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 5,
+      "created_at": "2026-12-25 15:37:34",
+      "match_date": "2026-12-25",
+      "scan_slot": "03:34 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Away +1.5 Sets @ 2.1x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|175|Set Handicap | Away +1.5 Sets",
+          "Match ID": 175,
+          "Game ID": "782269742",
+          "Start TS": 1798198200,
+          "Match Date": "2026-12-25",
+          "IST Time": "17:00 IST",
+          "League": "Setka Cup",
+          "Match": "Dmitry Prilepa vs Sergey Miroshnichenko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 2.1,
+          "Fair Odds": 1.96,
+          "EV %": 7.3
+        }
+      ],
+      "combined_odds": 2.1,
+      "stake": 120.0,
+      "v14_prob": 51.1,
+      "v13_prob": 51.1,
+      "v12_prob": 51.1,
+      "v11_prob": 51.1,
+      "v10_prob": 51.1,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 4,
