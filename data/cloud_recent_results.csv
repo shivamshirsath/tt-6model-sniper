@@ -9134,25 +9134,77 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 782456580,1798217100,Pro League,5,Roman Homenko,Dmitriy Pischuk,1,3,76.0
 782457687,1798217100,TT-Cup. Czech Republic,5,Dalibor Velky Jr.,Jan Skvrna,3,2,107.0
 782457946,1798217100,Setka Cup. Rio,5,Anatolie Ivanov,Oleg Cotorcea,3,0,68.0
+782459892,1798217246,Masters. Russia,7,Vladimir Solovev,Alexander Kulagin S.,3,4,143.0
 782457840,1798217280,Masters. Russia,7,Sergey Cherednichenko,Malek Al-Ezzi,4,2,117.0
 782458090,1798217400,Masters. Super League,7,Aleksandr Gorochny,Sergey Filchev,4,3,131.0
+782459093,1798217700,TT-Cup. Czech Republic,5,Ales Langer,Dominik Pasek,2,3,92.0
+782459162,1798217700,Masters. China,7,Xu Bin Hao,Wang Xin Liang,3,4,144.0
 782459317,1798217700,Setka Cup. Seoul,5,Pavel Plakushch,Artem Chepurnoy,2,3,87.0
 782459319,1798217700,Setka Cup. London,5,Vladimir Dobrovolsky,Dmytro Paliy,2,3,85.0
 782458690,1798218000,Pro League,5,Egor Markelov,Denis Ivanov,1,3,76.0
+782458693,1798218000,Pro League,5,Alexander Kruglov,Sergey Drykin,2,3,89.0
 782458696,1798218000,Pro League,5,Vladimir Tsybulsky,Gennady Shipitsyn,0,3,56.0
 782458699,1798218000,Pro League. Minsk,5,Alexander Glushko,Vladimir Koshel,0,3,52.0
+782458857,1798218000,Masters. Belarus,7,Anton Lazarevskii,Vasily Vasin,2,4,109.0
 782458952,1798218000,Masters. Poland,7,Diego Jassan,Oliwier Panasiuk,1,4,100.0
 782459156,1798218000,Masters. Poland,7,Daniel Zubrzycki,Adam Kukkuk,4,2,125.0
+782459789,1798218000,Masters. Belarus,7,Kirill Goncharov,Stanislav Kotikov,3,4,129.0
 782459867,1798218000,Pro League. Czech Republic,5,Dmytro Opanasiuk,Rostislav Niezgoda,0,3,66.0
 782459878,1798218000,Pro League. Czech Republic,5,Tibor Kolenic,Mihail Trinta,0,3,63.0
 782459881,1798218000,Pro League. Czech Republic,5,Zdenek Kasinski,Frantisek Trojan,2,3,91.0
 782459884,1798218000,Pro League. Czech Republic,5,Stepan Nemec,Viktor Vejvoda,3,1,66.0
+782459887,1798218000,Pro League. Czech Republic,5,Miroslav Kowolowski,Vitezslav Bosak,2,3,89.0
 782460148,1798218000,Setka Cup. Africa,5,Aleksandr Kolbasenko,Andrei Grabsky,3,0,51.0
 782460151,1798218000,Setka Cup. Montreal,5,Sergey Ponomarenko,Roman Goroh,3,1,86.0
 782460155,1798218000,Setka Cup. Mexico,5,Dmitry Kulagin,Vladimir Scofari,2,3,103.0
 782460167,1798218000,Setka Cup. Rome,5,Artem Kasyanov,Maksim Baday,2,3,77.0
 782460887,1798218000,TT-Cup. Czech Republic,5,Jan Lovl,Martin Chmelicek,1,3,67.0
 782461577,1798218012,Masters. Russia,7,Emil Nasyrov,Stanislav Valov,1,4,88.0
+782460799,1798218060,Masters. Russia,7,Vadim Shurinov,Georgy Maksimov,2,4,129.0
+782460819,1798218180,Masters. Spain,7,Ye Zijie,Diego Baro Losilla,4,2,122.0
+782460159,1798218300,CTT 21. World Championship,7,Liam Pitchford,Kanak Jha,3,4,126.0
+782460753,1798218300,Masters. Belarus,7,Konstantin Chizhonok,Gleb Krestopchuk,2,4,114.0
 782461144,1798218300,Setka Cup. Tokyo,5,Alexander Naida,Spartak Abalmaz,3,1,68.0
 782461146,1798218300,Setka Cup. Beijing,5,Andrey Zenyuk,Vadym Nechyporuk,0,3,52.0
+782461159,1798218300,Setka Cup. America,5,Egor Ryadinsky,Vladimir Sawolyuk,3,2,88.0
+782461833,1798218300,Masters. Russia,7,Dmitry Savinov,Denis Vakalov,4,1,95.0
 782461657,1798218600,TT-Cup. Czech Republic,5,Patrik Jokiel,Martin Lorenc,3,1,82.0
+782461910,1798218600,Setka Cup. Europe,5,Dmitry Kunchurov,Serhii Solovko,2,3,92.0
+782462272,1798218780,Masters. Argentina,7,Martin Atamian,Gabriel Guzman,0,4,72.0
+782461188,1798218900,Pro League,5,Evgeniy Keptenar,Pavel Fursov,3,1,61.0
+782461191,1798218900,Pro League,5,Evgeniy Grishaev,Alexander Rakhmatov,3,2,111.0
+782461508,1798218900,Masters. Poland,7,Jan Adamiak,Lukasz Mikucki,1,4,101.0
+782462230,1798218900,Masters. Russia,7,Artyom Rodin,Roman Ermolaev,4,1,97.0
+782462472,1798218900,TT-Cup. Czech Republic,5,Radek Sedlacek,Radek Benes,2,3,106.0
+782462751,1798218900,Setka Cup. Rio,5,Dinu Stanciu,Oleg Cotorcea,2,3,86.0
+782463579,1798219260,Masters. Spain,7,Jose Miguel Galindo Doblas,Daniel Lopera Santa,1,4,95.0
+782463575,1798219500,Masters. Russia,7,Muhridin Abdunazarov,Malek Al-Ezzi,4,2,117.0
+782463721,1798219500,Masters. Poland,7,Milosz Zareba,Mateusz Burakowski,4,2,107.0
+782463938,1798219500,TT-Cup. Czech Republic,5,Jan Hendrych,Jakub Dvorak,1,3,76.0
+782464134,1798219500,Setka Cup. London,5,Sergey Prus,Alexander Sidorchuk,2,3,91.0
+782464139,1798219500,Setka Cup. Seoul,5,Aleksandr Duhovenko,Evgeny Krivorotyko,0,3,50.0
+782463520,1798219800,Pro League,5,Mikhail Andrusenko,Alexander Mashchenko,2,3,99.0
+782463523,1798219800,Pro League,5,Anton Skoblov,Vladimir Nemashkalo,3,0,67.0
+782463526,1798219800,Pro League. Minsk,5,Ilya Kurilchik,Mikhail Galimov,3,1,75.0
+782464304,1798219800,Masters. Poland,7,Adrian Rowinski,Daniel Zubrzycki,4,3,125.0
+782464644,1798219800,Pro League. Czech Republic,5,Martin Bohac,Vaclav Hruska Sr.,1,3,69.0
+782464647,1798219800,Pro League. Czech Republic,5,Matej Nohejl,Vitek Dvorak,3,1,74.0
+782464650,1798219800,Pro League. Czech Republic,5,Alexandr Virag,Pavel Varecha,2,3,93.0
+782464653,1798219800,Pro League. Czech Republic,5,Frantisek Briza,Tomas Nohejl,0,3,51.0
+782464656,1798219800,Pro League. Czech Republic,5,Jan Dzida,Ondrej Paril,2,3,101.0
+782464940,1798219800,Setka Cup. Montreal,5,Sergey Kijlo,Sergey Balabey,3,2,121.0
+782464943,1798219800,Setka Cup. Mexico,5,Maksim Turcanu,Oleg Bucos,1,3,89.0
+782464945,1798219800,Setka Cup. Africa,5,Vladimir Voronenkov,Vladimir Chernobab,0,3,64.0
+782464952,1798219800,Setka Cup. Rome,5,Ivan Fedorishin,Serhii Chuhai,3,0,54.0
+782465490,1798219800,TT-Cup. Czech Republic,5,Radek Neterda,Jan Ruzicka,0,3,44.0
+782464722,1798219980,Masters. Super League,7,Arseniy Lopin,Aleksandr Gorochny,1,4,91.0
+782465883,1798219980,Masters. Russia,7,Georgy Maksimov,Artem Mukhamadyarov,4,2,105.0
+782466418,1798220093,Masters. Russia,7,Maxim Filippov,Roman Rybkin,1,4,95.0
+782465145,1798220100,Masters. Russia,7,Damir Yaikov,Emil Nasyrov,4,2,120.0
+782465398,1798220100,Masters. Belarus,7,Andrey Nikonchuk,Pavel Skrobot,4,2,111.0
+782465739,1798220100,Setka Cup. Tokyo,5,Timur Ponomarenko,Vitaliy Khamurda,3,2,96.0
+782465789,1798220100,Setka Cup. America,5,Maxim Mrykh,Aleksandr Zhirnov,1,3,83.0
+782465888,1798220220,Masters. Belarus,7,Ilya Samsonov,Alexander Rakovich,4,0,75.0
+782466517,1798220400,Setka Cup. Europe,5,Vladislav Stukalov,Pavel Bogdan,3,0,50.0
+782466992,1798220700,TT-Cup. Czech Republic,5,Patrik Jokiel,Martin Lorenc,1,3,65.0
+782467267,1798220700,Setka Cup. Rio,5,Anatolie Ivanov,Vitaliy Dumitriu,3,0,58.0
