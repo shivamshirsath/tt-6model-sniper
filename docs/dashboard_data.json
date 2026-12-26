@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-26 01:07 AM IST",
+  "updated_at": "2026-12-26 08:14 AM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 4872.0,
-  "locked_stake": 120.0,
-  "free_cash": 4752.0,
+  "bankroll": 5046.0,
+  "locked_stake": 125.0,
+  "free_cash": 4921.0,
   "scoreboard": {
     "all": {
-      "total": 6,
+      "total": 7,
       "pending": 1,
-      "won": 2,
+      "won": 3,
       "lost": 3,
-      "settled": 5,
-      "wr": 40.0,
-      "staked": 630.0,
-      "net": -128.0,
-      "roi": -20.317460317460316
+      "settled": 6,
+      "wr": 50.0,
+      "staked": 750.0,
+      "net": 46.0,
+      "roi": 6.133333333333333
     },
     "today": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -29,6 +29,42 @@
     }
   },
   "pending": [
+    {
+      "id": 8,
+      "created_at": "2026-12-26 08:17:30",
+      "match_date": "2026-12-26",
+      "scan_slot": "08:14 AM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Away ML @ 2.0x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|406|Moneyline | Away ML",
+          "Match ID": 406,
+          "Game ID": "782329810",
+          "Start TS": 1798256100,
+          "Match Date": "2026-12-26",
+          "IST Time": "09:05 IST",
+          "League": "Setka Cup",
+          "Match": "Maksim Marchuk vs Denys Nemchenko",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.0,
+          "Fair Odds": 1.51,
+          "EV %": 32.62
+        }
+      ],
+      "combined_odds": 2.0,
+      "stake": 125.0,
+      "v14_prob": 66.31,
+      "v13_prob": 66.31,
+      "v12_prob": 66.31,
+      "v11_prob": 66.31,
+      "v10_prob": 66.31,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 7,
       "created_at": "2026-12-25 23:40:44",
@@ -49,7 +85,10 @@
           "Outcome": "Away +1.5 Sets",
           "Bookie Odds": 2.45,
           "Fair Odds": 2.18,
-          "EV %": 12.34
+          "EV %": 12.34,
+          "Actual Score": "0:3",
+          "Leg Result": "Won",
+          "Result Time": "00:00 IST"
         }
       ],
       "combined_odds": 2.45,
@@ -59,12 +98,10 @@
       "v12_prob": 45.85,
       "v11_prob": 45.85,
       "v10_prob": 45.85,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 294.0,
+      "net_profit": 174.0
+    },
     {
       "id": 6,
       "created_at": "2026-12-25 18:36:50",
