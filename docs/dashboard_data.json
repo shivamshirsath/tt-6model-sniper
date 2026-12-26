@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 11:35 PM IST",
+  "updated_at": "2026-12-27 12:14 AM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5320.5,
   "locked_stake": 135.0,
@@ -17,15 +17,15 @@
       "roi": 25.335968379446637
     },
     "today": {
-      "total": 5,
-      "pending": 1,
-      "won": 3,
-      "lost": 1,
-      "settled": 4,
-      "wr": 75.0,
-      "staked": 515.0,
-      "net": 274.5,
-      "roi": 53.30097087378641
+      "total": 0,
+      "pending": 0,
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
     }
   },
   "pending": [
