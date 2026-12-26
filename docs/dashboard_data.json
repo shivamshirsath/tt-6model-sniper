@@ -1,34 +1,70 @@
 {
-  "updated_at": "2026-12-26 09:57 PM IST",
+  "updated_at": "2026-12-26 11:35 PM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 5171.0,
-  "locked_stake": 390.0,
-  "free_cash": 4781.0,
+  "bankroll": 5320.5,
+  "locked_stake": 135.0,
+  "free_cash": 5185.5,
   "scoreboard": {
     "all": {
-      "total": 10,
-      "pending": 3,
-      "won": 4,
-      "lost": 3,
-      "settled": 7,
-      "wr": 57.14285714285714,
-      "staked": 875.0,
-      "net": 171.0,
-      "roi": 19.54285714285714
+      "total": 11,
+      "pending": 1,
+      "won": 6,
+      "lost": 4,
+      "settled": 10,
+      "wr": 60.0,
+      "staked": 1265.0,
+      "net": 320.5,
+      "roi": 25.335968379446637
     },
     "today": {
-      "total": 4,
-      "pending": 3,
-      "won": 1,
-      "lost": 0,
-      "settled": 1,
-      "wr": 100.0,
-      "staked": 125.0,
-      "net": 125.0,
-      "roi": 100.0
+      "total": 5,
+      "pending": 1,
+      "won": 3,
+      "lost": 1,
+      "settled": 4,
+      "wr": 75.0,
+      "staked": 515.0,
+      "net": 274.5,
+      "roi": 53.30097087378641
     }
   },
   "pending": [
+    {
+      "id": 12,
+      "created_at": "2026-12-26 23:38:18",
+      "match_date": "2026-12-26",
+      "scan_slot": "11:35 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (3/3) | Home ML @ 2.13x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|530|Moneyline | Home ML",
+          "Match ID": 530,
+          "Game ID": "782505062",
+          "Start TS": 1798312980,
+          "Match Date": "2026-12-27",
+          "IST Time": "00:53 IST",
+          "League": "Setka Cup",
+          "Match": "Valerii Melnik vs Roman Cherevko",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.13,
+          "Fair Odds": 1.98,
+          "EV %": 7.38
+        }
+      ],
+      "combined_odds": 2.13,
+      "stake": 135.0,
+      "v14_prob": 50.41,
+      "v13_prob": 50.41,
+      "v12_prob": 50.41,
+      "v11_prob": 50.41,
+      "v10_prob": 50.41,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 11,
       "created_at": "2026-12-26 22:01:20",
@@ -49,7 +85,10 @@
           "Outcome": "Away +1.5 Sets",
           "Bookie Odds": 2.1,
           "Fair Odds": 1.69,
-          "EV %": 23.95
+          "EV %": 23.95,
+          "Actual Score": "3:2",
+          "Leg Result": "Won",
+          "Result Time": "22:30 IST"
         }
       ],
       "combined_odds": 2.1,
@@ -59,9 +98,9 @@
       "v12_prob": 59.02,
       "v11_prob": 59.02,
       "v10_prob": 59.02,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
+      "result": "Won",
+      "payout": 273.0,
+      "net_profit": 143.0
     },
     {
       "id": 10,
@@ -83,7 +122,10 @@
           "Outcome": "Home +1.5 Sets",
           "Bookie Odds": 2.05,
           "Fair Odds": 1.65,
-          "EV %": 24.35
+          "EV %": 24.35,
+          "Actual Score": "2:3",
+          "Leg Result": "Won",
+          "Result Time": "22:30 IST"
         }
       ],
       "combined_odds": 2.05,
@@ -93,9 +135,9 @@
       "v12_prob": 60.66,
       "v11_prob": 60.66,
       "v10_prob": 60.66,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
+      "result": "Won",
+      "payout": 266.5,
+      "net_profit": 136.5
     },
     {
       "id": 9,
@@ -117,7 +159,10 @@
           "Outcome": "Away ML",
           "Bookie Odds": 2.45,
           "Fair Odds": 2.22,
-          "EV %": 10.31
+          "EV %": 10.31,
+          "Actual Score": "3:1",
+          "Leg Result": "Lost",
+          "Result Time": "23:00 IST"
         }
       ],
       "combined_odds": 2.45,
@@ -127,12 +172,10 @@
       "v12_prob": 45.02,
       "v11_prob": 45.02,
       "v10_prob": 45.02,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -130.0
+    },
     {
       "id": 8,
       "created_at": "2026-12-26 08:17:30",
