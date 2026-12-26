@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-26 06:59 PM IST",
+  "updated_at": "2026-12-26 09:57 PM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5171.0,
-  "locked_stake": 0,
-  "free_cash": 5171.0,
+  "locked_stake": 390.0,
+  "free_cash": 4781.0,
   "scoreboard": {
     "all": {
-      "total": 7,
-      "pending": 0,
+      "total": 10,
+      "pending": 3,
       "won": 4,
       "lost": 3,
       "settled": 7,
@@ -17,8 +17,8 @@
       "roi": 19.54285714285714
     },
     "today": {
-      "total": 1,
-      "pending": 0,
+      "total": 4,
+      "pending": 3,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -28,7 +28,110 @@
       "roi": 100.0
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 11,
+      "created_at": "2026-12-26 22:01:20",
+      "match_date": "2026-12-26",
+      "scan_slot": "09:57 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Away +1.5 Sets @ 2.1x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|482|Set Handicap | Away +1.5 Sets",
+          "Match ID": 482,
+          "Game ID": "782409453",
+          "Start TS": 1798304400,
+          "Match Date": "2026-12-26",
+          "IST Time": "22:30 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Alexander Volsky vs Alexander Logunov",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 2.1,
+          "Fair Odds": 1.69,
+          "EV %": 23.95
+        }
+      ],
+      "combined_odds": 2.1,
+      "stake": 130.0,
+      "v14_prob": 59.02,
+      "v13_prob": 59.02,
+      "v12_prob": 59.02,
+      "v11_prob": 59.02,
+      "v10_prob": 59.02,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 10,
+      "created_at": "2026-12-26 22:01:18",
+      "match_date": "2026-12-26",
+      "scan_slot": "09:57 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Home +1.5 Sets @ 2.05x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|479|Set Handicap | Home +1.5 Sets",
+          "Match ID": 479,
+          "Game ID": "782485543",
+          "Start TS": 1798304400,
+          "Match Date": "2026-12-26",
+          "IST Time": "22:30 IST",
+          "League": "Pro League",
+          "Match": "Alexander Bondarenko vs Dmitriy Kugurushev",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 2.05,
+          "Fair Odds": 1.65,
+          "EV %": 24.35
+        }
+      ],
+      "combined_odds": 2.05,
+      "stake": 130.0,
+      "v14_prob": 60.66,
+      "v13_prob": 60.66,
+      "v12_prob": 60.66,
+      "v11_prob": 60.66,
+      "v10_prob": 60.66,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 9,
+      "created_at": "2026-12-26 22:01:16",
+      "match_date": "2026-12-26",
+      "scan_slot": "09:57 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (3/3) | Away ML @ 2.45x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|495|Moneyline | Away ML",
+          "Match ID": 495,
+          "Game ID": "782409457",
+          "Start TS": 1798306200,
+          "Match Date": "2026-12-26",
+          "IST Time": "23:00 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Anatoliy Tokarevskiy vs Mikhail Galimov",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.45,
+          "Fair Odds": 2.22,
+          "EV %": 10.31
+        }
+      ],
+      "combined_odds": 2.45,
+      "stake": 130.0,
+      "v14_prob": 45.02,
+      "v13_prob": 45.02,
+      "v12_prob": 45.02,
+      "v11_prob": 45.02,
+      "v10_prob": 45.02,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 8,
