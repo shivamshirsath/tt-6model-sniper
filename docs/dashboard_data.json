@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-27 01:03 AM IST",
+  "updated_at": "2026-12-27 07:47 AM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 5320.5,
-  "locked_stake": 135.0,
-  "free_cash": 5185.5,
+  "bankroll": 5473.05,
+  "locked_stake": 0,
+  "free_cash": 5473.05,
   "scoreboard": {
     "all": {
       "total": 11,
-      "pending": 1,
-      "won": 6,
+      "pending": 0,
+      "won": 7,
       "lost": 4,
-      "settled": 10,
-      "wr": 60.0,
-      "staked": 1265.0,
-      "net": 320.5,
-      "roi": 25.335968379446637
+      "settled": 11,
+      "wr": 63.63636363636363,
+      "staked": 1400.0,
+      "net": 473.04999999999995,
+      "roi": 33.78928571428571
     },
     "today": {
       "total": 0,
@@ -28,7 +28,8 @@
       "roi": 0.0
     }
   },
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": 12,
       "created_at": "2026-12-26 23:38:18",
@@ -49,7 +50,10 @@
           "Outcome": "Home ML",
           "Bookie Odds": 2.13,
           "Fair Odds": 1.98,
-          "EV %": 7.38
+          "EV %": 7.38,
+          "Actual Score": "3:1",
+          "Leg Result": "Won",
+          "Result Time": "00:55 IST"
         }
       ],
       "combined_odds": 2.13,
@@ -59,12 +63,10 @@
       "v12_prob": 50.41,
       "v11_prob": 50.41,
       "v10_prob": 50.41,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 287.55,
+      "net_profit": 152.55
+    },
     {
       "id": 11,
       "created_at": "2026-12-26 22:01:20",
