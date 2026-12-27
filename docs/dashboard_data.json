@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27 08:26 AM IST",
+  "updated_at": "2026-12-27 08:14 PM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5473.05,
-  "locked_stake": 0,
-  "free_cash": 5473.05,
+  "locked_stake": 135.0,
+  "free_cash": 5338.05,
   "scoreboard": {
     "all": {
-      "total": 11,
-      "pending": 0,
+      "total": 12,
+      "pending": 1,
       "won": 7,
       "lost": 4,
       "settled": 11,
@@ -17,8 +17,8 @@
       "roi": 33.78928571428571
     },
     "today": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -28,7 +28,42 @@
       "roi": 0.0
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 13,
+      "created_at": "2026-12-27 20:19:13",
+      "match_date": "2026-12-27",
+      "scan_slot": "08:14 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Home +1.5 Sets @ 2.04x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|639|Set Handicap | Home +1.5 Sets",
+          "Match ID": 639,
+          "Game ID": "782693939",
+          "Start TS": 1798391700,
+          "Match Date": "2026-12-27",
+          "IST Time": "22:45 IST",
+          "League": "Pro League",
+          "Match": "Petr Polyakov vs Ivan Pandur",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 2.04,
+          "Fair Odds": 1.82,
+          "EV %": 12.36
+        }
+      ],
+      "combined_odds": 2.04,
+      "stake": 135.0,
+      "v14_prob": 55.08,
+      "v13_prob": 55.08,
+      "v12_prob": 55.08,
+      "v11_prob": 55.08,
+      "v10_prob": 55.08,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 12,
