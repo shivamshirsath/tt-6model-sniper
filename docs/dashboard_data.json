@@ -1,34 +1,68 @@
 {
-  "updated_at": "2026-12-28 07:19 PM IST",
+  "updated_at": "2026-12-28 08:07 PM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 5505.45,
+  "bankroll": 5658.05,
   "locked_stake": 280.0,
-  "free_cash": 5225.45,
+  "free_cash": 5378.05,
   "scoreboard": {
     "all": {
-      "total": 15,
+      "total": 16,
       "pending": 2,
-      "won": 8,
+      "won": 9,
       "lost": 5,
-      "settled": 13,
-      "wr": 61.53846153846154,
-      "staked": 1670.0,
-      "net": 505.45000000000005,
-      "roi": 30.26646706586827
+      "settled": 14,
+      "wr": 64.28571428571429,
+      "staked": 1810.0,
+      "net": 658.05,
+      "roi": 36.356353591160214
     },
     "today": {
-      "total": 3,
+      "total": 4,
       "pending": 2,
-      "won": 1,
+      "won": 2,
       "lost": 0,
-      "settled": 1,
+      "settled": 2,
       "wr": 100.0,
-      "staked": 135.0,
-      "net": 167.4,
-      "roi": 124.0
+      "staked": 275.0,
+      "net": 320.0,
+      "roi": 116.36363636363636
     }
   },
   "pending": [
+    {
+      "id": 17,
+      "created_at": "2026-12-28 20:11:10",
+      "match_date": "2026-12-28",
+      "scan_slot": "08:07 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (3/3) | Home ML @ 2.18x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|897|Moneyline | Home ML",
+          "Match ID": 897,
+          "Game ID": "782907268",
+          "Start TS": 1798478100,
+          "Match Date": "2026-12-28",
+          "IST Time": "22:45 IST",
+          "League": "Pro League",
+          "Match": "Ivan Afanasyev vs Dmitriy Razinkov",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.18,
+          "Fair Odds": 1.72,
+          "EV %": 26.61
+        }
+      ],
+      "combined_odds": 2.18,
+      "stake": 140.0,
+      "v14_prob": 58.08,
+      "v13_prob": 58.08,
+      "v12_prob": 58.08,
+      "v11_prob": 58.08,
+      "v10_prob": 58.08,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 16,
       "created_at": "2026-12-28 19:22:18",
@@ -62,7 +96,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 15,
       "created_at": "2026-12-28 16:41:08",
@@ -83,7 +119,10 @@
           "Outcome": "Home ML",
           "Bookie Odds": 2.09,
           "Fair Odds": 1.91,
-          "EV %": 9.47
+          "EV %": 9.47,
+          "Actual Score": "3:1",
+          "Leg Result": "Won",
+          "Result Time": "19:30 IST"
         }
       ],
       "combined_odds": 2.09,
@@ -93,12 +132,10 @@
       "v12_prob": 52.38,
       "v11_prob": 52.38,
       "v10_prob": 52.38,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 292.6,
+      "net_profit": 152.6
+    },
     {
       "id": 14,
       "created_at": "2026-12-28 08:04:21",
