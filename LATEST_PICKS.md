@@ -1,7 +1,7 @@
 # 🏆 Option A — MAJORITY 6-Model Sniper Report
-**Last Run:** `2026-12-28 08:01 AM IST` | **Bankroll:** `₹5,338` | **2.5% Stake:** `₹135`
+**Last Run:** `2026-12-28 08:56 AM IST` | **Bankroll:** `₹5,505` | **2.5% Stake:** `₹140`
 
 | Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |
 |---|---:|---:|---:|---:|---:|---:|
-| **Today (2026-12-28)** | 1 | 1 | 0W - 0L | 0.0% | ₹+0 | +0.00% |
-| **🏆 Combined Total** | 13 | 1 | 7W - 5L | 58.3% | ₹+338 | +22.02% |
+| **Today (2026-12-28)** | 1 | 0 | 1W - 0L | 100.0% | ₹+167 | +124.00% |
+| **🏆 Combined Total** | 13 | 0 | 8W - 5L | 61.5% | ₹+505 | +30.27% |

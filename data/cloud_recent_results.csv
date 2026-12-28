@@ -12958,8 +12958,10 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783032765,1798422300,Pro League,5,Damir Nuriev,Danila Andreev,3,2,101.0
 783031566,1798422420,Masters. Russia,7,Bogdan Efin,Nikita Poteryakhin,4,2,119.0
 783031734,1798422600,CTT 21. World Championship,7,Dimitrij Ovtcharov,Kirill Skachkov,4,0,71.0
+783031656,1798422660,Masters. Russia,7,Alexey Burov,Pavel Pikov,3,4,143.0
 783031854,1798422660,Masters. Poland,7,Marcin Wozniak,Marcin Kleszcz,4,0,71.0
 783032021,1798422660,Masters. Belarus,7,Sergei Khramets,Dmitry Kiselev,4,2,107.0
+783032790,1798422900,Masters. Argentina,7,Quimey Valin,Jonathan Felscher,3,4,119.0
 783033067,1798422900,Setka Cup. Seoul,5,Aleksandr Kovalchuk,Aleksandr Duhovenko,1,3,88.0
 783032422,1798423200,Pro League,5,Sergey Zolotov,Vladislav Chahur,0,3,60.0
 783033553,1798423200,Pro League. Czech Republic,5,Viktor Vejvoda,Tomas Franek,3,1,89.0
@@ -12967,4 +12969,36 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783033559,1798423200,Pro League. Czech Republic,5,Tomas Janata,Petr Zmuda,3,0,54.0
 783033745,1798423200,Setka Cup. Beijing,5,Anton Molochko,Bohdan Kohut,3,0,57.0
 783034445,1798423500,Setka Cup. Tokyo,5,Mykola Polysynskyi,Andrey Peretyatko,2,3,96.0
+783034342,1798423800,Masters. Poland,7,Remigiusz Piglowski,Tymoteusz Milas,4,1,89.0
+783034783,1798423800,Masters. Spain,7,Daniel Lopera Santa,Daniel Toledo Gutierrez,3,4,120.0
 783034503,1798424100,Pro League,5,Vasily Rudenko,Nikolay Tarasenkov,3,0,49.0
+783034506,1798424100,Pro League,5,Dmitry Tunitsin,Aleksandr Klavdenkov,3,1,71.0
+783035697,1798424100,Setka Cup. London,5,Roman Konkulovskyi,Alexander Pogonov,2,3,90.0
+783035345,1798424160,Masters. Poland,7,Szymon Wisniewski,Maciej Wisniewski,0,4,71.0
+783035450,1798424160,Masters. Poland,7,Mateusz Dabrowski,Marcin Kleszcz,1,4,93.0
+783035218,1798424220,Masters. Belarus,7,Alexander Slivkin,Evgenii Khotian,2,4,116.0
+783036193,1798424520,Masters. Russia,7,Salavat Abulaev,Nikita Poteryakhin,4,3,128.0
+783036284,1798424700,CTT 21. World Championship,7,Dimitrij Ovtcharov,Robert Gardos,4,0,74.0
+783036875,1798424700,Setka Cup. Seoul,5,Oleg Gavryshko,Makienko Mykhailo,3,2,94.0
+783036879,1798425000,CTT 21. World Championship,7,Quadri Aruna,Mattias Karlsson,0,4,69.0
+783037296,1798425000,Pro League. Czech Republic,5,Michal Vondrak,Ales Bayer,3,1,70.0
+783037299,1798425000,Pro League. Czech Republic,5,Matej Nohejl,Martin Skakal,1,3,71.0
+783037302,1798425000,Pro League. Czech Republic,5,Yurii Holovatiuk,Jiri Dedek,0,3,61.0
+783037505,1798425000,Setka Cup. Beijing,5,Vasily Verbyaniy,Alexander Bondarchuk,3,0,51.0
+783037251,1798425120,Masters. Belarus,7,Evgeny Khripach,Danil Lopatkin,4,0,82.0
+783038164,1798425300,Setka Cup. Tokyo,5,Yaroslav Stepanchuk,Mikhail Skliar,3,2,87.0
+783038405,1798425720,Masters. Argentina,7,Francisco Fiasche,Jonathan Felscher,1,4,95.0
+783038817,1798425900,Masters. Poland,7,Maciej Wisniewski,Krystian Marek,4,1,86.0
+783039297,1798425900,Setka Cup. London,5,Viktor Slyozka,Bogdan Chaikovskyi,0,3,65.0
+783040718,1798426200,Masters. Russia,7,Alexandr Shirshov,Daniil Bukreev,4,1,82.0
+783039640,1798426500,Masters. Belarus,7,Alexander Slivkin,Alexey Makarenko,1,4,86.0
+783040124,1798426500,Masters. Spain,7,Daniel Toledo Gutierrez,Antonio Gonzalez Gutierrez,4,0,67.0
+783040447,1798426500,Setka Cup. Seoul,5,Pavel Plakushch,Aleksandr Kovalchuk,3,0,55.0
+783040526,1798426680,Masters. Russia,7,Salavat Abulaev,Bogdan Efin,1,4,93.0
+783040270,1798426800,Masters. Belarus,7,Vladislav Stolyarov,Sergey Shenets,0,4,66.0
+783040896,1798426800,Pro League. Czech Republic,5,Tomas Janata,Jakub Hradecky,3,2,103.0
+783040899,1798426800,Pro League. Czech Republic,5,Viktor Vejvoda,Martin Sychra,3,1,67.0
+783040902,1798426800,Pro League. Czech Republic,5,Pavel Fojt,Dmitry Parkhomenko,1,3,67.0
+783041140,1798426800,Setka Cup. Beijing,5,Dmitry Zenyuk,Anton Molochko,0,3,50.0
+783041802,1798427100,Setka Cup. Tokyo,5,Mykola Polysynskyi,Mykyta Fomin,3,0,58.0
+783043005,1798427700,Setka Cup. London,5,Yuriy Grekh,Roman Konkulovskyi,0,3,55.0
