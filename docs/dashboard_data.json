@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28 01:49 PM IST",
+  "updated_at": "2026-12-28 04:36 PM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5505.45,
-  "locked_stake": 0,
-  "free_cash": 5505.45,
+  "locked_stake": 140.0,
+  "free_cash": 5365.45,
   "scoreboard": {
     "all": {
-      "total": 13,
-      "pending": 0,
+      "total": 14,
+      "pending": 1,
       "won": 8,
       "lost": 5,
       "settled": 13,
@@ -17,8 +17,8 @@
       "roi": 30.26646706586827
     },
     "today": {
-      "total": 1,
-      "pending": 0,
+      "total": 2,
+      "pending": 1,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -28,7 +28,42 @@
       "roi": 124.0
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 15,
+      "created_at": "2026-12-28 16:41:08",
+      "match_date": "2026-12-28",
+      "scan_slot": "04:36 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Home ML @ 2.09x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|829|Moneyline | Home ML",
+          "Match ID": 829,
+          "Game ID": "782869566",
+          "Start TS": 1798466400,
+          "Match Date": "2026-12-28",
+          "IST Time": "19:30 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Anatoliy Tokarevskiy vs Evgenii Gilenkov",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.09,
+          "Fair Odds": 1.91,
+          "EV %": 9.47
+        }
+      ],
+      "combined_odds": 2.09,
+      "stake": 140.0,
+      "v14_prob": 52.38,
+      "v13_prob": 52.38,
+      "v12_prob": 52.38,
+      "v11_prob": 52.38,
+      "v10_prob": 52.38,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 14,
