@@ -12990,15 +12990,58 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783038405,1798425720,Masters. Argentina,7,Francisco Fiasche,Jonathan Felscher,1,4,95.0
 783038817,1798425900,Masters. Poland,7,Maciej Wisniewski,Krystian Marek,4,1,86.0
 783039297,1798425900,Setka Cup. London,5,Viktor Slyozka,Bogdan Chaikovskyi,0,3,65.0
+783038848,1798426020,Masters. Russia,7,Yuri Polyakov,Pavel Pikov,4,2,126.0
+783040334,1798426200,Masters. Russia,7,Anton Oleksyuk,Kirill Taran,2,4,118.0
 783040718,1798426200,Masters. Russia,7,Alexandr Shirshov,Daniil Bukreev,4,1,82.0
+783039727,1798426380,Masters. Poland,7,Lukasz Ogorzelec,Mateusz Dabrowski,1,4,87.0
 783039640,1798426500,Masters. Belarus,7,Alexander Slivkin,Alexey Makarenko,1,4,86.0
 783040124,1798426500,Masters. Spain,7,Daniel Toledo Gutierrez,Antonio Gonzalez Gutierrez,4,0,67.0
 783040447,1798426500,Setka Cup. Seoul,5,Pavel Plakushch,Aleksandr Kovalchuk,3,0,55.0
 783040526,1798426680,Masters. Russia,7,Salavat Abulaev,Bogdan Efin,1,4,93.0
+783040183,1798426800,Masters. Poland,7,Michal Derescevsky,Michal Kozera,4,2,117.0
 783040270,1798426800,Masters. Belarus,7,Vladislav Stolyarov,Sergey Shenets,0,4,66.0
+783040432,1798426800,CTT 21. World Championship,7,Kanak Jha,Zhendong Fan,1,4,97.0
+783040875,1798426800,Masters. Belarus,7,Evgeny Khripach,Vitaly Mager,3,4,130.0
 783040896,1798426800,Pro League. Czech Republic,5,Tomas Janata,Jakub Hradecky,3,2,103.0
 783040899,1798426800,Pro League. Czech Republic,5,Viktor Vejvoda,Martin Sychra,3,1,67.0
 783040902,1798426800,Pro League. Czech Republic,5,Pavel Fojt,Dmitry Parkhomenko,1,3,67.0
 783041140,1798426800,Setka Cup. Beijing,5,Dmitry Zenyuk,Anton Molochko,0,3,50.0
+783041142,1798427100,CTT 21. World Championship,7,Liam Pitchford,Woojin Jang,0,4,74.0
 783041802,1798427100,Setka Cup. Tokyo,5,Mykola Polysynskyi,Mykyta Fomin,3,0,58.0
+783042867,1798427464,Masters. Poland,7,Maciej Wisniewski,Piotr Strojwas,4,1,102.0
 783043005,1798427700,Setka Cup. London,5,Yuriy Grekh,Roman Konkulovskyi,0,3,55.0
+783043145,1798428060,Masters. Belarus,7,Egor Ivanovsky,Andrey Danilchenko,4,1,94.0
+783043277,1798428120,Masters. Belarus,7,Evgenii Khotian,Alexey Makarenko,1,4,83.0
+783043478,1798428300,Masters. Argentina,7,Maximo Villegas,Jonathan Felscher,3,4,123.0
+783044089,1798428300,Setka Cup. Seoul,5,Oleg Gavryshko,Artem Chepurnoy,3,1,92.0
+783043881,1798428360,Masters. Russia,7,Konstantin Laptev,Bogdan Efin,3,4,129.0
+783044521,1798428600,Pro League. Czech Republic,5,Martin Skakal,Tomas Franek,0,3,58.0
+783044524,1798428600,Pro League. Czech Republic,5,Ales Bayer,Petr Zmuda,0,3,54.0
+783044527,1798428600,Pro League. Czech Republic,5,Jiri Dedek,Milan Musil,2,3,95.0
+783044745,1798428600,Setka Cup. Beijing,5,Nazar Danilyuk,Alexander Bondarchuk,3,1,79.0
+783044340,1798428720,Masters. Russia,7,Dmitriy Makarov,Artem Muravyev,4,0,79.0
+783044651,1798428900,Masters. Russia,7,Pavel Khripunenko,Oleg Shilo,2,4,111.0
+783044909,1798428900,Masters. Poland,7,Marcin Kleszcz,Mateusz Dabrowski,4,1,89.0
+783045314,1798428900,Setka Cup. Tokyo,5,Artyom Derevinsky,Andrey Peretyatko,2,3,82.0
+783044683,1798428960,Masters. Poland,7,Marcin Chwojko,Damian Szajewski,4,0,91.0
+783044872,1798429020,Masters. Russia,7,Yuri Polyakov,Igor Malov,4,3,138.0
+783045336,1798429200,CTT 21. World Championship,7,Kirill Skachkov,Robert Gardos,2,4,121.0
+783045893,1798429440,Masters. Belarus,7,Vladislav Stolyarov,Andrey Danilchenko,2,4,117.0
+783045927,1798429500,CTT 21. World Championship,7,Dimitrij Ovtcharov,Zhendong Fan,2,4,118.0
+783046468,1798429500,Setka Cup. London,5,Vitaly Krohmal,Bogdan Chaikovskyi,2,3,86.0
+783047787,1798429800,Masters. Russia,7,Malek Al-Ezzi,Artem Trebin,2,4,99.0
+783047656,1798430100,Setka Cup. Seoul,5,Aleksandr Duhovenko,Makienko Mykhailo,1,3,75.0
+783047409,1798430220,Masters. Belarus,7,Alexey Makarenko,Yuri Vasilian,1,4,100.0
+783047388,1798430280,Masters. Russia,7,Daniil Bukreev,Artem Muravyev,4,3,139.0
+783047544,1798430400,Masters. Belarus,7,Andrey Borodich,Alexander Prokopenko,3,4,124.0
+783048008,1798430400,Masters. Russia,7,Pavel Pavlov,Bogdan Tikhonov,4,0,73.0
+783048018,1798430400,Masters. China,7,Zhao Gong,Zhou Hua,4,3,138.0
+783048067,1798430400,Pro League. Czech Republic,5,Martin Sychra,Martin Skakal,1,3,68.0
+783048070,1798430400,Pro League. Czech Republic,5,Petr Zmuda,Jakub Hradecky,2,3,82.0
+783048073,1798430400,Pro League. Czech Republic,5,Yurii Holovatiuk,Milan Musil,0,3,57.0
+783048262,1798430400,Setka Cup. Beijing,5,Bohdan Kohut,Vasily Verbyaniy,1,3,75.0
+783047937,1798430520,Masters. Poland,7,Michal Kozera,Damian Szajewski,4,1,91.0
+783048997,1798430700,Setka Cup. Tokyo,5,Yaroslav Stepanchuk,Mykola Polysynskyi,1,3,74.0
+783048513,1798430820,Masters. Russia,7,Anton Oleksyuk,Pavel Khripunenko,4,1,85.0
+783050288,1798431300,Setka Cup. London,5,Alexander Pogonov,Viktor Slyozka,2,3,103.0
+783050612,1798431780,Masters. Russia,7,Vitaly Chepkasov,Daniil Sokolov,4,0,80.0
