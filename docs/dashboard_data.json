@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-27 08:14 PM IST",
+  "updated_at": "2026-12-28 08:01 AM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 5473.05,
+  "bankroll": 5338.05,
   "locked_stake": 135.0,
-  "free_cash": 5338.05,
+  "free_cash": 5203.05,
   "scoreboard": {
     "all": {
-      "total": 12,
+      "total": 13,
       "pending": 1,
       "won": 7,
-      "lost": 4,
-      "settled": 11,
-      "wr": 63.63636363636363,
-      "staked": 1400.0,
-      "net": 473.04999999999995,
-      "roi": 33.78928571428571
+      "lost": 5,
+      "settled": 12,
+      "wr": 58.333333333333336,
+      "staked": 1535.0,
+      "net": 338.04999999999995,
+      "roi": 22.022801302931594
     },
     "today": {
       "total": 1,
@@ -29,6 +29,42 @@
     }
   },
   "pending": [
+    {
+      "id": 14,
+      "created_at": "2026-12-28 08:04:21",
+      "match_date": "2026-12-28",
+      "scan_slot": "08:01 AM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Home ML @ 2.24x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|653|Moneyline | Home ML",
+          "Match ID": 653,
+          "Game ID": "782793561",
+          "Start TS": 1798427100,
+          "Match Date": "2026-12-28",
+          "IST Time": "08:35 IST",
+          "League": "Setka Cup",
+          "Match": "Mykola Polysynskyi vs Mykyta Fomin",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.24,
+          "Fair Odds": 2.01,
+          "EV %": 11.71
+        }
+      ],
+      "combined_odds": 2.24,
+      "stake": 135.0,
+      "v14_prob": 49.87,
+      "v13_prob": 49.87,
+      "v12_prob": 49.87,
+      "v11_prob": 49.87,
+      "v10_prob": 49.87,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 13,
       "created_at": "2026-12-27 20:19:13",
@@ -49,7 +85,10 @@
           "Outcome": "Home +1.5 Sets",
           "Bookie Odds": 2.04,
           "Fair Odds": 1.82,
-          "EV %": 12.36
+          "EV %": 12.36,
+          "Actual Score": "0:3",
+          "Leg Result": "Lost",
+          "Result Time": "22:45 IST"
         }
       ],
       "combined_odds": 2.04,
@@ -59,12 +98,10 @@
       "v12_prob": 55.08,
       "v11_prob": 55.08,
       "v10_prob": 55.08,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -135.0
+    },
     {
       "id": 12,
       "created_at": "2026-12-26 23:38:18",
