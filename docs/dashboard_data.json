@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28 04:36 PM IST",
+  "updated_at": "2026-12-28 07:19 PM IST",
   "strategy": "option_a_majority_6m",
   "bankroll": 5505.45,
-  "locked_stake": 140.0,
-  "free_cash": 5365.45,
+  "locked_stake": 280.0,
+  "free_cash": 5225.45,
   "scoreboard": {
     "all": {
-      "total": 14,
-      "pending": 1,
+      "total": 15,
+      "pending": 2,
       "won": 8,
       "lost": 5,
       "settled": 13,
@@ -17,8 +17,8 @@
       "roi": 30.26646706586827
     },
     "today": {
-      "total": 2,
-      "pending": 1,
+      "total": 3,
+      "pending": 2,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -29,6 +29,40 @@
     }
   },
   "pending": [
+    {
+      "id": 16,
+      "created_at": "2026-12-28 19:22:18",
+      "match_date": "2026-12-28",
+      "scan_slot": "07:19 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (2/3) | Away ML @ 2.08x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|861|Moneyline | Away ML",
+          "Match ID": 861,
+          "Game ID": "782979670",
+          "Start TS": 1798470600,
+          "Match Date": "2026-12-28",
+          "IST Time": "20:40 IST",
+          "League": "Setka Cup",
+          "Match": "Vladimir Sawolyuk vs Maxim Mrykh",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.08,
+          "Fair Odds": 1.85,
+          "EV %": 12.16
+        }
+      ],
+      "combined_odds": 2.08,
+      "stake": 140.0,
+      "v14_prob": 53.92,
+      "v13_prob": 53.92,
+      "v12_prob": 53.92,
+      "v11_prob": 53.92,
+      "v10_prob": 53.92,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 15,
       "created_at": "2026-12-28 16:41:08",
