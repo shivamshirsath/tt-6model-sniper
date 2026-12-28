@@ -1,19 +1,23 @@
 """
-Headless Cloud Runner for Option A — MAJORITY 6-Model TT Sniper (V18–V23)
+Headless Cloud Runner for Option A — MAJORITY 6-Model TT Sniper (V18–V23) | Tier C (2+ HBC Presets)
 Models:
-  - Elite-5 Consensus: V19, V20, V21, V22, V23 (Avg EV >= 5.0% | Min Model EV >= 2.0%)
-  - Independent Brain Agreement: V18, V22, V23 (Std <= 3.0% base / <= 2.5% R5 & R6)
+- Elite-5 Consensus: V19, V20, V21, V22, V23 (Avg EV 5.0%-22.0% | Min Model EV >= 2.0%)
+- Independent Brain Agreement: V18, V22, V23 (Std <= 1.5% for H/B, <= 1.0% for C)
 Markets: Home ML, Away ML, Home +1.5 Sets, Away +1.5 Sets (Best-of-5 leagues only)
 Odds Band: 2.00x - 2.45x | Live Odds Guard: MAX_UPWARD_DRIFT = 0.00
 3-Edge Base (Must hit >= 1):
-  1. +1.5 Sets Market
-  2. Opponent just played a 5-Set War (3-2 / 2-3)
-  3. Low-Chaos Matchup (Rolling 8-match Brier Error <= 0.23)
-Majority Gate (At least 2 of 3 rules must pass):
-  - R1: Sym(6h) & Opp != 0W-2L & BP Rest >= 45m & Odds <= 2.45
-  - R6: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Opp didn't win 3-0 & Odds <= 2.45
-  - R5: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Odds 2.12-2.45 & No 06-12 IST
-Bankroll & Staking: ₹5,000 Start | Pure 2.5% Compounding (starts at ₹125, rounded to ₹5) | No Daily Stop-Loss
+1. +1.5 Sets Market
+2. Opponent just played a 5-Set War (3-2 / 2-3)
+3. Low-Chaos Matchup (Rolling 8-match Brier Error <= 0.23)
+Majority Rules (R1, R5, R6):
+- R1: Sym(6h) & Opp != 0W-2L & BP Rest >= 45m & Odds <= 2.45
+- R6: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Opp didn't win 3-0 & Odds <= 2.45
+- R5: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Odds 2.12-2.45 & No 06-12 IST
+Tier C HBC Gate (At least 2 of 3 presets must pass):
+- H: Avg EV <= 22% & Std <= 1.5% & Outcome != Home ML (Hits >= 2)
+- B: Avg EV <= 22% & Std <= 1.5% & Hits == 3
+- C: Avg EV <= 22% & Std <= 1.0% & Hits == 3
+Bankroll & Staking: ₹5,000 Start | Pure 3.5% Compounding (starts at ₹175, rounded to ₹5) | No Daily Stop-Loss
 """
 from __future__ import annotations
 
@@ -100,11 +104,12 @@ BANNED_LEAGUES_EXTRA = {
 MIN_ODD = 2.00
 MAX_ODD = 2.45
 MIN_AVG_EV = 5.0
+MAX_AVG_EV = 22.0         # Tier C HBC trap cap
 MIN_EACH_EV = 2.0
 MAX_BASE_STD = 3.0
 MIN_REST_MINS = 45.0
 SESSION_GAP_MINS = 360.0  # 6-hour continuous session window (midnight-safe)
-COMPOUND_PCT = 0.025      # 2.5% compounding
+COMPOUND_PCT = 0.035      # Tier C: 3.5% compounding (starts at ₹175 on ₹5,000)
 
 
 def _env_float(name: str, default: float) -> float:
@@ -593,7 +598,7 @@ def _eval_leg(outcome_lbl: str, hs: int, as_: int) -> str:
 
 def _is_majority_slip(sl: dict) -> bool:
     t = str(sl.get("slip_title") or "").upper()
-    return ("MAJORITY" in t) or ("6M" in t)
+    return ("MAJORITY" in t) or ("6M" in t) or ("HBC" in t)
 
 
 def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = False) -> list[dict]:
@@ -792,7 +797,7 @@ def run_headless_scan(
 
 
 # =====================================================================
-# 4. OPTION A — MAJORITY 6-MODEL EVALUATOR
+# 4. OPTION A — MAJORITY 6-MODEL + TIER C (2+ HBC PRESETS) EVALUATOR
 # =====================================================================
 def _extract_probs(oo: dict) -> dict[str, dict]:
     out = {}
@@ -917,7 +922,7 @@ def build_majority_6m_picks(
                 min_e5_ev = (min(e5_probs) * b_odd - 1.0) * 100.0
                 std_i3 = float(np.std(i3_probs)) * 100.0
 
-                if avg_ev < MIN_AVG_EV or min_e5_ev < MIN_EACH_EV or std_i3 > MAX_BASE_STD:
+                if avg_ev < MIN_AVG_EV or avg_ev > MAX_AVG_EV or min_e5_ev < MIN_EACH_EV or std_i3 > MAX_BASE_STD:
                     continue
 
                 is_h = out_lbl.startswith("Home")
@@ -932,7 +937,7 @@ def build_majority_6m_picks(
                 if not (is_p15 or opp_5set or low_chaos):
                     continue
 
-                # Option A Majority Rules (at least 2 of 3 must pass)
+                # Option A Majority Rules (R1, R5, R6)
                 opp_not_ll = (opp_sess != "LL")
                 opp_swept_win = (opp_ls == (3, 0))
                 r1 = is_sym and opp_not_ll and (bp_rest >= MIN_REST_MINS) and (b_odd <= MAX_ODD)
@@ -942,12 +947,24 @@ def build_majority_6m_picks(
                 if hits < 2:
                     continue
 
+                # Tier C — HBC 2+ Preset Consensus Gate (H+B+C, B+C, or H+B)
+                in_h = (avg_ev <= MAX_AVG_EV) and (std_i3 <= 1.5) and (out_lbl != "Home ML")
+                in_b = (avg_ev <= MAX_AVG_EV) and (std_i3 <= 1.5) and (hits == 3)
+                in_c = (avg_ev <= MAX_AVG_EV) and (std_i3 <= 1.0) and (hits == 3)
+                preset_cnt = int(in_h) + int(in_b) + int(in_c)
+                if preset_cnt < 2:
+                    continue
+
+                presets_hit = [p for p, ok in (("H", in_h), ("B", in_b), ("C", in_c)) if ok]
+                presets_str = "+".join(presets_hit)
                 triggers = [t for t, f in [("💎 +1.5 Sets", is_p15), ("⚡ Opp 5-Set", opp_5set), ("🎯 Low-Chaos", low_chaos)] if f]
                 rules_hit = [rn for rn, f in [("R1", r1), ("R5", r5), ("R6", r6)] if f]
 
                 cand = {
                     "hits": hits,
-                    "strat_label": f"🏆 MAJORITY 6M ({hits}/3)",
+                    "preset_cnt": preset_cnt,
+                    "presets_str": presets_str,
+                    "strat_label": f"🏆 HBC 6M ({presets_str})",
                     "triggers": triggers,
                     "rules_hit": rules_hit,
                     "Pick Key": f"MAJ6M|{mid}|{u_key}",
@@ -974,9 +991,9 @@ def build_majority_6m_picks(
                 else:
                     ready_picks.append(best_for_match)
 
-    ready_picks.sort(key=lambda x: (-x["hits"], -x["EV %"], x["Model Std"]))
+    ready_picks.sort(key=lambda x: (-x["preset_cnt"], -x["EV %"], x["Model Std"]))
     recheck_picks.sort(key=lambda x: x["Start TS"])
-    print(f"[Pool] MAJORITY 6M Ready: {len(ready_picks)} | Live-Overlap Watchlist: {len(recheck_picks)}")
+    print(f"[Pool] HBC 6M (2+ Presets) Ready: {len(ready_picks)} | Live-Overlap Watchlist: {len(recheck_picks)}")
     return ready_picks, recheck_picks
 
 
@@ -1024,21 +1041,21 @@ def _wallet_snapshot(start_bankroll: float, sb_all: dict, pending_slips: list[di
     equity = max(500.0, round(start_bankroll + float(sb_all["net"]), 2))
     locked = round(sum(float(s.get("stake") or 0.0) for s in pending_slips), 2)
     free_cash = round(max(0.0, equity - locked), 2)
-    # Pure 2.5% compounding, rounded to nearest ₹5 (₹125 on ₹5,000)
+    # Tier C: Pure 3.5% compounding, rounded to nearest ₹5 (₹175 on ₹5,000)
     stake = max(50.0, round((equity * COMPOUND_PCT) / 5.0) * 5.0)
     return {
         "equity": equity,
         "locked": locked,
         "free_cash": free_cash,
         "stake": stake,
-        "scan_cap": round(equity * 0.25, 0),
+        "scan_cap": round(equity * 0.28, 0),
     }
 
 
 def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict) -> str:
     return "\n".join([
-        "<b>📈 Option A — MAJORITY 6M Scoreboard</b>",
-        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Next Stake (2.5%):</b> ₹{wallet['stake']:,.0f}",
+        "<b>📈 Option A — HBC 6M (2+ Presets) Scoreboard</b>",
+        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Next Stake (3.5%):</b> ₹{wallet['stake']:,.0f}",
         f"• <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
         f"• <b>Overall:</b> {sb_all['won']}W - {sb_all['lost']}L ({sb_all['wr']:.1f}% WR) | <b>Pending:</b> {sb_all['pending']}",
         f"• <b>Net Profit:</b> <b>₹{sb_all['net']:+,.0f}</b> | <b>ROI:</b> <b>{sb_all['roi']:+.2f}%</b>",
@@ -1051,15 +1068,15 @@ def _export_reports(date_str: str, slot_str: str, wallet: dict, sb_all: dict, sb
     with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump({
             "updated_at": f"{date_str} {slot_str}",
-            "strategy": "option_a_majority_6m",
+            "strategy": "option_a_hbc_2plus_6m",
             "bankroll": wallet["equity"], "locked_stake": wallet["locked"], "free_cash": wallet["free_cash"],
             "scoreboard": {"all": sb_all, "today": sb_today},
             "pending": pend, "history": settled,
         }, f, indent=2, default=str)
 
     md = [
-        "# 🏆 Option A — MAJORITY 6-Model Sniper Report",
-        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **2.5% Stake:** `₹{wallet['stake']:,.0f}`",
+        "# 🏆 Option A — HBC 6-Model Sniper Report (2+ Presets @ 3.5%)",
+        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **3.5% Stake:** `₹{wallet['stake']:,.0f}`",
         "",
         "| Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -1132,7 +1149,7 @@ def main():
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
 
     if newly_settled or run_mode in ("reverify_and_grade", "grade_only"):
-        lines = [f"<b>📊 MAJORITY 6M Settlement Update ({slot_str})</b>"]
+        lines = [f"<b>📊 HBC 6M Settlement Update ({slot_str})</b>"]
         for sl in newly_settled:
             icon = "✅ WON" if sl["result"] == "Won" else "❌ LOST"
             lines.append(f"<b>{icon} | Slip #{sl['id']}</b> ({sl['combined_odds']}x | Net: <b>₹{sl['net_profit']:+,.0f}</b>)")
@@ -1142,7 +1159,7 @@ def main():
         lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today))
         send_telegram("\n".join(lines))
 
-    # 2. SCAN & EVALUATE OPTION A PICKS (NO DAILY STOP-LOSS)
+    # 2. SCAN & EVALUATE TIER C (2+ HBC PRESETS) PICKS (NO DAILY STOP-LOSS)
     new_locked, recheck_sent = [], 0
     if run_mode not in ("grade_only", "reverify_and_grade"):
         scanned_n, _, refreshed_n, live_players = run_headless_scan(
@@ -1189,8 +1206,8 @@ def main():
             rules_txt = ",".join(pk["rules_hit"])
             msg = [
                 f"<b>{pk['strat_label']} #{sid}</b> [{rules_txt}]",
-                f"<b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Stake (2.5%):</b> <b>₹{stake:,.0f}</b> | <b>Return:</b> ₹{est_ret:,.0f}",
-                f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> (Min {pk['Min EV %']:+.1f}% | Std {pk['Model Std']:.1f}%)",
+                f"<b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Stake (3.5%):</b> <b>₹{stake:,.0f}</b> | <b>Return:</b> ₹{est_ret:,.0f}",
+                f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> (Min {pk['Min EV %']:+.1f}% | Std {pk['Model Std']:.2f}%)",
                 "",
                 f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
                 f"↳ Pick: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b>",
@@ -1208,7 +1225,7 @@ def main():
                 "<i>(Earlier match still live — re-run scan once finished)</i>",
                 "",
                 f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
-                f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | EV: <b>{pk['EV %']:+.1f}%</b>",
+                f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | {html.escape(pk['presets_str'])} | EV: <b>{pk['EV %']:+.1f}%</b>",
             ]
             send_telegram("\n".join(msg))
 
@@ -1216,8 +1233,8 @@ def main():
         wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
         if not new_locked and recheck_sent == 0 and notify_empty:
             send_telegram(
-                f"ℹ️ <b>MAJORITY 6M Scan Done ({slot_str})</b>\n"
-                f"New: {scanned_n} | Refreshed: {refreshed_n} | Picks: <b>0</b>\n\n"
+                f"ℹ️ <b>HBC 6M Scan Done ({slot_str})</b>\n"
+                f"New: {scanned_n} | Refreshed: {refreshed_n} | Picks (2+ Presets): <b>0</b>\n\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
             )
     else:
