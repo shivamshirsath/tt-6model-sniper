@@ -1,34 +1,68 @@
 {
-  "updated_at": "2026-12-28 08:07 PM IST",
+  "updated_at": "2026-12-28 08:56 PM IST",
   "strategy": "option_a_majority_6m",
-  "bankroll": 5658.05,
-  "locked_stake": 280.0,
-  "free_cash": 5378.05,
+  "bankroll": 5809.25,
+  "locked_stake": 285.0,
+  "free_cash": 5524.25,
   "scoreboard": {
     "all": {
-      "total": 16,
+      "total": 17,
       "pending": 2,
-      "won": 9,
+      "won": 10,
       "lost": 5,
-      "settled": 14,
-      "wr": 64.28571428571429,
-      "staked": 1810.0,
-      "net": 658.05,
-      "roi": 36.356353591160214
+      "settled": 15,
+      "wr": 66.66666666666666,
+      "staked": 1950.0,
+      "net": 809.25,
+      "roi": 41.5
     },
     "today": {
-      "total": 4,
+      "total": 5,
       "pending": 2,
-      "won": 2,
+      "won": 3,
       "lost": 0,
-      "settled": 2,
+      "settled": 3,
       "wr": 100.0,
-      "staked": 275.0,
-      "net": 320.0,
-      "roi": 116.36363636363636
+      "staked": 415.0,
+      "net": 471.19999999999993,
+      "roi": 113.54216867469877
     }
   },
   "pending": [
+    {
+      "id": 18,
+      "created_at": "2026-12-28 21:00:07",
+      "match_date": "2026-12-28",
+      "scan_slot": "08:56 PM IST",
+      "slip_title": "\ud83c\udfc6 MAJORITY 6M (3/3) | Home ML @ 2.35x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|921|Moneyline | Home ML",
+          "Match ID": 921,
+          "Game ID": "782980185",
+          "Start TS": 1798482300,
+          "Match Date": "2026-12-28",
+          "IST Time": "23:55 IST",
+          "League": "Setka Cup",
+          "Match": "Konstantin Grinenko vs Dmitrii Derevinskii",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.35,
+          "Fair Odds": 2.21,
+          "EV %": 6.4
+        }
+      ],
+      "combined_odds": 2.35,
+      "stake": 145.0,
+      "v14_prob": 45.28,
+      "v13_prob": 45.28,
+      "v12_prob": 45.28,
+      "v11_prob": 45.28,
+      "v10_prob": 45.28,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 17,
       "created_at": "2026-12-28 20:11:10",
@@ -62,7 +96,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 16,
       "created_at": "2026-12-28 19:22:18",
@@ -83,7 +119,10 @@
           "Outcome": "Away ML",
           "Bookie Odds": 2.08,
           "Fair Odds": 1.85,
-          "EV %": 12.16
+          "EV %": 12.16,
+          "Actual Score": "0:3",
+          "Leg Result": "Won",
+          "Result Time": "20:40 IST"
         }
       ],
       "combined_odds": 2.08,
@@ -93,12 +132,10 @@
       "v12_prob": 53.92,
       "v11_prob": 53.92,
       "v10_prob": 53.92,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 291.2,
+      "net_profit": 151.2
+    },
     {
       "id": 15,
       "created_at": "2026-12-28 16:41:08",
