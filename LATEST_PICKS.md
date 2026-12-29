@@ -1,5 +1,5 @@
 # 🏆 Option A — HBC 6-Model Sniper Report (2+ Presets @ 3.5%)
-**Last Run:** `2026-12-29 08:09 PM IST` | **Bankroll:** `₹6,029` | **3.5% Stake:** `₹210`
+**Last Run:** `2026-12-29 09:25 PM IST` | **Bankroll:** `₹6,029` | **3.5% Stake:** `₹210`
 
 | Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |
 |---|---:|---:|---:|---:|---:|---:|
