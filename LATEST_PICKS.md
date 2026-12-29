@@ -1,5 +1,5 @@
 # 🏆 3-Engine Balanced TT Sniper Report (V18–V23)
-**Last Run:** `2026-12-30 12:02 AM IST` | **Bankroll:** `₹5,800` | **Stakes:** Safe `₹405` / Mid `₹230` / Value `₹205`
+**Last Run:** `2026-12-30 12:47 AM IST` | **Bankroll:** `₹5,600` | **Stakes:** Safe `₹390` / Mid `₹225` / Value `₹195`
 
 | Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |
 |---|---:|---:|---:|---:|---:|---:|

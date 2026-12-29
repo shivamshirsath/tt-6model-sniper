@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-30 12:02 AM IST",
+  "updated_at": "2026-12-30 12:47 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5800.0,
+  "bankroll": 5600.0,
   "locked_stake": 410.0,
-  "free_cash": 5390.0,
+  "free_cash": 5190.0,
   "scoreboard": {
     "all": {
       "total": 2,
