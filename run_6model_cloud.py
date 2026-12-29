@@ -1155,13 +1155,10 @@ def _wallet_snapshot(start_bankroll: float, sb_all: dict, pending_slips: list[di
 def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict, by_eng: dict) -> str:
     st = wallet["stakes"]
     return "\n".join([
-        "<b>📈 3-Engine Balanced Scoreboard (7% / 4% / 3.5%)</b>",
-        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
-        f"• <b>Next Stakes:</b> Safe ₹{st['SAFE']:,.0f} | Mid ₹{st['MID']:,.0f} | Val ₹{st['VALUE']:,.0f}",
-        f"• <b>Overall:</b> {sb_all['won']}W - {sb_all['lost']}L ({sb_all['wr']:.1f}% WR) | <b>Pending:</b> {sb_all['pending']}",
-        f"• <b>Net Profit:</b> <b>₹{sb_all['net']:+,.0f}</b> | <b>ROI:</b> <b>{sb_all['roi']:+.2f}%</b>",
-        f"• <b>Today:</b> {sb_today['won']}W - {sb_today['lost']}L | Net: <b>₹{sb_today['net']:+,.0f}</b>",
-        f"  ↳ 🛡️ Safe: {by_eng['SAFE']['won']}W-{by_eng['SAFE']['lost']}L (₹{by_eng['SAFE']['net']:+,.0f}) | ⚡ Mid: {by_eng['MID']['won']}W-{by_eng['MID']['lost']}L (₹{by_eng['MID']['net']:+,.0f}) | 🏆 Val: {by_eng['VALUE']['won']}W-{by_eng['VALUE']['lost']}L (₹{by_eng['VALUE']['net']:+,.0f})",
+        f"💼 <b>Bankroll:</b> <b>₹{wallet['equity']:,.0f}</b> <i>(Free: ₹{wallet['free_cash']:,.0f} | Locked: ₹{wallet['locked']:,.0f})</i>",
+        f"📊 <b>Record:</b> {sb_all['won']}W - {sb_all['lost']}L ({sb_all['wr']:.1f}%) | <b>Pending:</b> {sb_all['pending']}",
+        f"📈 <b>Net Profit:</b> <b>₹{sb_all['net']:+,.0f}</b> ({sb_all['roi']:+.1f}% ROI) | <b>Today:</b> ₹{sb_today['net']:+,.0f}",
+        f"💵 <b>Next Stakes:</b> Safe ₹{st['SAFE']:,.0f} | Mid ₹{st['MID']:,.0f} | Val ₹{st['VALUE']:,.0f}",
     ])
 
 
@@ -1238,7 +1235,8 @@ def main():
         if cancelled_ids:
             ids_txt = ", ".join(f"#{x}" for x in cancelled_ids)
             send_telegram(
-                f"🗑️ <b>Cancelled Skipped Slip(s): {ids_txt}</b> ({slot_str})\n\n"
+                f"🗑️ <b>CANCELLED SLIP(S): {ids_txt}</b> <i>({slot_str})</i>\n"
+                "━━━━━━━━━━━━━━━━━━━━\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng)
             )
         if run_mode == "cancel_only":
@@ -1254,12 +1252,15 @@ def main():
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
 
     if newly_settled or run_mode in ("reverify_and_grade", "grade_only"):
-        lines = [f"<b>📊 3-Engine Settlement Update ({slot_str})</b>"]
+        lines = [
+            f"🏁 <b>RESULT UPDATE</b> <i>({slot_str})</i>",
+            "━━━━━━━━━━━━━━━━━━━━",
+        ]
         for sl in newly_settled:
             icon = "✅ WON" if sl["result"] == "Won" else "❌ LOST"
-            lines.append(f"<b>{icon} | Slip #{sl['id']}</b> ({sl['combined_odds']}x | Stake ₹{sl['stake']:,.0f} | Net: <b>₹{sl['net_profit']:+,.0f}</b>)")
+            lines.append(f"<b>{icon} #{sl['id']}</b>  •  <b>₹{sl['net_profit']:+,.0f}</b> <i>({sl['combined_odds']}x)</i>")
             for lg in (sl.get("legs") or []):
-                lines.append(f"  • {html.escape(str(lg['Match']))}: <b>{html.escape(str(lg['Outcome']))}</b> → <code>{html.escape(str(lg.get('Actual Score', '-')))}</code>")
+                lines.append(f"↳ {html.escape(str(lg['Match']))} (<code>{html.escape(str(lg.get('Actual Score', '-')))}</code>)")
         lines.append("")
         lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng))
         send_telegram("\n".join(lines))
@@ -1305,30 +1306,28 @@ def main():
             code = _try_booking_code(base_url, pk)
             new_locked.append(pk)
 
-            pct_lbl = f"{STAKE_PCT[pk['engine']]*100:.1f}%"
-            mp_txt = " | ".join(f"{t}:{pk['Model Probs'][t]}%" for t in pk["models_used"])
+            eng_badge = {"SAFE": "🛡️ SAFE (7%)", "MID": "⚡ MID (4%)", "VALUE": "🏆 VALUE (3.5%)"}[pk["engine"]]
             est_ret = round(stake * pk["Bookie Odds"], 0)
             msg = [
-                f"<b>{pk['strat_label']} #{sid}</b>",
-                f"💰 <b>PLACE BET: ₹{stake:,.0f}</b> ({pct_lbl}) | <b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Return:</b> ₹{est_ret:,.0f}",
-                f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> | {html.escape(pk['detail'])}",
+                f"🚨 <b>NEW BET #{sid}</b>  •  {eng_badge}",
+                "━━━━━━━━━━━━━━━━━━━━",
+                f"🏓 <b>{html.escape(pk['Match'])}</b>",
+                f"🏆 <i>{html.escape(pk['League'])}</i>  •  ⏰ {html.escape(pk['IST Time'])}",
                 "",
-                f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
-                f"↳ Pick: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b>",
-                f"↳ Models: <code>{mp_txt}</code> (Avg: <b>{pk['Avg Prob']:.1f}%</b>)",
+                f"🎯 <b>PICK:</b> <b>{html.escape(pk['Outcome'])}</b>  @  <code>{pk['Bookie Odds']}x</code>",
+                f"💵 <b>BET AMOUNT:</b> <b>₹{stake:,.0f}</b>  <i>(Return: ₹{est_ret:,.0f})</i>",
             ]
             if code:
-                msg.append(f"\n🎟️ <b>1xLite Code:</b> <code>{html.escape(code)}</code>")
+                msg.append(f"🎟️ <b>1xLite Code:</b> <code>{html.escape(code)}</code>")
             send_telegram("\n".join(msg))
 
         for pk in recheck_picks:
             recheck_sent += 1
             msg = [
-                f"⏳ <b>WATCHLIST — RE-CHECK AT {html.escape(pk['recheck_ist'])}</b>",
-                "<i>(Earlier match still live — re-run scan once finished)</i>",
-                "",
-                f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
-                f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | {html.escape(pk['detail'])} | EV: <b>{pk['EV %']:+.1f}%</b>",
+                f"⏳ <b>WATCHLIST</b>  •  Re-check at {html.escape(pk['recheck_ist'])}",
+                "━━━━━━━━━━━━━━━━━━━━",
+                f"🏓 <b>{html.escape(pk['Match'])}</b>",
+                f"🎯 {html.escape(pk['Outcome'])} @ <code>{pk['Bookie Odds']}x</code> <i>(Earlier match still live)</i>",
             ]
             send_telegram("\n".join(msg))
 
@@ -1336,8 +1335,8 @@ def main():
         wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
         if not new_locked and recheck_sent == 0 and notify_empty:
             send_telegram(
-                f"ℹ️ <b>3-Engine Scan Done ({slot_str})</b>\n"
-                f"New: {scanned_n} | Refreshed: {refreshed_n} | Qualifying Picks: <b>0</b>\n\n"
+                f"💤 <b>NO NEW BETS</b> <i>({slot_str})</i>\n"
+                "━━━━━━━━━━━━━━━━━━━━\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng)
             )
     else:
