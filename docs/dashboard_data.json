@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-29 12:49 PM IST",
+  "updated_at": "2026-12-29 01:54 PM IST",
   "strategy": "option_a_hbc_2plus_6m",
   "bankroll": 5797.25,
-  "locked_stake": 0,
-  "free_cash": 5797.25,
+  "locked_stake": 205.0,
+  "free_cash": 5592.25,
   "scoreboard": {
     "all": {
-      "total": 18,
-      "pending": 0,
+      "total": 19,
+      "pending": 1,
       "won": 11,
       "lost": 7,
       "settled": 18,
@@ -17,8 +17,8 @@
       "roi": 32.808641975308646
     },
     "today": {
-      "total": 1,
-      "pending": 0,
+      "total": 2,
+      "pending": 1,
       "won": 1,
       "lost": 0,
       "settled": 1,
@@ -28,7 +28,42 @@
       "roi": 140.0
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 20,
+      "created_at": "2026-12-29 13:57:57",
+      "match_date": "2026-12-29",
+      "scan_slot": "01:54 PM IST",
+      "slip_title": "\ud83c\udfc6 HBC 6M (B+C) | Home ML @ 2.13x",
+      "legs": [
+        {
+          "Pick Key": "MAJ6M|1069|Moneyline | Home ML",
+          "Match ID": 1069,
+          "Game ID": "783205732",
+          "Start TS": 1798536600,
+          "Match Date": "2026-12-29",
+          "IST Time": "15:00 IST",
+          "League": "Setka Cup",
+          "Match": "Alexander Zaykun vs Oleg Kurilenko",
+          "Market": "Moneyline",
+          "Outcome": "Home ML",
+          "Bookie Odds": 2.13,
+          "Fair Odds": 1.91,
+          "EV %": 11.69
+        }
+      ],
+      "combined_odds": 2.13,
+      "stake": 205.0,
+      "v14_prob": 52.44,
+      "v13_prob": 52.44,
+      "v12_prob": 52.44,
+      "v11_prob": 52.44,
+      "v10_prob": 52.44,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 19,
