@@ -1,23 +1,9 @@
 """
-Headless Cloud Runner for Option A — MAJORITY 6-Model TT Sniper (V18–V23) | Tier C (2+ HBC Presets)
-Models:
-- Elite-5 Consensus: V19, V20, V21, V22, V23 (Avg EV 5.0%-22.0% | Min Model EV >= 2.0%)
-- Independent Brain Agreement: V18, V22, V23 (Std <= 1.5% for H/B, <= 1.0% for C)
-Markets: Home ML, Away ML, Home +1.5 Sets, Away +1.5 Sets (Best-of-5 leagues only)
-Odds Band: 2.00x - 2.45x | Live Odds Guard: MAX_UPWARD_DRIFT = 0.00
-3-Edge Base (Must hit >= 1):
-1. +1.5 Sets Market
-2. Opponent just played a 5-Set War (3-2 / 2-3)
-3. Low-Chaos Matchup (Rolling 8-match Brier Error <= 0.23)
-Majority Rules (R1, R5, R6):
-- R1: Sym(6h) & Opp != 0W-2L & BP Rest >= 45m & Odds <= 2.45
-- R6: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Opp didn't win 3-0 & Odds <= 2.45
-- R5: Sym(6h) & Opp != 0W-2L & Std(V18,V22,V23) <= 2.5% & Odds 2.12-2.45 & No 06-12 IST
-Tier C HBC Gate (At least 2 of 3 presets must pass):
-- H: Avg EV <= 22% & Std <= 1.5% & Outcome != Home ML (Hits >= 2)
-- B: Avg EV <= 22% & Std <= 1.5% & Hits == 3
-- C: Avg EV <= 22% & Std <= 1.0% & Hits == 3
-Bankroll & Staking: ₹5,000 Start | Pure 3.5% Compounding (starts at ₹175, rounded to ₹5) | No Daily Stop-Loss
+Unified 3-Engine Balanced Cloud Runner (V18–V23 | Zero-Leakage | Shared ₹5,800 Bankroll)
+- Engine 1 (SAFE  | 1.15–1.30x): V18+V22 (Prob>=85%, EV 2.5–10%, Std<=0.017, Gap<=1.0%) -> 7.0% Comp
+- Engine 2 (MID   | 1.31–1.60x): V19+V20+V21+V22 (Prob>=65%, EV 3–15%, Std<=0.020, Gap<=2.0%) -> 4.0% Comp
+- Engine 3 (VALUE | 2.00–2.45x): HBC 6M Tier C (2+ Presets, Avg EV 5–22%, Std<=1.5%) -> 3.5% Comp
+Priority on match overlap: VALUE > SAFE > MID | Rounded to nearest ₹5 (min ₹50) | No Daily Stop-Loss
 """
 from __future__ import annotations
 
@@ -59,9 +45,9 @@ from scraper_tt import (
 )
 
 # =====================================================================
-# DEDICATED DATABASE FOR OPTION A (MAJORITY 6-MODEL)
+# DEDICATED UNIFIED DATABASE FOR 3-ENGINE BALANCED PORTFOLIO
 # =====================================================================
-DB_PATH = "tt_majority_6m.db"
+DB_PATH = "tt_3engine_balanced.db"
 for _attr in ("DB_FILE", "DB_PATH", "DB_NAME", "DEFAULT_DB_PATH"):
     if hasattr(db_mod, _attr):
         setattr(db_mod, _attr, DB_PATH)
@@ -82,34 +68,35 @@ for _m_eng, _, _ in ENGINES.values():
         _m_eng.DEFAULT_DB_PATH = DB_PATH
 
 RECENT_RESULTS_CSV = os.path.join("data", "cloud_recent_results.csv")
-OPENING_ODDS_PATH = os.path.join("data", "opening_odds_majority.json")
+OPENING_ODDS_PATH = os.path.join("data", "opening_odds_3engine.json")
 SUMMARY_MD_PATH = "LATEST_PICKS.md"
 DASHBOARD_JSON_PATH = os.path.join("docs", "dashboard_data.json")
 
-ALLOWED_OUTCOMES = {
-    "Home ML",
-    "Away ML",
-    "Home +1.5 Sets",
-    "Away +1.5 Sets",
+# Playable Markets
+ALL8_OUTCOMES = {
+    "Home ML", "Away ML",
+    "Home -1.5 Sets", "Away -1.5 Sets",
+    "Home +1.5 Sets", "Away +1.5 Sets",
+    "Home +2.5 Sets", "Away +2.5 Sets",
 }
+VALUE_OUTCOMES = {"Home ML", "Away ML", "Home +1.5 Sets", "Away +1.5 Sets"}
 
 BANNED_LEAGUES_EXTRA = {
-    "masters. belarus",
-    "masters. russia",
-    "setka cup. women",
-    "setka cup. moldova",
-    "tt-cup. czech republic",
+    "masters. belarus", "masters. russia", "masters. russia. women",
+    "masters. poland", "masters. spain", "masters. china",
+    "setka cup. women", "setka cup. moldova", "setka cup. paris", "setka cup. prague",
+    "tt-cup. poland", "tt-cup. czech republic", "pro league. czech republic",
 }
 
-MIN_ODD = 2.00
-MAX_ODD = 2.45
-MIN_AVG_EV = 5.0
-MAX_AVG_EV = 22.0         # Tier C HBC trap cap
-MIN_EACH_EV = 2.0
-MAX_BASE_STD = 3.0
+# Balanced Compounding Stake % (Shared Bankroll)
+STAKE_PCT = {
+    "SAFE": 0.070,   # 7.0% -> ₹405 on ₹5,800
+    "MID": 0.040,    # 4.0% -> ₹230 on ₹5,800
+    "VALUE": 0.035,  # 3.5% -> ₹205 on ₹5,800
+}
+ENGINE_PRIO = {"VALUE": 0, "SAFE": 1, "MID": 2}
+SESSION_GAP_MINS = 360.0
 MIN_REST_MINS = 45.0
-SESSION_GAP_MINS = 360.0  # 6-hour continuous session window (midnight-safe)
-COMPOUND_PCT = 0.035      # Tier C: 3.5% compounding (starts at ₹175 on ₹5,000)
 
 
 def _env_float(name: str, default: float) -> float:
@@ -151,7 +138,10 @@ def _league_family(league_name: str) -> str:
 
 
 def _is_banned_league(league_name: str) -> bool:
-    raw_low = str(league_name or "").strip().lower()
+    raw_low = re.sub(r"\s+", " ", str(league_name or "").strip().lower())
+    for p in ("table tennis.", "table tennis -", "table tennis:"):
+        if raw_low.startswith(p):
+            raw_low = raw_low[len(p):].strip()
     if raw_low in BANNED_LEAGUES_EXTRA or "masters" in raw_low:
         return True
     if _league_family(raw_low) == "Other":
@@ -303,13 +293,11 @@ def _update_clv_closing(match_id: int, odds: dict):
 
 
 # =====================================================================
-# 1. 6-MODEL STATE LOADER + SESSION/CHAOS TRACKER BUILDER
+# 1. 6-MODEL STATE LOADER + SESSION/CHAOS TRACKER
 # =====================================================================
 class IntradayStateTracker:
-    """Chronological pre-match session, last-score, rest, and rolling Brier chaos tracker."""
-
     def __init__(self, history_df: pd.DataFrame):
-        self.recent_matches = defaultdict(list)  # player -> list[(ts, "W"|"L")]
+        self.recent_matches = defaultdict(list)
         self.last_score: dict[str, tuple[int, int]] = {}
         self.last_ts: dict[str, int] = {}
         self.player_brier = defaultdict(lambda: deque(maxlen=8))
@@ -338,7 +326,6 @@ class IntradayStateTracker:
                 self.last_ts[h] = ts
                 self.last_ts[a] = ts
 
-        # Populate rolling Brier chaos from finished DB matches that have bookie odds
         try:
             finished = []
             for row in db_mod.get_all_matches():
@@ -396,7 +383,7 @@ def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTr
             continue
         if st_path not in state_cache:
             if not os.path.exists(st_path):
-                raise FileNotFoundError(f"Missing {st_path} for {tag}. Export it locally and commit to data/.")
+                raise FileNotFoundError(f"Missing {st_path} for {tag}.")
             snap = joblib.load(st_path)
             state_cache[st_path] = (snap["state"], int(snap.get("max_ts") or 0))
         mts = state_cache[st_path][1]
@@ -470,7 +457,7 @@ def load_and_sync_all_states(base_url: str) -> tuple[list[dict], IntradayStateTr
 
 
 # =====================================================================
-# 2. AUTO-GRADER
+# 2. AUTO-GRADER (ALL 8 PLAYABLE MARKETS)
 # =====================================================================
 def _norm_series(league_str: str) -> str:
     s = re.sub(r"\s+", " ", str(league_str or "").strip().lower())
@@ -591,14 +578,24 @@ def _eval_leg(outcome_lbl: str, hs: int, as_: int) -> str:
     diff = hs - as_
     if outcome_lbl == "Home ML": return "Won" if diff > 0 else "Lost"
     if outcome_lbl == "Away ML": return "Won" if diff < 0 else "Lost"
+    if outcome_lbl == "Home -1.5 Sets": return "Won" if diff >= 2 else "Lost"
+    if outcome_lbl == "Away -1.5 Sets": return "Won" if diff <= -2 else "Lost"
     if outcome_lbl == "Home +1.5 Sets": return "Won" if diff >= -1 else "Lost"
     if outcome_lbl == "Away +1.5 Sets": return "Won" if diff <= 1 else "Lost"
+    if outcome_lbl == "Home +2.5 Sets": return "Won" if diff >= -2 else "Lost"
+    if outcome_lbl == "Away +2.5 Sets": return "Won" if diff <= 2 else "Lost"
+    if outcome_lbl == "Over 3.5 Sets": return "Won" if (hs + as_) >= 4 else "Lost"
+    if outcome_lbl == "Under 3.5 Sets": return "Won" if (hs + as_) <= 3 else "Lost"
     return "Pending"
 
 
-def _is_majority_slip(sl: dict) -> bool:
+def _slip_engine(sl: dict) -> str:
     t = str(sl.get("slip_title") or "").upper()
-    return ("MAJORITY" in t) or ("6M" in t) or ("HBC" in t)
+    if "E1 SAFE" in t or "SAFE" in t:
+        return "SAFE"
+    if "E2 MID" in t or "MID" in t:
+        return "MID"
+    return "VALUE"
 
 
 def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = False) -> list[dict]:
@@ -692,7 +689,7 @@ def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = F
             slip_res, payout, net = "Pending", 0.0, 0.0
 
         db_mod.update_slip_grade(sl["id"], legs, slip_res, payout, net)
-        if slip_res in ("Won", "Lost") and prev_res != slip_res and _is_majority_slip(sl):
+        if slip_res in ("Won", "Lost") and prev_res != slip_res:
             sl_copy = dict(sl)
             sl_copy.update({"legs": legs, "result": slip_res, "payout": payout, "net_profit": net})
             newly_settled.append(sl_copy)
@@ -704,8 +701,8 @@ def auto_grade_all(fresh_rows: list[dict], base_url: str, reverify_all: bool = F
 # =====================================================================
 # 3. HEADLESS SCAN + ODDS REFRESH + LIVE PLAYER DETECTION
 # =====================================================================
-def _has_ml_or_p15_odds(bookie: dict) -> bool:
-    return bool(bookie) and any(("ML" in k or "+1.5" in k) and float(v or 0.0) > 1.01 for k, v in bookie.items())
+def _has_handicap_odds(bookie: dict) -> bool:
+    return bool(bookie) and any(("+2.5" in k or "+1.5" in k) and float(v or 0.0) > 1.01 for k, v in bookie.items())
 
 
 def run_headless_scan(
@@ -777,7 +774,7 @@ def run_headless_scan(
                 continue
             bookie = m.get("bookie_odds") or {}
             _record_opening_odds(open_odds_store, mid, bookie)
-            refresh_cands.append((0 if not _has_ml_or_p15_odds(bookie) else 1, st_ts, m))
+            refresh_cands.append((0 if not _has_handicap_odds(bookie) else 1, st_ts, m))
 
     refresh_cands.sort(key=lambda x: (x[0], x[1]))
     refreshed_ok = 0
@@ -797,17 +794,22 @@ def run_headless_scan(
 
 
 # =====================================================================
-# 4. OPTION A — MAJORITY 6-MODEL + TIER C (2+ HBC PRESETS) EVALUATOR
+# 4. UNIFIED 3-ENGINE EVALUATOR (SAFE + MID + VALUE)
 # =====================================================================
-def _extract_probs(oo: dict) -> dict[str, dict]:
+def _extract_model_markets(oo: dict, tag: str) -> dict[str, dict]:
     out = {}
+    std_key = f"{tag.lower()}_std"
     for item in (oo.get("markets") or []):
         lbl = item.get("outcome")
-        if lbl in ALLOWED_OUTCOMES:
+        if lbl in ALL8_OUTCOMES:
+            std_val = item.get(std_key)
+            if std_val is None:
+                std_val = item.get("std", 0.0)
             out[lbl] = {
                 "u_key": item["u_key"],
                 "market": item["market"],
                 "prob_pct": float(item["prob_pct"]),
+                "std": float(std_val or 0.0),
             }
     return out
 
@@ -834,10 +836,9 @@ def _get_used_matches_and_pending_players() -> tuple[set[int], set[str], set[str
     return used_mids, used_gids, pending_players
 
 
-def build_majority_6m_picks(
+def build_3engine_picks(
     lead_mins: int,
     window_hrs: float,
-    max_upward_drift: float,
     open_odds_store: dict,
     tracker: IntradayStateTracker,
     live_players: set[str],
@@ -850,6 +851,7 @@ def build_majority_6m_picks(
 
     used_mids, used_gids, pending_players = _get_used_matches_and_pending_players()
     seen_mids, ready_picks, recheck_picks = set(), [], []
+    counts = {"SAFE": 0, "MID": 0, "VALUE": 0}
 
     for d_str in dates_check:
         for r in db_mod.get_matches_by_date(d_str):
@@ -875,21 +877,8 @@ def build_majority_6m_picks(
             if h_norm in pending_players or a_norm in pending_players:
                 continue
 
-            h_sess = tracker.get_session_hist(h_norm, st_ts, SESSION_GAP_MINS)
-            a_sess = tracker.get_session_hist(a_norm, st_ts, SESSION_GAP_MINS)
-            is_sym = (len(h_sess) == 0) == (len(a_sess) == 0)
-            if not is_sym:
-                continue
-
-            h_ls = tracker.last_score.get(h_norm, (0, 0))
-            a_ls = tracker.last_score.get(a_norm, (0, 0))
-            h_rest = (st_ts - tracker.last_ts[h_norm]) / 60.0 if h_norm in tracker.last_ts else 999.0
-            a_rest = (st_ts - tracker.last_ts[a_norm]) / 60.0 if a_norm in tracker.last_ts else 999.0
-            avg_chaos = tracker.get_avg_chaos(h_norm, a_norm)
-            hr_ist = datetime.fromtimestamp(st_ts, tz=IST).hour
-
-            # Run all 6 models (V18-V23)
-            model_probs = {}
+            # Run all 6 clean models (V18–V23) once per match
+            model_mkts = {}
             is_blacklisted = False
             for tag, (eng, _, fn_name) in ENGINES.items():
                 oo = getattr(eng, fn_name)(m)
@@ -897,103 +886,211 @@ def build_majority_6m_picks(
                 if int(meta.get("is_bo7", 0)) == 1 or meta.get("is_blacklisted"):
                     is_blacklisted = True
                     break
-                model_probs[tag] = _extract_probs(oo)
+                model_mkts[tag] = _extract_model_markets(oo, tag)
             if is_blacklisted:
                 continue
 
-            best_for_match = None
-            for out_lbl in ALLOWED_OUTCOMES:
-                if any(out_lbl not in model_probs[t] for t in ENGINES):
-                    continue
-                ref_info = model_probs["V22"][out_lbl]
-                u_key = ref_info["u_key"]
-                b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
-                if not (MIN_ODD <= b_odd <= MAX_ODD):
-                    continue
+            # ---------------------------------------------------------
+            # ENGINE 3: VALUE (2.00–2.45x | HBC 6M Tier C | 3.5%)
+            # ---------------------------------------------------------
+            best_val = None
+            h_sess = tracker.get_session_hist(h_norm, st_ts, SESSION_GAP_MINS)
+            a_sess = tracker.get_session_hist(a_norm, st_ts, SESSION_GAP_MINS)
+            is_sym = (len(h_sess) == 0) == (len(a_sess) == 0)
 
-                drift = _get_odds_drift(open_odds_store, mid, u_key, b_odd)
-                if drift > max_upward_drift:
-                    continue
+            if is_sym:
+                h_ls = tracker.last_score.get(h_norm, (0, 0))
+                a_ls = tracker.last_score.get(a_norm, (0, 0))
+                h_rest = (st_ts - tracker.last_ts[h_norm]) / 60.0 if h_norm in tracker.last_ts else 999.0
+                a_rest = (st_ts - tracker.last_ts[a_norm]) / 60.0 if a_norm in tracker.last_ts else 999.0
+                avg_chaos = tracker.get_avg_chaos(h_norm, a_norm)
+                hr_ist = datetime.fromtimestamp(st_ts, tz=IST).hour
 
-                e5_probs = [model_probs[t][out_lbl]["prob_pct"] / 100.0 for t in ELITE5]
-                i3_probs = [model_probs[t][out_lbl]["prob_pct"] / 100.0 for t in INDEP3]
-                avg_p = float(np.mean(e5_probs))
-                avg_ev = (avg_p * b_odd - 1.0) * 100.0
-                min_e5_ev = (min(e5_probs) * b_odd - 1.0) * 100.0
-                std_i3 = float(np.std(i3_probs)) * 100.0
+                for out_lbl in VALUE_OUTCOMES:
+                    if any(out_lbl not in model_mkts[t] for t in ENGINES):
+                        continue
+                    ref = model_mkts["V22"][out_lbl]
+                    u_key = ref["u_key"]
+                    b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
+                    if not (2.00 <= b_odd <= 2.45):
+                        continue
+                    drift = _get_odds_drift(open_odds_store, mid, u_key, b_odd)
+                    if drift > 0.00:
+                        continue
 
-                if avg_ev < MIN_AVG_EV or avg_ev > MAX_AVG_EV or min_e5_ev < MIN_EACH_EV or std_i3 > MAX_BASE_STD:
-                    continue
+                    e5_p = [model_mkts[t][out_lbl]["prob_pct"] / 100.0 for t in ELITE5]
+                    i3_p = [model_mkts[t][out_lbl]["prob_pct"] / 100.0 for t in INDEP3]
+                    avg_p = float(np.mean(e5_p))
+                    avg_ev = (avg_p * b_odd - 1.0) * 100.0
+                    min_e5_ev = (min(e5_p) * b_odd - 1.0) * 100.0
+                    std_i3 = float(np.std(i3_p)) * 100.0
+                    if not (5.0 <= avg_ev <= 22.0) or min_e5_ev < 2.0 or std_i3 > 3.0:
+                        continue
 
-                is_h = out_lbl.startswith("Home")
-                opp_sess = a_sess if is_h else h_sess
-                opp_ls = a_ls if is_h else h_ls
-                bp_rest = h_rest if is_h else a_rest
+                    is_h = out_lbl.startswith("Home")
+                    opp_sess = a_sess if is_h else h_sess
+                    opp_ls = a_ls if is_h else h_ls
+                    bp_rest = h_rest if is_h else a_rest
 
-                # 3-Edge Base
-                is_p15 = "+1.5" in out_lbl
-                opp_5set = (sum(opp_ls) == 5)
-                low_chaos = (avg_chaos <= 0.23)
-                if not (is_p15 or opp_5set or low_chaos):
-                    continue
+                    is_p15 = "+1.5" in out_lbl
+                    opp_5set = (sum(opp_ls) == 5)
+                    low_chaos = (avg_chaos <= 0.23)
+                    if not (is_p15 or opp_5set or low_chaos):
+                        continue
 
-                # Option A Majority Rules (R1, R5, R6)
-                opp_not_ll = (opp_sess != "LL")
-                opp_swept_win = (opp_ls == (3, 0))
-                r1 = is_sym and opp_not_ll and (bp_rest >= MIN_REST_MINS) and (b_odd <= MAX_ODD)
-                r6 = is_sym and opp_not_ll and (std_i3 <= 2.5) and (not opp_swept_win) and (b_odd <= MAX_ODD)
-                r5 = is_sym and opp_not_ll and (std_i3 <= 2.5) and (2.12 < b_odd <= MAX_ODD) and (not (6 <= hr_ist < 12))
-                hits = int(r1) + int(r6) + int(r5)
-                if hits < 2:
-                    continue
+                    opp_not_ll = (opp_sess != "LL")
+                    opp_swept_win = (opp_ls == (3, 0))
+                    r1 = is_sym and opp_not_ll and (bp_rest >= MIN_REST_MINS)
+                    r6 = is_sym and opp_not_ll and (std_i3 <= 2.5) and (not opp_swept_win)
+                    r5 = is_sym and opp_not_ll and (std_i3 <= 2.5) and (b_odd > 2.12) and (not (6 <= hr_ist < 12))
+                    hits = int(r1) + int(r6) + int(r5)
+                    if hits < 2:
+                        continue
 
-                # Tier C — HBC 2+ Preset Consensus Gate (H+B+C, B+C, or H+B)
-                in_h = (avg_ev <= MAX_AVG_EV) and (std_i3 <= 1.5) and (out_lbl != "Home ML")
-                in_b = (avg_ev <= MAX_AVG_EV) and (std_i3 <= 1.5) and (hits == 3)
-                in_c = (avg_ev <= MAX_AVG_EV) and (std_i3 <= 1.0) and (hits == 3)
-                preset_cnt = int(in_h) + int(in_b) + int(in_c)
-                if preset_cnt < 2:
-                    continue
+                    in_h = (avg_ev <= 22.0) and (std_i3 <= 1.5) and (out_lbl != "Home ML")
+                    in_b = (avg_ev <= 22.0) and (std_i3 <= 1.5) and (hits == 3)
+                    in_c = (avg_ev <= 22.0) and (std_i3 <= 1.0) and (hits == 3)
+                    preset_cnt = int(in_h) + int(in_b) + int(in_c)
+                    if preset_cnt < 2:
+                        continue
 
-                presets_hit = [p for p, ok in (("H", in_h), ("B", in_b), ("C", in_c)) if ok]
-                presets_str = "+".join(presets_hit)
-                triggers = [t for t, f in [("💎 +1.5 Sets", is_p15), ("⚡ Opp 5-Set", opp_5set), ("🎯 Low-Chaos", low_chaos)] if f]
-                rules_hit = [rn for rn, f in [("R1", r1), ("R5", r5), ("R6", r6)] if f]
+                    presets_str = "+".join(p for p, ok in (("H", in_h), ("B", in_b), ("C", in_c)) if ok)
+                    cand = {
+                        "engine": "VALUE",
+                        "strat_label": f"🏆 E3 VALUE HBC ({presets_str})",
+                        "models_used": list(ELITE5),
+                        "detail": f"HBC {presets_str} | Std {std_i3:.2f}%",
+                        "Pick Key": f"E3VAL|{mid}|{u_key}",
+                        "U Key": u_key, "Match ID": mid, "Game ID": gid_s,
+                        "Start TS": st_ts, "Match Date": m["match_date"],
+                        "IST Time": m["ist_time"], "League": m["league"],
+                        "Match": f"{m['home_team']} vs {m['away_team']}",
+                        "Home Norm": h_norm, "Away Norm": a_norm,
+                        "Market": ref["market"], "Outcome": out_lbl,
+                        "Bookie Odds": b_odd, "Fair Odds": round(1.0 / max(avg_p, 0.01), 2),
+                        "Avg Prob": round(avg_p * 100.0, 2), "EV %": round(avg_ev, 2),
+                        "Model Probs": {t: round(model_mkts[t][out_lbl]["prob_pct"], 1) for t in ELITE5},
+                        "URL": m.get("odds_url", ""),
+                        "recheck_ist": datetime.fromtimestamp(max(st_ts - 600, 0), tz=IST).strftime("%H:%M IST"),
+                    }
+                    if best_val is None or cand["EV %"] > best_val["EV %"]:
+                        best_val = cand
 
-                cand = {
-                    "hits": hits,
-                    "preset_cnt": preset_cnt,
-                    "presets_str": presets_str,
-                    "strat_label": f"🏆 HBC 6M ({presets_str})",
-                    "triggers": triggers,
-                    "rules_hit": rules_hit,
-                    "Pick Key": f"MAJ6M|{mid}|{u_key}",
-                    "U Key": u_key, "Match ID": mid, "Game ID": gid_s,
-                    "Start TS": st_ts, "Match Date": m["match_date"],
-                    "IST Time": m["ist_time"], "League": m["league"],
-                    "Match": f"{m['home_team']} vs {m['away_team']}",
-                    "Home Norm": h_norm, "Away Norm": a_norm,
-                    "Market": ref_info["market"], "Outcome": out_lbl,
-                    "Bookie Odds": b_odd, "Fair Odds": round(1.0 / max(avg_p, 0.01), 2),
-                    "Drift": drift, "Avg Prob": round(avg_p * 100.0, 2),
-                    "Model Std": round(std_i3, 2), "EV %": round(avg_ev, 2),
-                    "Min EV %": round(min_e5_ev, 2),
-                    "Model Probs": {t: round(model_probs[t][out_lbl]["prob_pct"], 1) for t in ENGINES},
-                    "URL": m.get("odds_url", ""),
-                    "recheck_ist": datetime.fromtimestamp(max(st_ts - 600, 0), tz=IST).strftime("%H:%M IST"),
-                }
-                if best_for_match is None or cand["EV %"] > best_for_match["EV %"]:
-                    best_for_match = cand
+            # ---------------------------------------------------------
+            # ENGINE 1: SAFE (1.15–1.30x | V18+V22 | 7.0%)
+            # ---------------------------------------------------------
+            best_safe = None
+            if best_val is None:
+                for out_lbl in ALL8_OUTCOMES:
+                    if out_lbl not in model_mkts["V18"] or out_lbl not in model_mkts["V22"]:
+                        continue
+                    ref = model_mkts["V22"][out_lbl]
+                    u_key = ref["u_key"]
+                    b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
+                    if not (1.15 <= b_odd <= 1.30):
+                        continue
+                    if _get_odds_drift(open_odds_store, mid, u_key, b_odd) >= 0.05:
+                        continue
 
-            if best_for_match is not None:
-                if (h_norm in live_players) or (a_norm in live_players):
-                    recheck_picks.append(best_for_match)
+                    p18, s18 = model_mkts["V18"][out_lbl]["prob_pct"], model_mkts["V18"][out_lbl]["std"]
+                    p22, s22 = model_mkts["V22"][out_lbl]["prob_pct"], model_mkts["V22"][out_lbl]["std"]
+                    if s18 > 0.017 or s22 > 0.017 or p18 < 85.0 or p22 < 85.0:
+                        continue
+                    if abs(p18 - p22) > 1.0:
+                        continue
+
+                    ev18 = ((p18 / 100.0) * b_odd - 1.0) * 100.0
+                    ev22 = ((p22 / 100.0) * b_odd - 1.0) * 100.0
+                    if not (2.5 <= ev18 <= 10.0) or not (2.5 <= ev22 <= 10.0):
+                        continue
+
+                    avg_p = 0.5 * (p18 + p22)
+                    avg_ev = 0.5 * (ev18 + ev22)
+                    cand = {
+                        "engine": "SAFE",
+                        "strat_label": "🛡️ E1 SAFE (V18+V22)",
+                        "models_used": ["V18", "V22"],
+                        "detail": f"Gap {abs(p18-p22):.2f}% | MaxStd {max(s18,s22):.4f}",
+                        "Pick Key": f"E1SAFE|{mid}|{u_key}",
+                        "U Key": u_key, "Match ID": mid, "Game ID": gid_s,
+                        "Start TS": st_ts, "Match Date": m["match_date"],
+                        "IST Time": m["ist_time"], "League": m["league"],
+                        "Match": f"{m['home_team']} vs {m['away_team']}",
+                        "Home Norm": h_norm, "Away Norm": a_norm,
+                        "Market": ref["market"], "Outcome": out_lbl,
+                        "Bookie Odds": b_odd, "Fair Odds": round(100.0 / max(avg_p, 1.0), 2),
+                        "Avg Prob": round(avg_p, 2), "EV %": round(avg_ev, 2),
+                        "Model Probs": {"V18": round(p18, 1), "V22": round(p22, 1)},
+                        "URL": m.get("odds_url", ""),
+                        "recheck_ist": datetime.fromtimestamp(max(st_ts - 600, 0), tz=IST).strftime("%H:%M IST"),
+                    }
+                    if best_safe is None or cand["EV %"] > best_safe["EV %"]:
+                        best_safe = cand
+
+            # ---------------------------------------------------------
+            # ENGINE 2: MID (1.31–1.60x | V19+V20+V21+V22 | 4.0%)
+            # ---------------------------------------------------------
+            best_mid = None
+            if best_val is None and best_safe is None:
+                mid_models = ("V19", "V20", "V21", "V22")
+                for out_lbl in ALL8_OUTCOMES:
+                    if any(out_lbl not in model_mkts[t] for t in mid_models):
+                        continue
+                    ref = model_mkts["V22"][out_lbl]
+                    u_key = ref["u_key"]
+                    b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
+                    if not (1.31 <= b_odd <= 1.60):
+                        continue
+                    if _get_odds_drift(open_odds_store, mid, u_key, b_odd) >= 0.05:
+                        continue
+
+                    probs, evs, ok = [], [], True
+                    for t in mid_models:
+                        pt = model_mkts[t][out_lbl]["prob_pct"]
+                        st = model_mkts[t][out_lbl]["std"]
+                        evt = ((pt / 100.0) * b_odd - 1.0) * 100.0
+                        if pt < 65.0 or (st > 0.0 and st > 0.020) or not (3.0 <= evt <= 15.0):
+                            ok = False
+                            break
+                        probs.append(pt)
+                        evs.append(evt)
+                    if not ok or (max(probs) - min(probs)) > 2.0:
+                        continue
+
+                    avg_p = float(np.mean(probs))
+                    avg_ev = float(np.mean(evs))
+                    cand = {
+                        "engine": "MID",
+                        "strat_label": "⚡ E2 MID (V19-V22)",
+                        "models_used": list(mid_models),
+                        "detail": f"Gap {max(probs)-min(probs):.2f}%",
+                        "Pick Key": f"E2MID|{mid}|{u_key}",
+                        "U Key": u_key, "Match ID": mid, "Game ID": gid_s,
+                        "Start TS": st_ts, "Match Date": m["match_date"],
+                        "IST Time": m["ist_time"], "League": m["league"],
+                        "Match": f"{m['home_team']} vs {m['away_team']}",
+                        "Home Norm": h_norm, "Away Norm": a_norm,
+                        "Market": ref["market"], "Outcome": out_lbl,
+                        "Bookie Odds": b_odd, "Fair Odds": round(100.0 / max(avg_p, 1.0), 2),
+                        "Avg Prob": round(avg_p, 2), "EV %": round(avg_ev, 2),
+                        "Model Probs": {t: round(model_mkts[t][out_lbl]["prob_pct"], 1) for t in mid_models},
+                        "URL": m.get("odds_url", ""),
+                        "recheck_ist": datetime.fromtimestamp(max(st_ts - 600, 0), tz=IST).strftime("%H:%M IST"),
+                    }
+                    if best_mid is None or cand["EV %"] > best_mid["EV %"]:
+                        best_mid = cand
+
+            chosen = best_val or best_safe or best_mid
+            if chosen is not None:
+                counts[chosen["engine"]] += 1
+                if chosen["engine"] == "VALUE" and ((h_norm in live_players) or (a_norm in live_players)):
+                    recheck_picks.append(chosen)
                 else:
-                    ready_picks.append(best_for_match)
+                    ready_picks.append(chosen)
 
-    ready_picks.sort(key=lambda x: (-x["preset_cnt"], -x["EV %"], x["Model Std"]))
+    ready_picks.sort(key=lambda x: (ENGINE_PRIO[x["engine"]], -x["EV %"]))
     recheck_picks.sort(key=lambda x: x["Start TS"])
-    print(f"[Pool] HBC 6M (2+ Presets) Ready: {len(ready_picks)} | Live-Overlap Watchlist: {len(recheck_picks)}")
+    print(f"[Pool] Ready -> SAFE:{counts['SAFE']} | MID:{counts['MID']} | VALUE:{counts['VALUE']} | Watchlist:{len(recheck_picks)}")
     return ready_picks, recheck_picks
 
 
@@ -1030,58 +1127,67 @@ def _calc_board(slips: list[dict]) -> dict:
 
 
 def _scoreboards(today_date: str):
-    all_slips = [s for s in (db_mod.get_slips(None) or []) if _is_majority_slip(s)]
+    all_slips = db_mod.get_slips(None) or []
     today_slips = [s for s in all_slips if str(s.get("match_date") or "") == today_date]
+    by_eng = {e: _calc_board([s for s in all_slips if _slip_engine(s) == e]) for e in ("SAFE", "MID", "VALUE")}
     pend = sorted([s for s in all_slips if s.get("result") not in ("Won", "Lost")], key=lambda x: int(x.get("id") or 0), reverse=True)
     settled = sorted([s for s in all_slips if s.get("result") in ("Won", "Lost")], key=lambda x: int(x.get("id") or 0), reverse=True)
-    return _calc_board(all_slips), _calc_board(today_slips), pend, settled
+    return _calc_board(all_slips), _calc_board(today_slips), by_eng, pend, settled
 
 
 def _wallet_snapshot(start_bankroll: float, sb_all: dict, pending_slips: list[dict]) -> dict:
     equity = max(500.0, round(start_bankroll + float(sb_all["net"]), 2))
     locked = round(sum(float(s.get("stake") or 0.0) for s in pending_slips), 2)
     free_cash = round(max(0.0, equity - locked), 2)
-    # Tier C: Pure 3.5% compounding, rounded to nearest ₹5 (₹175 on ₹5,000)
-    stake = max(50.0, round((equity * COMPOUND_PCT) / 5.0) * 5.0)
+    stakes = {
+        e: max(50.0, round((equity * pct) / 5.0) * 5.0)
+        for e, pct in STAKE_PCT.items()
+    }
     return {
         "equity": equity,
         "locked": locked,
         "free_cash": free_cash,
-        "stake": stake,
-        "scan_cap": round(equity * 0.28, 0),
+        "stakes": stakes,
+        "scan_cap": round(equity * 0.40, 0),
     }
 
 
-def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict) -> str:
+def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict, by_eng: dict) -> str:
+    st = wallet["stakes"]
     return "\n".join([
-        "<b>📈 Option A — HBC 6M (2+ Presets) Scoreboard</b>",
-        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Next Stake (3.5%):</b> ₹{wallet['stake']:,.0f}",
-        f"• <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
+        "<b>📈 3-Engine Balanced Scoreboard (7% / 4% / 3.5%)</b>",
+        f"• <b>Bankroll:</b> ₹{wallet['equity']:,.0f} | <b>Free:</b> ₹{wallet['free_cash']:,.0f} | <b>Locked:</b> ₹{wallet['locked']:,.0f}",
+        f"• <b>Next Stakes:</b> Safe ₹{st['SAFE']:,.0f} | Mid ₹{st['MID']:,.0f} | Val ₹{st['VALUE']:,.0f}",
         f"• <b>Overall:</b> {sb_all['won']}W - {sb_all['lost']}L ({sb_all['wr']:.1f}% WR) | <b>Pending:</b> {sb_all['pending']}",
         f"• <b>Net Profit:</b> <b>₹{sb_all['net']:+,.0f}</b> | <b>ROI:</b> <b>{sb_all['roi']:+.2f}%</b>",
         f"• <b>Today:</b> {sb_today['won']}W - {sb_today['lost']}L | Net: <b>₹{sb_today['net']:+,.0f}</b>",
+        f"  ↳ 🛡️ Safe: {by_eng['SAFE']['won']}W-{by_eng['SAFE']['lost']}L (₹{by_eng['SAFE']['net']:+,.0f}) | ⚡ Mid: {by_eng['MID']['won']}W-{by_eng['MID']['lost']}L (₹{by_eng['MID']['net']:+,.0f}) | 🏆 Val: {by_eng['VALUE']['won']}W-{by_eng['VALUE']['lost']}L (₹{by_eng['VALUE']['net']:+,.0f})",
     ])
 
 
-def _export_reports(date_str: str, slot_str: str, wallet: dict, sb_all: dict, sb_today: dict, pend: list, settled: list):
+def _export_reports(date_str: str, slot_str: str, wallet: dict, sb_all: dict, sb_today: dict, by_eng: dict, pend: list, settled: list):
     os.makedirs(os.path.dirname(DASHBOARD_JSON_PATH), exist_ok=True)
     with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump({
             "updated_at": f"{date_str} {slot_str}",
-            "strategy": "option_a_hbc_2plus_6m",
+            "strategy": "3engine_balanced_v18_v23",
             "bankroll": wallet["equity"], "locked_stake": wallet["locked"], "free_cash": wallet["free_cash"],
-            "scoreboard": {"all": sb_all, "today": sb_today},
+            "scoreboard": {"all": sb_all, "today": sb_today, "engines": by_eng},
             "pending": pend, "history": settled,
         }, f, indent=2, default=str)
 
+    st = wallet["stakes"]
     md = [
-        "# 🏆 Option A — HBC 6-Model Sniper Report (2+ Presets @ 3.5%)",
-        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **3.5% Stake:** `₹{wallet['stake']:,.0f}`",
+        "# 🏆 3-Engine Balanced TT Sniper Report (V18–V23)",
+        f"**Last Run:** `{date_str} {slot_str}` | **Bankroll:** `₹{wallet['equity']:,.0f}` | **Stakes:** Safe `₹{st['SAFE']:,.0f}` / Mid `₹{st['MID']:,.0f}` / Value `₹{st['VALUE']:,.0f}`",
         "",
         "| Scope | Total | Pending | Record (W-L) | Win Rate | Net Profit (₹) | ROI % |",
         "|---|---:|---:|---:|---:|---:|---:|",
+        f"| **🛡️ E1 Safe (7%)** | {by_eng['SAFE']['total']} | {by_eng['SAFE']['pending']} | {by_eng['SAFE']['won']}W - {by_eng['SAFE']['lost']}L | {by_eng['SAFE']['wr']:.1f}% | ₹{by_eng['SAFE']['net']:+,.0f} | {by_eng['SAFE']['roi']:+.2f}% |",
+        f"| **⚡ E2 Mid (4%)** | {by_eng['MID']['total']} | {by_eng['MID']['pending']} | {by_eng['MID']['won']}W - {by_eng['MID']['lost']}L | {by_eng['MID']['wr']:.1f}% | ₹{by_eng['MID']['net']:+,.0f} | {by_eng['MID']['roi']:+.2f}% |",
+        f"| **🏆 E3 Value (3.5%)** | {by_eng['VALUE']['total']} | {by_eng['VALUE']['pending']} | {by_eng['VALUE']['won']}W - {by_eng['VALUE']['lost']}L | {by_eng['VALUE']['wr']:.1f}% | ₹{by_eng['VALUE']['net']:+,.0f} | {by_eng['VALUE']['roi']:+.2f}% |",
         f"| **Today ({date_str})** | {sb_today['total']} | {sb_today['pending']} | {sb_today['won']}W - {sb_today['lost']}L | {sb_today['wr']:.1f}% | ₹{sb_today['net']:+,.0f} | {sb_today['roi']:+.2f}% |",
-        f"| **🏆 Combined Total** | {sb_all['total']} | {sb_all['pending']} | {sb_all['won']}W - {sb_all['lost']}L | {sb_all['wr']:.1f}% | ₹{sb_all['net']:+,.0f} | {sb_all['roi']:+.2f}% |",
+        f"| **💰 Combined Total** | {sb_all['total']} | {sb_all['pending']} | {sb_all['won']}W - {sb_all['lost']}L | {sb_all['wr']:.1f}% | ₹{sb_all['net']:+,.0f} | {sb_all['roi']:+.2f}% |",
     ]
     with open(SUMMARY_MD_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
@@ -1115,8 +1221,7 @@ def main():
     lead_mins = _env_int("LEAD_MINS", 15)
     window_hrs = _env_float("WINDOW_HRS", 3.0)
     max_gap = _env_int("MAX_GAP", 1)
-    max_upward_drift = _env_float("MAX_UPWARD_DRIFT", 0.00)
-    start_bankroll = _env_float("START_BANKROLL", 5000.0)
+    start_bankroll = _env_float("START_BANKROLL", 5800.0)
     notify_empty = _env_bool("NOTIFY_IF_EMPTY", True)
     reverify_all = (run_mode == "reverify_and_grade") or _env_bool("REVERIFY_ALL", False)
 
@@ -1128,16 +1233,16 @@ def main():
     cancel_raw = str(os.getenv("CANCEL_SLIP_IDS", "")).strip()
     cancelled_ids = cancel_slips_by_ids(cancel_raw) if cancel_raw else []
     if cancelled_ids or run_mode == "cancel_only":
-        sb_all, sb_today, pend, settled = _scoreboards(date_str)
+        sb_all, sb_today, by_eng, pend, settled = _scoreboards(date_str)
         wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
         if cancelled_ids:
             ids_txt = ", ".join(f"#{x}" for x in cancelled_ids)
             send_telegram(
                 f"🗑️ <b>Cancelled Skipped Slip(s): {ids_txt}</b> ({slot_str})\n\n"
-                + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
+                + _fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng)
             )
         if run_mode == "cancel_only":
-            _export_reports(date_str, slot_str, wallet, sb_all, sb_today, pend, settled)
+            _export_reports(date_str, slot_str, wallet, sb_all, sb_today, by_eng, pend, settled)
             return
 
     open_odds_store = _load_opening_odds()
@@ -1145,21 +1250,21 @@ def main():
 
     # 1. AUTO-GRADE FIRST
     newly_settled = auto_grade_all(fresh_rows, base_url, reverify_all=reverify_all)
-    sb_all, sb_today, pend, settled = _scoreboards(date_str)
+    sb_all, sb_today, by_eng, pend, settled = _scoreboards(date_str)
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
 
     if newly_settled or run_mode in ("reverify_and_grade", "grade_only"):
-        lines = [f"<b>📊 HBC 6M Settlement Update ({slot_str})</b>"]
+        lines = [f"<b>📊 3-Engine Settlement Update ({slot_str})</b>"]
         for sl in newly_settled:
             icon = "✅ WON" if sl["result"] == "Won" else "❌ LOST"
-            lines.append(f"<b>{icon} | Slip #{sl['id']}</b> ({sl['combined_odds']}x | Net: <b>₹{sl['net_profit']:+,.0f}</b>)")
+            lines.append(f"<b>{icon} | Slip #{sl['id']}</b> ({sl['combined_odds']}x | Stake ₹{sl['stake']:,.0f} | Net: <b>₹{sl['net_profit']:+,.0f}</b>)")
             for lg in (sl.get("legs") or []):
                 lines.append(f"  • {html.escape(str(lg['Match']))}: <b>{html.escape(str(lg['Outcome']))}</b> → <code>{html.escape(str(lg.get('Actual Score', '-')))}</code>")
         lines.append("")
-        lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today))
+        lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng))
         send_telegram("\n".join(lines))
 
-    # 2. SCAN & EVALUATE TIER C (2+ HBC PRESETS) PICKS (NO DAILY STOP-LOSS)
+    # 2. SCAN & PLACE ACROSS ALL 3 ENGINES
     new_locked, recheck_sent = [], 0
     if run_mode not in ("grade_only", "reverify_and_grade"):
         scanned_n, _, refreshed_n, live_players = run_headless_scan(
@@ -1167,8 +1272,8 @@ def main():
         )
         _save_opening_odds(open_odds_store)
 
-        ready_picks, recheck_picks = build_majority_6m_picks(
-            lead_mins, window_hrs, max_upward_drift, open_odds_store, tracker, live_players
+        ready_picks, recheck_picks = build_3engine_picks(
+            lead_mins, window_hrs, open_odds_store, tracker, live_players
         )
         used_players_run = set()
         avail_cash = min(wallet["scan_cap"], wallet["free_cash"])
@@ -1177,7 +1282,7 @@ def main():
             pls = {pk["Home Norm"], pk["Away Norm"]}
             if not pls.isdisjoint(used_players_run):
                 continue
-            stake = wallet["stake"]
+            stake = wallet["stakes"][pk["engine"]]
             if avail_cash < stake:
                 continue
 
@@ -1200,19 +1305,17 @@ def main():
             code = _try_booking_code(base_url, pk)
             new_locked.append(pk)
 
-            mp_txt = " | ".join(f"{t}:{pk['Model Probs'][t]}%" for t in ELITE5)
+            pct_lbl = f"{STAKE_PCT[pk['engine']]*100:.1f}%"
+            mp_txt = " | ".join(f"{t}:{pk['Model Probs'][t]}%" for t in pk["models_used"])
             est_ret = round(stake * pk["Bookie Odds"], 0)
-            trig_txt = " + ".join(pk["triggers"])
-            rules_txt = ",".join(pk["rules_hit"])
             msg = [
-                f"<b>{pk['strat_label']} #{sid}</b> [{rules_txt}]",
-                f"<b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Stake (3.5%):</b> <b>₹{stake:,.0f}</b> | <b>Return:</b> ₹{est_ret:,.0f}",
-                f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> (Min {pk['Min EV %']:+.1f}% | Std {pk['Model Std']:.2f}%)",
+                f"<b>{pk['strat_label']} #{sid}</b>",
+                f"💰 <b>PLACE BET: ₹{stake:,.0f}</b> ({pct_lbl}) | <b>Odds:</b> <code>{pk['Bookie Odds']}x</code> | <b>Return:</b> ₹{est_ret:,.0f}",
+                f"<b>EV:</b> <b>{pk['EV %']:+.1f}%</b> | {html.escape(pk['detail'])}",
                 "",
                 f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
                 f"↳ Pick: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b>",
-                f"↳ Elite-5: <code>{mp_txt}</code> (Avg: <b>{pk['Avg Prob']:.1f}%</b>)",
-                f"🏷️ {html.escape(trig_txt)}",
+                f"↳ Models: <code>{mp_txt}</code> (Avg: <b>{pk['Avg Prob']:.1f}%</b>)",
             ]
             if code:
                 msg.append(f"\n🎟️ <b>1xLite Code:</b> <code>{html.escape(code)}</code>")
@@ -1225,25 +1328,25 @@ def main():
                 "<i>(Earlier match still live — re-run scan once finished)</i>",
                 "",
                 f"🏓 <b>{html.escape(pk['Match'])}</b> <i>[{html.escape(pk['League'])}]</i> ({html.escape(pk['IST Time'])})",
-                f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | {html.escape(pk['presets_str'])} | EV: <b>{pk['EV %']:+.1f}%</b>",
+                f"↳ Candidate: <b>{html.escape(pk['Outcome'])} @ {pk['Bookie Odds']}</b> | {html.escape(pk['detail'])} | EV: <b>{pk['EV %']:+.1f}%</b>",
             ]
             send_telegram("\n".join(msg))
 
-        sb_all, sb_today, pend, settled = _scoreboards(date_str)
+        sb_all, sb_today, by_eng, pend, settled = _scoreboards(date_str)
         wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
         if not new_locked and recheck_sent == 0 and notify_empty:
             send_telegram(
-                f"ℹ️ <b>HBC 6M Scan Done ({slot_str})</b>\n"
-                f"New: {scanned_n} | Refreshed: {refreshed_n} | Picks (2+ Presets): <b>0</b>\n\n"
-                + _fmt_scoreboard_tg(wallet, sb_all, sb_today)
+                f"ℹ️ <b>3-Engine Scan Done ({slot_str})</b>\n"
+                f"New: {scanned_n} | Refreshed: {refreshed_n} | Qualifying Picks: <b>0</b>\n\n"
+                + _fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng)
             )
     else:
         _save_opening_odds(open_odds_store)
 
     # 3. EXPORT JSON + MARKDOWN
-    sb_all, sb_today, pend, settled = _scoreboards(date_str)
+    sb_all, sb_today, by_eng, pend, settled = _scoreboards(date_str)
     wallet = _wallet_snapshot(start_bankroll, sb_all, pend)
-    _export_reports(date_str, slot_str, wallet, sb_all, sb_today, pend, settled)
+    _export_reports(date_str, slot_str, wallet, sb_all, sb_today, by_eng, pend, settled)
     print(f"[Done] Wrote {SUMMARY_MD_PATH} & {DASHBOARD_JSON_PATH}")
 
 
