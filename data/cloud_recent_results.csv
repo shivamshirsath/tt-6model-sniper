@@ -16480,6 +16480,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783545454,1798613100,TT-Cup. Czech Republic,5,Dominik Pawlik,Vojtech Konvicka,1,3,70.0
 783545717,1798613100,Setka Cup. Prague,5,Zdenek Kuksa,Milos Soukup,3,1,72.0
 783545241,1798613220,Masters. China,7,Sun Shi Qi,Tian Jian Hua,1,4,98.0
+783545725,1798613400,CTT 21. World Championship,7,Hugo Calderano,Robert Gardos,4,3,134.0
 783546406,1798613400,Setka Cup. Australia,5,Anatoliu Levshin,Andrei Grabsky,3,0,60.0
 783547612,1798613400,Masters. Super League,7,Vitaly Krivonogov,Aleksandr Gorochny,2,4,116.0
 783547739,1798613659,Masters. Russia,7,Alexander Chernov,Anton Zheleznov,0,4,79.0
@@ -16500,7 +16501,41 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783548025,1798614000,TT-Cup. Poland,5,Sylwester Wloszek,Jan Masternak,1,3,76.0
 783549327,1798614000,TT-Cup. Czech Republic,5,Lukas Krupnik Jr.,Jan Oleksik,3,1,76.0
 783547830,1798614060,Masters. Poland,7,Lukasz Dzikowski,Jacek Lukasiewicz,4,0,73.0
+783548217,1798614240,Masters. Poland,7,Jakub Caban,Kacper Pyra,2,4,125.0
 783548841,1798614300,Setka Cup. Beijing,5,Vladimir Plishilo,Orest Gura,0,3,68.0
 783548843,1798614300,Setka Cup. America,5,Pavel Bogdan,Vitalii Shniaha,3,2,94.0
 783548727,1798614360,Masters. Super League,7,Matvey Ryazantsev,Semen Shevnin,1,4,99.0
 783548961,1798614420,Masters. Russia. Women,7,Zinaida Drak,Yekaterina Golubeva,0,4,74.0
+783548669,1798614480,Masters. Belarus. Women,7,Denis Shpadaruk,Vyacheslav Belokon,4,2,115.0
+783549554,1798614540,Masters. Super League. Women,7,Ksenia Hurtsilava,Liubov Tentser,2,4,115.0
+783549576,1798614660,Masters. Russia,7,Alexey Mezentsev,Daniyar Talasov,4,3,125.0
+783549593,1798614780,Masters. Belarus,7,Pawel Breiko,Andrey Suprunyuk,4,1,91.0
+783549767,1798614840,Masters. China,7,Xu Bin Hao,Yan Yong,2,4,111.0
+783548910,1798614900,Pro League,5,Damir Nuriev,Danila Andreev,1,3,71.0
+783549885,1798614900,Masters. Belarus,7,Nikita Tarasov,Nikita Busov,0,4,62.0
+783550097,1798614900,TT-Cup. Czech Republic,5,Michal Raska,Ondrej Coufal,3,2,93.0
+783550396,1798614900,Setka Cup. Prague,5,Tomas Kanka,Milos Soukup,3,2,89.0
+783551764,1798614900,Pro League,5,Roman Sitnikov,Dmitry Surkin,0,3,48.0
+783550540,1798615020,Masters. Poland,7,Zdzislaw Blocho,Mateusz Mleczko,4,2,106.0
+783550787,1798615200,Masters. Poland,7,Filip Kostecki,Bartosz Lebrecht,4,1,96.0
+783551036,1798615200,Setka Cup. Australia,5,Aleksandr Kolbasenko,Maxim Mrykh,1,3,67.0
+783550975,1798615320,Masters. Poland,7,Bartosz Dobrowolanski,Lukasz Koper,3,4,131.0
+783551443,1798615320,Masters. Russia,7,Andrei Yakushev,Alexander Pitimirov,4,0,74.0
+783551215,1798615500,Masters. China,7,Sun Shi Qi,Wang Bo,2,4,115.0
+783387868,1798615800,Russia. League DV,5,Anatoly Kotenev,Mikhail Korenev,3,0,44.0
+783549760,1798615800,Pro League,5,Nikolay Agapov,Evgeny Voronkov,1,3,76.0
+783550985,1798615800,Pro League. Czech Republic,5,Antonin Schneeberger,Zbynek Zientek,2,3,90.0
+783551070,1798615800,Pro League. Minsk,5,Victor Kozlov,Vladimir Chilek,3,0,54.0
+783552313,1798615800,Pro League. Czech Republic,5,Jan Pleskot,Vaclav Nohejl 1975,0,3,53.0
+783552316,1798615800,Pro League. Czech Republic,5,Jaromir Cernik,Alexander Hejduk,3,1,92.0
+783552319,1798615800,Pro League. Czech Republic,5,Ondrej Paril,Jakub Pilch,1,3,83.0
+783552324,1798615800,Pro League. Czech Republic,5,Jan Briska,Vladimir Havlicek,0,3,51.0
+783552550,1798615800,Setka Cup. Paris,5,Adam Dvoracek,Petr Kotrbacek,3,0,62.0
+783552552,1798615800,Setka Cup. Africa,5,Sergei Semenec,Stefan Jakimenko,1,3,72.0
+783552554,1798615800,Setka Cup. Montreal,5,Oleg Torianyk,Pavel Shulgachik,3,1,71.0
+783552566,1798615800,Setka Cup. Rome,5,Andrew Vasilets,Sergey Maluk,3,2,88.0
+783552693,1798615800,TT-Cup. Poland,5,Marcin Stepien,Dawid Stapor,3,0,54.0
+783553486,1798616100,Setka Cup. Beijing,5,Andrey Kotik,Ruslan Haysenyuk,2,3,98.0
+783553886,1798616340,Masters. Super League,7,Semen Shevnin,Vasily Lakeev,4,0,67.0
+783554019,1798616400,TT-Cup. Czech Republic,5,Dominik Stefek,Jan Oleksik,3,2,87.0
+783554156,1798616580,Masters. Belarus,7,Nikita Busov,Vladyslav Zabolotsky,4,0,68.0
