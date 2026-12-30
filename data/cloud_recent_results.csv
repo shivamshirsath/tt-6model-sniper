@@ -16351,6 +16351,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783521936,1798602900,Masters. Russia,7,Kirill Nazarov,Alexey Demidov,0,4,63.0
 783522531,1798602900,Setka Cup. Seoul,5,Sergiy Skachenko,Timur Ponomarenko,3,1,84.0
 783522340,1798603200,Masters. Russia,7,Anton Zheleznov,Alexander Habovec,1,4,94.0
+783522534,1798603200,Masters. Super League,7,Vasily Lakeev,Semen Shevnin,4,2,115.0
 783522611,1798603200,Masters. Belarus,7,Maxim Sugonyako,Roman Pchelentsov,3,4,122.0
 783522966,1798603200,Pro League. Czech Republic,5,Pavel Fojt,Yurii Holovatiuk,2,3,108.0
 783522969,1798603200,Pro League. Czech Republic,5,Radim Urbaniec,Jiri Ruzicka,2,3,77.0
@@ -16358,3 +16359,16 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 783522826,1798603320,Masters. Russia,7,Daniyar Talasov,Murat Shungalov,4,0,74.0
 783523902,1798603320,Masters. Poland,7,Filip Kostecki,Adam Klosinski,4,1,90.0
 783523813,1798603500,Setka Cup. Tokyo,5,Sergey Khandetsky,Dmitrii Derevinskii,0,3,46.0
+783525497,1798604400,Masters. Poland,7,Konrad Gryk,Lukasz Mikucki,1,4,85.0
+783525488,1798604700,Masters. Poland,7,Piotr Nastalek,Mateusz Swiderski,2,4,110.0
+783526272,1798604700,Setka Cup. Seoul,5,Roman Gnoyevoy,Vitaliy Khamurda,3,1,84.0
+783526000,1798604880,Masters. Russia,7,Radik Kadyrbaev,Alexey Mezentsev,2,4,102.0
+783526019,1798604880,Masters. Russia,7,Maksim Tkachenko,Alexander Chernov,4,2,127.0
+783525704,1798605000,Pro League,5,Viktor Bochev,Mikhail Smirnov,3,1,64.0
+783526206,1798605000,Masters. Belarus,7,Andrey Krasnov,Nikita Tarasov,4,2,105.0
+783526721,1798605000,Pro League. Czech Republic,5,Dmitry Parkhomenko,Jiri Plachy,0,3,54.0
+783526724,1798605000,Pro League. Czech Republic,5,Tomas Franek,Martin Skakal,0,3,52.0
+783526671,1798605180,Masters. Poland,7,Bartosz Lebrecht,Mateusz Majszyk,2,4,123.0
+783526782,1798605300,Masters. Belarus,7,Fedor Zhogal,Maksim Busov,1,4,86.0
+783527528,1798605300,Setka Cup. Tokyo,5,Sergey Pitsyk,Danylo Us,1,3,80.0
+783526788,1798605360,Masters. China,7,Xu Bin Hao,Liu Yan,4,1,91.0
