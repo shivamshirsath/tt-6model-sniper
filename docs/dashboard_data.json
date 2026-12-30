@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-30 08:32 PM IST",
+  "updated_at": "2026-12-30 09:03 PM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 5424.35,
-  "locked_stake": 785.0,
-  "free_cash": 4639.35,
+  "locked_stake": 1380.0,
+  "free_cash": 4044.35,
   "scoreboard": {
     "all": {
-      "total": 12,
-      "pending": 3,
+      "total": 14,
+      "pending": 5,
       "won": 5,
       "lost": 4,
       "settled": 9,
@@ -17,8 +17,8 @@
       "roi": -19.77105263157895
     },
     "today": {
-      "total": 12,
-      "pending": 3,
+      "total": 14,
+      "pending": 5,
       "won": 5,
       "lost": 4,
       "settled": 9,
@@ -29,8 +29,8 @@
     },
     "engines": {
       "SAFE": {
-        "total": 1,
-        "pending": 1,
+        "total": 2,
+        "pending": 2,
         "won": 0,
         "lost": 0,
         "settled": 0,
@@ -40,8 +40,8 @@
         "roi": 0.0
       },
       "MID": {
-        "total": 7,
-        "pending": 1,
+        "total": 8,
+        "pending": 2,
         "won": 5,
         "lost": 1,
         "settled": 6,
@@ -64,6 +64,74 @@
     }
   },
   "pending": [
+    {
+      "id": 14,
+      "created_at": "2026-12-30 21:07:04",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:03 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away ML @ 1.32x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|306|Moneyline | Away ML",
+          "Match ID": 306,
+          "Game ID": "783471279",
+          "Start TS": 1798655400,
+          "Match Date": "2026-12-31",
+          "IST Time": "00:00 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Vitaly Lyalkov vs Sergei Arefev",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 1.32,
+          "Fair Odds": 1.24,
+          "EV %": 6.5
+        }
+      ],
+      "combined_odds": 1.32,
+      "stake": 215.0,
+      "v14_prob": 80.69,
+      "v13_prob": 80.69,
+      "v12_prob": 80.69,
+      "v11_prob": 80.69,
+      "v10_prob": 80.69,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 13,
+      "created_at": "2026-12-30 21:07:03",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:03 PM IST",
+      "slip_title": "\ud83d\udee1\ufe0f E1 SAFE (V18+V22) | Home +2.5 Sets @ 1.23x",
+      "legs": [
+        {
+          "Pick Key": "E1SAFE|296|Set Handicap | Home +2.5 Sets",
+          "Match ID": 296,
+          "Game ID": "783415580",
+          "Start TS": 1798654500,
+          "Match Date": "2026-12-30",
+          "IST Time": "23:45 IST",
+          "League": "Pro League",
+          "Match": "Evgeny Kruchkov vs Maxim Smyshnikov",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.23,
+          "Fair Odds": 1.16,
+          "EV %": 5.79
+        }
+      ],
+      "combined_odds": 1.23,
+      "stake": 380.0,
+      "v14_prob": 86.01,
+      "v13_prob": 86.01,
+      "v12_prob": 86.01,
+      "v11_prob": 86.01,
+      "v10_prob": 86.01,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 12,
       "created_at": "2026-12-30 20:37:03",
