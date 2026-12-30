@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-30 01:51 AM IST",
+  "updated_at": "2026-12-30 09:32 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5595.0,
-  "locked_stake": 205.0,
-  "free_cash": 5390.0,
+  "bankroll": 5390.0,
+  "locked_stake": 430.0,
+  "free_cash": 4960.0,
   "scoreboard": {
     "all": {
-      "total": 2,
-      "pending": 1,
+      "total": 4,
+      "pending": 2,
       "won": 0,
-      "lost": 1,
-      "settled": 1,
+      "lost": 2,
+      "settled": 2,
       "wr": 0.0,
-      "staked": 205.0,
-      "net": -205.0,
+      "staked": 410.0,
+      "net": -410.0,
       "roi": -100.0
     },
     "today": {
-      "total": 2,
-      "pending": 1,
+      "total": 4,
+      "pending": 2,
       "won": 0,
-      "lost": 1,
-      "settled": 1,
+      "lost": 2,
+      "settled": 2,
       "wr": 0.0,
-      "staked": 205.0,
-      "net": -205.0,
+      "staked": 410.0,
+      "net": -410.0,
       "roi": -100.0
     },
     "engines": {
@@ -40,8 +40,8 @@
         "roi": 0.0
       },
       "MID": {
-        "total": 0,
-        "pending": 0,
+        "total": 2,
+        "pending": 2,
         "won": 0,
         "lost": 0,
         "settled": 0,
@@ -52,18 +52,88 @@
       },
       "VALUE": {
         "total": 2,
-        "pending": 1,
+        "pending": 0,
         "won": 0,
-        "lost": 1,
-        "settled": 1,
+        "lost": 2,
+        "settled": 2,
         "wr": 0.0,
-        "staked": 205.0,
-        "net": -205.0,
+        "staked": 410.0,
+        "net": -410.0,
         "roi": -100.0
       }
     }
   },
   "pending": [
+    {
+      "id": 4,
+      "created_at": "2026-12-30 09:36:00",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:32 AM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Home +2.5 Sets @ 1.41x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|86|Set Handicap | Home +2.5 Sets",
+          "Match ID": 86,
+          "Game ID": "783407309",
+          "Start TS": 1798611300,
+          "Match Date": "2026-12-30",
+          "IST Time": "11:45 IST",
+          "League": "Pro League",
+          "Match": "Dmitry Surkin vs Igor Minchenkov",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.41,
+          "Fair Odds": 1.34,
+          "EV %": 5.33
+        }
+      ],
+      "combined_odds": 1.41,
+      "stake": 215.0,
+      "v14_prob": 74.7,
+      "v13_prob": 74.7,
+      "v12_prob": 74.7,
+      "v11_prob": 74.7,
+      "v10_prob": 74.7,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-30 09:35:58",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:32 AM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.47x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|96|Set Handicap | Away +2.5 Sets",
+          "Match ID": 96,
+          "Game ID": "783452086",
+          "Start TS": 1798614000,
+          "Match Date": "2026-12-30",
+          "IST Time": "12:30 IST",
+          "League": "Setka Cup",
+          "Match": "Petr Kolesnik vs Nikolay Pogorely",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.47,
+          "Fair Odds": 1.33,
+          "EV %": 10.75
+        }
+      ],
+      "combined_odds": 1.47,
+      "stake": 215.0,
+      "v14_prob": 75.34,
+      "v13_prob": 75.34,
+      "v12_prob": 75.34,
+      "v11_prob": 75.34,
+      "v10_prob": 75.34,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 2,
       "created_at": "2026-12-30 00:05:59",
@@ -84,7 +154,10 @@
           "Outcome": "Home ML",
           "Bookie Odds": 2.13,
           "Fair Odds": 1.9,
-          "EV %": 12.05
+          "EV %": 12.05,
+          "Actual Score": "0:3",
+          "Leg Result": "Lost",
+          "Result Time": "02:00 IST"
         }
       ],
       "combined_odds": 2.13,
@@ -94,12 +167,10 @@
       "v12_prob": 52.6,
       "v11_prob": 52.6,
       "v10_prob": 52.6,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -205.0
+    },
     {
       "id": 1,
       "created_at": "2026-12-30 00:05:58",
