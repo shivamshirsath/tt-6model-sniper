@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-31 01:05 AM IST",
+  "updated_at": "2026-12-31 01:33 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6062.9,
-  "locked_stake": 625.0,
-  "free_cash": 5437.9,
+  "bankroll": 6137.0,
+  "locked_stake": 235.0,
+  "free_cash": 5902.0,
   "scoreboard": {
     "all": {
       "total": 17,
-      "pending": 2,
-      "won": 11,
+      "pending": 1,
+      "won": 12,
       "lost": 4,
-      "settled": 15,
-      "wr": 73.33333333333333,
-      "staked": 3495.0,
-      "net": 262.9000000000001,
-      "roi": 7.522174535050075
+      "settled": 16,
+      "wr": 75.0,
+      "staked": 3885.0,
+      "net": 337.0000000000002,
+      "roi": 8.67438867438868
     },
     "today": {
       "total": 1,
@@ -30,14 +30,14 @@
     "engines": {
       "SAFE": {
         "total": 3,
-        "pending": 1,
-        "won": 2,
+        "pending": 0,
+        "won": 3,
         "lost": 0,
-        "settled": 2,
+        "settled": 3,
         "wr": 100.0,
-        "staked": 760.0,
-        "net": 152.0,
-        "roi": 20.0
+        "staked": 1150.0,
+        "net": 226.1,
+        "roi": 19.66086956521739
       },
       "MID": {
         "total": 10,
@@ -97,7 +97,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 16,
       "created_at": "2026-12-30 23:35:47",
@@ -118,7 +120,10 @@
           "Outcome": "Away +2.5 Sets",
           "Bookie Odds": 1.19,
           "Fair Odds": 1.11,
-          "EV %": 7.25
+          "EV %": 7.25,
+          "Actual Score": "1:3",
+          "Leg Result": "Won",
+          "Result Time": "00:45 IST"
         }
       ],
       "combined_odds": 1.19,
@@ -128,12 +133,10 @@
       "v12_prob": 90.13,
       "v11_prob": 90.13,
       "v10_prob": 90.13,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 464.1,
+      "net_profit": 74.1
+    },
     {
       "id": 15,
       "created_at": "2026-12-30 21:37:41",
