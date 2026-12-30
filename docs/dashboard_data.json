@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-30 09:03 PM IST",
+  "updated_at": "2026-12-30 09:33 PM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 5424.35,
-  "locked_stake": 1380.0,
-  "free_cash": 4044.35,
+  "locked_stake": 1595.0,
+  "free_cash": 3829.35,
   "scoreboard": {
     "all": {
-      "total": 14,
-      "pending": 5,
+      "total": 15,
+      "pending": 6,
       "won": 5,
       "lost": 4,
       "settled": 9,
@@ -17,8 +17,8 @@
       "roi": -19.77105263157895
     },
     "today": {
-      "total": 14,
-      "pending": 5,
+      "total": 15,
+      "pending": 6,
       "won": 5,
       "lost": 4,
       "settled": 9,
@@ -40,8 +40,8 @@
         "roi": 0.0
       },
       "MID": {
-        "total": 8,
-        "pending": 2,
+        "total": 9,
+        "pending": 3,
         "won": 5,
         "lost": 1,
         "settled": 6,
@@ -64,6 +64,40 @@
     }
   },
   "pending": [
+    {
+      "id": 15,
+      "created_at": "2026-12-30 21:37:41",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:33 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.42x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|299|Set Handicap | Away +2.5 Sets",
+          "Match ID": 299,
+          "Game ID": "783452185",
+          "Start TS": 1798649700,
+          "Match Date": "2026-12-30",
+          "IST Time": "22:25 IST",
+          "League": "Setka Cup",
+          "Match": "Mykola Slozka vs Vladimir Dobrovolsky",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.42,
+          "Fair Odds": 1.32,
+          "EV %": 7.68
+        }
+      ],
+      "combined_odds": 1.42,
+      "stake": 215.0,
+      "v14_prob": 75.83,
+      "v13_prob": 75.83,
+      "v12_prob": 75.83,
+      "v11_prob": 75.83,
+      "v10_prob": 75.83,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 14,
       "created_at": "2026-12-30 21:07:04",
