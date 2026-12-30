@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-30 02:32 PM IST",
+  "updated_at": "2026-12-30 03:02 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5650.15,
+  "bankroll": 5435.15,
   "locked_stake": 415.0,
-  "free_cash": 5235.15,
+  "free_cash": 5020.15,
   "scoreboard": {
     "all": {
-      "total": 7,
+      "total": 8,
       "pending": 2,
       "won": 3,
-      "lost": 2,
-      "settled": 5,
-      "wr": 60.0,
-      "staked": 1055.0,
-      "net": -149.84999999999997,
-      "roi": -14.20379146919431
+      "lost": 3,
+      "settled": 6,
+      "wr": 50.0,
+      "staked": 1270.0,
+      "net": -364.84999999999997,
+      "roi": -28.72834645669291
     },
     "today": {
-      "total": 7,
+      "total": 8,
       "pending": 2,
       "won": 3,
-      "lost": 2,
-      "settled": 5,
-      "wr": 60.0,
-      "staked": 1055.0,
-      "net": -149.84999999999997,
-      "roi": -14.20379146919431
+      "lost": 3,
+      "settled": 6,
+      "wr": 50.0,
+      "staked": 1270.0,
+      "net": -364.84999999999997,
+      "roi": -28.72834645669291
     },
     "engines": {
       "SAFE": {
@@ -40,15 +40,15 @@
         "roi": 0.0
       },
       "MID": {
-        "total": 4,
+        "total": 5,
         "pending": 1,
         "won": 3,
-        "lost": 0,
-        "settled": 3,
-        "wr": 100.0,
-        "staked": 645.0,
-        "net": 260.15000000000003,
-        "roi": 40.333333333333336
+        "lost": 1,
+        "settled": 4,
+        "wr": 75.0,
+        "staked": 860.0,
+        "net": 45.150000000000034,
+        "roi": 5.2500000000000036
       },
       "VALUE": {
         "total": 3,
@@ -64,6 +64,40 @@
     }
   },
   "pending": [
+    {
+      "id": 8,
+      "created_at": "2026-12-30 15:05:11",
+      "match_date": "2026-12-30",
+      "scan_slot": "03:02 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Home +1.5 Sets @ 1.44x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|178|Set Handicap | Home +1.5 Sets",
+          "Match ID": 178,
+          "Game ID": "783451300",
+          "Start TS": 1798628700,
+          "Match Date": "2026-12-30",
+          "IST Time": "16:35 IST",
+          "League": "Setka Cup",
+          "Match": "Oleksandr Durduka vs Vitalii Shniaha",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 1.44,
+          "Fair Odds": 1.36,
+          "EV %": 6.16
+        }
+      ],
+      "combined_odds": 1.44,
+      "stake": 215.0,
+      "v14_prob": 73.72,
+      "v13_prob": 73.72,
+      "v12_prob": 73.72,
+      "v11_prob": 73.72,
+      "v10_prob": 73.72,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 7,
       "created_at": "2026-12-30 14:36:21",
@@ -94,40 +128,6 @@
       "v12_prob": 47.3,
       "v11_prob": 47.3,
       "v10_prob": 47.3,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
-    {
-      "id": 5,
-      "created_at": "2026-12-30 11:36:17",
-      "match_date": "2026-12-30",
-      "scan_slot": "11:32 AM IST",
-      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +1.5 Sets @ 1.42x",
-      "legs": [
-        {
-          "Pick Key": "E2MID|117|Set Handicap | Away +1.5 Sets",
-          "Match ID": 117,
-          "Game ID": "783433324",
-          "Start TS": 1798620300,
-          "Match Date": "2026-12-30",
-          "IST Time": "14:15 IST",
-          "League": "Pro League",
-          "Match": "Alik Girevenkov vs Anton Boev",
-          "Market": "Set Handicap",
-          "Outcome": "Away +1.5 Sets",
-          "Bookie Odds": 1.42,
-          "Fair Odds": 1.3,
-          "EV %": 9.27
-        }
-      ],
-      "combined_odds": 1.42,
-      "stake": 215.0,
-      "v14_prob": 76.95,
-      "v13_prob": 76.95,
-      "v12_prob": 76.95,
-      "v11_prob": 76.95,
-      "v10_prob": 76.95,
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
@@ -170,6 +170,43 @@
       "result": "Won",
       "payout": 285.95,
       "net_profit": 70.95
+    },
+    {
+      "id": 5,
+      "created_at": "2026-12-30 11:36:17",
+      "match_date": "2026-12-30",
+      "scan_slot": "11:32 AM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +1.5 Sets @ 1.42x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|117|Set Handicap | Away +1.5 Sets",
+          "Match ID": 117,
+          "Game ID": "783433324",
+          "Start TS": 1798620300,
+          "Match Date": "2026-12-30",
+          "IST Time": "14:15 IST",
+          "League": "Pro League",
+          "Match": "Alik Girevenkov vs Anton Boev",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 1.42,
+          "Fair Odds": 1.3,
+          "EV %": 9.27,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "14:15 IST"
+        }
+      ],
+      "combined_odds": 1.42,
+      "stake": 215.0,
+      "v14_prob": 76.95,
+      "v13_prob": 76.95,
+      "v12_prob": 76.95,
+      "v11_prob": 76.95,
+      "v10_prob": 76.95,
+      "result": "Lost",
+      "payout": 0.0,
+      "net_profit": -215.0
     },
     {
       "id": 4,
