@@ -1,47 +1,47 @@
 {
-  "updated_at": "2026-12-30 11:33 PM IST",
+  "updated_at": "2026-12-31 12:03 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5585.6,
-  "locked_stake": 1555.0,
-  "free_cash": 4030.6,
+  "bankroll": 5906.7,
+  "locked_stake": 1220.0,
+  "free_cash": 4686.7,
   "scoreboard": {
     "all": {
-      "total": 16,
-      "pending": 5,
-      "won": 7,
+      "total": 17,
+      "pending": 4,
+      "won": 9,
       "lost": 4,
-      "settled": 11,
-      "wr": 63.63636363636363,
-      "staked": 2330.0,
-      "net": -214.4000000000001,
-      "roi": -9.201716738197428
+      "settled": 13,
+      "wr": 69.23076923076923,
+      "staked": 2900.0,
+      "net": 106.69999999999993,
+      "roi": 3.679310344827584
     },
     "today": {
-      "total": 16,
-      "pending": 5,
-      "won": 7,
-      "lost": 4,
-      "settled": 11,
-      "wr": 63.63636363636363,
-      "staked": 2330.0,
-      "net": -214.4000000000001,
-      "roi": -9.201716738197428
+      "total": 1,
+      "pending": 1,
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
     },
     "engines": {
       "SAFE": {
         "total": 3,
-        "pending": 3,
-        "won": 0,
+        "pending": 2,
+        "won": 1,
         "lost": 0,
-        "settled": 0,
-        "wr": 0.0,
-        "staked": 0,
-        "net": 0,
-        "roi": 0.0
+        "settled": 1,
+        "wr": 100.0,
+        "staked": 380.0,
+        "net": 64.6,
+        "roi": 17.0
       },
       "MID": {
-        "total": 9,
-        "pending": 1,
+        "total": 10,
+        "pending": 2,
         "won": 7,
         "lost": 1,
         "settled": 8,
@@ -52,18 +52,52 @@
       },
       "VALUE": {
         "total": 4,
-        "pending": 1,
-        "won": 0,
+        "pending": 0,
+        "won": 1,
         "lost": 3,
-        "settled": 3,
-        "wr": 0.0,
-        "staked": 610.0,
-        "net": -610.0,
-        "roi": -100.0
+        "settled": 4,
+        "wr": 25.0,
+        "staked": 800.0,
+        "net": -353.5,
+        "roi": -44.1875
       }
     }
   },
   "pending": [
+    {
+      "id": 17,
+      "created_at": "2026-12-31 00:06:22",
+      "match_date": "2026-12-31",
+      "scan_slot": "12:03 AM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Home +1.5 Sets @ 1.41x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|347|Set Handicap | Home +1.5 Sets",
+          "Match ID": 347,
+          "Game ID": "783561865",
+          "Start TS": 1798666200,
+          "Match Date": "2026-12-31",
+          "IST Time": "03:00 IST",
+          "League": "Pro League",
+          "Match": "Igor Meteleshko vs Oleg Moshnikov",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 1.41,
+          "Fair Odds": 1.33,
+          "EV %": 6.16
+        }
+      ],
+      "combined_odds": 1.41,
+      "stake": 235.0,
+      "v14_prob": 75.29,
+      "v13_prob": 75.29,
+      "v12_prob": 75.29,
+      "v11_prob": 75.29,
+      "v10_prob": 75.29,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 16,
       "created_at": "2026-12-30 23:35:47",
@@ -165,74 +199,6 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
-    {
-      "id": 12,
-      "created_at": "2026-12-30 20:37:03",
-      "match_date": "2026-12-30",
-      "scan_slot": "08:32 PM IST",
-      "slip_title": "\ud83d\udee1\ufe0f E1 SAFE (V18+V22) | Home +2.5 Sets @ 1.17x",
-      "legs": [
-        {
-          "Pick Key": "E1SAFE|287|Set Handicap | Home +2.5 Sets",
-          "Match ID": 287,
-          "Game ID": "783415576",
-          "Start TS": 1798652700,
-          "Match Date": "2026-12-30",
-          "IST Time": "23:15 IST",
-          "League": "Pro League",
-          "Match": "Vladimir Safonov vs Vitaly Bazilevsky",
-          "Market": "Set Handicap",
-          "Outcome": "Home +2.5 Sets",
-          "Bookie Odds": 1.17,
-          "Fair Odds": 1.14,
-          "EV %": 2.76
-        }
-      ],
-      "combined_odds": 1.17,
-      "stake": 380.0,
-      "v14_prob": 87.83,
-      "v13_prob": 87.83,
-      "v12_prob": 87.83,
-      "v11_prob": 87.83,
-      "v10_prob": 87.83,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
-    {
-      "id": 11,
-      "created_at": "2026-12-30 20:37:01",
-      "match_date": "2026-12-30",
-      "scan_slot": "08:32 PM IST",
-      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B) | Away ML @ 2.35x",
-      "legs": [
-        {
-          "Pick Key": "E3VAL|294|Moneyline | Away ML",
-          "Match ID": 294,
-          "Game ID": "783432732",
-          "Start TS": 1798653600,
-          "Match Date": "2026-12-30",
-          "IST Time": "23:30 IST",
-          "League": "Pro League",
-          "Match": "Vladimir Nemashkalo vs Mikhail Chernyavskiy",
-          "Market": "Moneyline",
-          "Outcome": "Away ML",
-          "Bookie Odds": 2.35,
-          "Fair Odds": 2.08,
-          "EV %": 12.75
-        }
-      ],
-      "combined_odds": 2.35,
-      "stake": 190.0,
-      "v14_prob": 47.98,
-      "v13_prob": 47.98,
-      "v12_prob": 47.98,
-      "v11_prob": 47.98,
-      "v10_prob": 47.98,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
     }
   ],
   "history": [
@@ -272,6 +238,80 @@
       "result": "Won",
       "payout": 305.3,
       "net_profit": 90.3
+    },
+    {
+      "id": 12,
+      "created_at": "2026-12-30 20:37:03",
+      "match_date": "2026-12-30",
+      "scan_slot": "08:32 PM IST",
+      "slip_title": "\ud83d\udee1\ufe0f E1 SAFE (V18+V22) | Home +2.5 Sets @ 1.17x",
+      "legs": [
+        {
+          "Pick Key": "E1SAFE|287|Set Handicap | Home +2.5 Sets",
+          "Match ID": 287,
+          "Game ID": "783415576",
+          "Start TS": 1798652700,
+          "Match Date": "2026-12-30",
+          "IST Time": "23:15 IST",
+          "League": "Pro League",
+          "Match": "Vladimir Safonov vs Vitaly Bazilevsky",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.17,
+          "Fair Odds": 1.14,
+          "EV %": 2.76,
+          "Actual Score": "3:0",
+          "Leg Result": "Won",
+          "Result Time": "23:15 IST"
+        }
+      ],
+      "combined_odds": 1.17,
+      "stake": 380.0,
+      "v14_prob": 87.83,
+      "v13_prob": 87.83,
+      "v12_prob": 87.83,
+      "v11_prob": 87.83,
+      "v10_prob": 87.83,
+      "result": "Won",
+      "payout": 444.6,
+      "net_profit": 64.6
+    },
+    {
+      "id": 11,
+      "created_at": "2026-12-30 20:37:01",
+      "match_date": "2026-12-30",
+      "scan_slot": "08:32 PM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B) | Away ML @ 2.35x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|294|Moneyline | Away ML",
+          "Match ID": 294,
+          "Game ID": "783432732",
+          "Start TS": 1798653600,
+          "Match Date": "2026-12-30",
+          "IST Time": "23:30 IST",
+          "League": "Pro League",
+          "Match": "Vladimir Nemashkalo vs Mikhail Chernyavskiy",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.35,
+          "Fair Odds": 2.08,
+          "EV %": 12.75,
+          "Actual Score": "2:3",
+          "Leg Result": "Won",
+          "Result Time": "23:30 IST"
+        }
+      ],
+      "combined_odds": 2.35,
+      "stake": 190.0,
+      "v14_prob": 47.98,
+      "v13_prob": 47.98,
+      "v12_prob": 47.98,
+      "v11_prob": 47.98,
+      "v10_prob": 47.98,
+      "result": "Won",
+      "payout": 446.5,
+      "net_profit": 256.5
     },
     {
       "id": 10,
