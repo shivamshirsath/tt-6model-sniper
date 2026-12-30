@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-30 04:32 PM IST",
+  "updated_at": "2026-12-30 05:02 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5235.15,
+  "bankroll": 5329.75,
   "locked_stake": 215.0,
-  "free_cash": 5020.15,
+  "free_cash": 5114.75,
   "scoreboard": {
     "all": {
-      "total": 8,
+      "total": 9,
       "pending": 1,
-      "won": 3,
+      "won": 4,
       "lost": 4,
-      "settled": 7,
-      "wr": 42.857142857142854,
-      "staked": 1470.0,
-      "net": -564.8499999999999,
-      "roi": -38.42517006802721
+      "settled": 8,
+      "wr": 50.0,
+      "staked": 1685.0,
+      "net": -470.25,
+      "roi": -27.9080118694362
     },
     "today": {
-      "total": 8,
+      "total": 9,
       "pending": 1,
-      "won": 3,
+      "won": 4,
       "lost": 4,
-      "settled": 7,
-      "wr": 42.857142857142854,
-      "staked": 1470.0,
-      "net": -564.8499999999999,
-      "roi": -38.42517006802721
+      "settled": 8,
+      "wr": 50.0,
+      "staked": 1685.0,
+      "net": -470.25,
+      "roi": -27.9080118694362
     },
     "engines": {
       "SAFE": {
@@ -40,15 +40,15 @@
         "roi": 0.0
       },
       "MID": {
-        "total": 5,
+        "total": 6,
         "pending": 1,
-        "won": 3,
+        "won": 4,
         "lost": 1,
-        "settled": 4,
-        "wr": 75.0,
-        "staked": 860.0,
-        "net": 45.150000000000034,
-        "roi": 5.2500000000000036
+        "settled": 5,
+        "wr": 80.0,
+        "staked": 1075.0,
+        "net": 139.75,
+        "roi": 13.0
       },
       "VALUE": {
         "total": 3,
@@ -64,6 +64,42 @@
     }
   },
   "pending": [
+    {
+      "id": 9,
+      "created_at": "2026-12-30 17:05:16",
+      "match_date": "2026-12-30",
+      "scan_slot": "05:02 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +1.5 Sets @ 1.44x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|233|Set Handicap | Away +1.5 Sets",
+          "Match ID": 233,
+          "Game ID": "783454318",
+          "Start TS": 1798641000,
+          "Match Date": "2026-12-30",
+          "IST Time": "20:00 IST",
+          "League": "Setka Cup",
+          "Match": "Valeriy Kolesnikov vs Alexander Lipeiko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 1.44,
+          "Fair Odds": 1.38,
+          "EV %": 4.08
+        }
+      ],
+      "combined_odds": 1.44,
+      "stake": 215.0,
+      "v14_prob": 72.28,
+      "v13_prob": 72.28,
+      "v12_prob": 72.28,
+      "v11_prob": 72.28,
+      "v10_prob": 72.28,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 8,
       "created_at": "2026-12-30 15:05:11",
@@ -84,7 +120,10 @@
           "Outcome": "Home +1.5 Sets",
           "Bookie Odds": 1.44,
           "Fair Odds": 1.36,
-          "EV %": 6.16
+          "EV %": 6.16,
+          "Actual Score": "3:0",
+          "Leg Result": "Won",
+          "Result Time": "16:35 IST"
         }
       ],
       "combined_odds": 1.44,
@@ -94,12 +133,10 @@
       "v12_prob": 73.72,
       "v11_prob": 73.72,
       "v10_prob": 73.72,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 309.6,
+      "net_profit": 94.6
+    },
     {
       "id": 7,
       "created_at": "2026-12-30 14:36:21",
