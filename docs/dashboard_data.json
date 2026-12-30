@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-31 12:03 AM IST",
+  "updated_at": "2026-12-31 12:33 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5906.7,
-  "locked_stake": 1220.0,
-  "free_cash": 4686.7,
+  "bankroll": 5994.1,
+  "locked_stake": 840.0,
+  "free_cash": 5154.1,
   "scoreboard": {
     "all": {
       "total": 17,
-      "pending": 4,
-      "won": 9,
+      "pending": 3,
+      "won": 10,
       "lost": 4,
-      "settled": 13,
-      "wr": 69.23076923076923,
-      "staked": 2900.0,
-      "net": 106.69999999999993,
-      "roi": 3.679310344827584
+      "settled": 14,
+      "wr": 71.42857142857143,
+      "staked": 3280.0,
+      "net": 194.10000000000002,
+      "roi": 5.9176829268292686
     },
     "today": {
       "total": 1,
@@ -30,14 +30,14 @@
     "engines": {
       "SAFE": {
         "total": 3,
-        "pending": 2,
-        "won": 1,
+        "pending": 1,
+        "won": 2,
         "lost": 0,
-        "settled": 1,
+        "settled": 2,
         "wr": 100.0,
-        "staked": 380.0,
-        "net": 64.6,
-        "roi": 17.0
+        "staked": 760.0,
+        "net": 152.0,
+        "roi": 20.0
       },
       "MID": {
         "total": 10,
@@ -165,40 +165,6 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
-    {
-      "id": 13,
-      "created_at": "2026-12-30 21:07:03",
-      "match_date": "2026-12-30",
-      "scan_slot": "09:03 PM IST",
-      "slip_title": "\ud83d\udee1\ufe0f E1 SAFE (V18+V22) | Home +2.5 Sets @ 1.23x",
-      "legs": [
-        {
-          "Pick Key": "E1SAFE|296|Set Handicap | Home +2.5 Sets",
-          "Match ID": 296,
-          "Game ID": "783415580",
-          "Start TS": 1798654500,
-          "Match Date": "2026-12-30",
-          "IST Time": "23:45 IST",
-          "League": "Pro League",
-          "Match": "Evgeny Kruchkov vs Maxim Smyshnikov",
-          "Market": "Set Handicap",
-          "Outcome": "Home +2.5 Sets",
-          "Bookie Odds": 1.23,
-          "Fair Odds": 1.16,
-          "EV %": 5.79
-        }
-      ],
-      "combined_odds": 1.23,
-      "stake": 380.0,
-      "v14_prob": 86.01,
-      "v13_prob": 86.01,
-      "v12_prob": 86.01,
-      "v11_prob": 86.01,
-      "v10_prob": 86.01,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
     }
   ],
   "history": [
@@ -238,6 +204,43 @@
       "result": "Won",
       "payout": 305.3,
       "net_profit": 90.3
+    },
+    {
+      "id": 13,
+      "created_at": "2026-12-30 21:07:03",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:03 PM IST",
+      "slip_title": "\ud83d\udee1\ufe0f E1 SAFE (V18+V22) | Home +2.5 Sets @ 1.23x",
+      "legs": [
+        {
+          "Pick Key": "E1SAFE|296|Set Handicap | Home +2.5 Sets",
+          "Match ID": 296,
+          "Game ID": "783415580",
+          "Start TS": 1798654500,
+          "Match Date": "2026-12-30",
+          "IST Time": "23:45 IST",
+          "League": "Pro League",
+          "Match": "Evgeny Kruchkov vs Maxim Smyshnikov",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.23,
+          "Fair Odds": 1.16,
+          "EV %": 5.79,
+          "Actual Score": "3:2",
+          "Leg Result": "Won",
+          "Result Time": "23:45 IST"
+        }
+      ],
+      "combined_odds": 1.23,
+      "stake": 380.0,
+      "v14_prob": 86.01,
+      "v13_prob": 86.01,
+      "v12_prob": 86.01,
+      "v11_prob": 86.01,
+      "v10_prob": 86.01,
+      "result": "Won",
+      "payout": 467.4,
+      "net_profit": 87.4
     },
     {
       "id": 12,
