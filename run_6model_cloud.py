@@ -1,7 +1,7 @@
 """
 Unified 3-Engine Balanced Cloud Runner (V18–V23 | Zero-Leakage | Shared ₹5,800 Bankroll)
 - Engine 1 (SAFE  | 1.15–1.30x): V18+V22 (Prob>=85%, EV 2.5–10%, Std<=0.017, Gap<=1.0%) -> 7.0% Comp
-- Engine 2 (MID   | 1.31–1.60x): V19+V20+V21+V22 (Prob>=65%, EV 3–15%, Std<=0.020, Gap<=2.0%) -> 4.0% Comp
+- Engine 2 (MID   | 1.31–1.45x): V19+V20+V21+V22 (Prob>=65%, EV 3–15%, Std<=0.020, Gap<=2.0%) -> 4.0% Comp
 - Engine 3 (VALUE | 2.00–2.45x): HBC 6M Tier C (2+ Presets, Avg EV 5–22%, Std<=1.5%) -> 3.5% Comp
 Priority on match overlap: VALUE > SAFE > MID | Rounded to nearest ₹5 (min ₹50) | No Daily Stop-Loss
 """
@@ -1028,7 +1028,7 @@ def build_3engine_picks(
                         best_safe = cand
 
             # ---------------------------------------------------------
-            # ENGINE 2: MID (1.31–1.60x | V19+V20+V21+V22 | 4.0%)
+            # ENGINE 2: MID (1.31–1.45x | V19+V20+V21+V22 | 4.0%)
             # ---------------------------------------------------------
             best_mid = None
             if best_val is None and best_safe is None:
@@ -1162,6 +1162,24 @@ def _fmt_scoreboard_tg(wallet: dict, sb_all: dict, sb_today: dict, by_eng: dict)
     ])
 
 
+def _fmt_pending_tg(pend: list[dict]) -> str:
+    if not pend:
+        return ""
+    lines = ["", f"⏳ <b>PENDING SLIPS ({len(pend)}):</b>"]
+    for sl in pend:
+        stake = float(sl.get("stake") or 0.0)
+        odds = float(sl.get("combined_odds") or 0.0)
+        lg = (sl.get("legs") or [{}])[0]
+        match_name = html.escape(str(lg.get("Match") or "-"))
+        outcome = html.escape(str(lg.get("Outcome") or "-"))
+        ist_time = html.escape(str(lg.get("IST Time") or ""))
+        lines.append(
+            f"• <b>#{sl['id']}</b> | {match_name}\n"
+            f"  🎯 <b>{outcome}</b> @ <code>{odds}x</code> | 💵 <b>₹{stake:,.0f}</b> | ⏰ {ist_time}"
+        )
+    return "\n".join(lines)
+
+
 def _export_reports(date_str: str, slot_str: str, wallet: dict, sb_all: dict, sb_today: dict, by_eng: dict, pend: list, settled: list):
     os.makedirs(os.path.dirname(DASHBOARD_JSON_PATH), exist_ok=True)
     with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
@@ -1238,6 +1256,7 @@ def main():
                 f"🗑️ <b>CANCELLED SLIP(S): {ids_txt}</b> <i>({slot_str})</i>\n"
                 "━━━━━━━━━━━━━━━━━━━━\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng)
+                + _fmt_pending_tg(pend)
             )
         if run_mode == "cancel_only":
             _export_reports(date_str, slot_str, wallet, sb_all, sb_today, by_eng, pend, settled)
@@ -1263,6 +1282,8 @@ def main():
                 lines.append(f"↳ {html.escape(str(lg['Match']))} (<code>{html.escape(str(lg.get('Actual Score', '-')))}</code>)")
         lines.append("")
         lines.append(_fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng))
+        if pend:
+            lines.append(_fmt_pending_tg(pend))
         send_telegram("\n".join(lines))
 
     # 2. SCAN & PLACE ACROSS ALL 3 ENGINES
@@ -1338,6 +1359,7 @@ def main():
                 f"💤 <b>NO NEW BETS</b> <i>({slot_str})</i>\n"
                 "━━━━━━━━━━━━━━━━━━━━\n"
                 + _fmt_scoreboard_tg(wallet, sb_all, sb_today, by_eng)
+                + _fmt_pending_tg(pend)
             )
     else:
         _save_opening_odds(open_odds_store)
