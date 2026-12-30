@@ -1039,7 +1039,7 @@ def build_3engine_picks(
                     ref = model_mkts["V22"][out_lbl]
                     u_key = ref["u_key"]
                     b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
-                    if not (1.31 <= b_odd <= 1.60):
+                    if not (1.31 <= b_odd <= 1.45):
                         continue
                     if _get_odds_drift(open_odds_store, mid, u_key, b_odd) >= 0.05:
                         continue
