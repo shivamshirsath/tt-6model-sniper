@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-30 10:33 PM IST",
+  "updated_at": "2026-12-30 11:03 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5424.35,
-  "locked_stake": 1595.0,
-  "free_cash": 3829.35,
+  "bankroll": 5514.65,
+  "locked_stake": 1380.0,
+  "free_cash": 4134.65,
   "scoreboard": {
     "all": {
       "total": 15,
-      "pending": 6,
-      "won": 5,
+      "pending": 5,
+      "won": 6,
       "lost": 4,
-      "settled": 9,
-      "wr": 55.55555555555556,
-      "staked": 1900.0,
-      "net": -375.65000000000003,
-      "roi": -19.77105263157895
+      "settled": 10,
+      "wr": 60.0,
+      "staked": 2115.0,
+      "net": -285.35,
+      "roi": -13.491725768321514
     },
     "today": {
       "total": 15,
-      "pending": 6,
-      "won": 5,
+      "pending": 5,
+      "won": 6,
       "lost": 4,
-      "settled": 9,
-      "wr": 55.55555555555556,
-      "staked": 1900.0,
-      "net": -375.65000000000003,
-      "roi": -19.77105263157895
+      "settled": 10,
+      "wr": 60.0,
+      "staked": 2115.0,
+      "net": -285.35,
+      "roi": -13.491725768321514
     },
     "engines": {
       "SAFE": {
@@ -41,14 +41,14 @@
       },
       "MID": {
         "total": 9,
-        "pending": 3,
-        "won": 5,
+        "pending": 2,
+        "won": 6,
         "lost": 1,
-        "settled": 6,
-        "wr": 83.33333333333334,
-        "staked": 1290.0,
-        "net": 234.34999999999997,
-        "roi": 18.166666666666664
+        "settled": 7,
+        "wr": 85.71428571428571,
+        "staked": 1505.0,
+        "net": 324.65,
+        "roi": 21.57142857142857
       },
       "VALUE": {
         "total": 4,
@@ -64,40 +64,6 @@
     }
   },
   "pending": [
-    {
-      "id": 15,
-      "created_at": "2026-12-30 21:37:41",
-      "match_date": "2026-12-30",
-      "scan_slot": "09:33 PM IST",
-      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.42x",
-      "legs": [
-        {
-          "Pick Key": "E2MID|299|Set Handicap | Away +2.5 Sets",
-          "Match ID": 299,
-          "Game ID": "783452185",
-          "Start TS": 1798649700,
-          "Match Date": "2026-12-30",
-          "IST Time": "22:25 IST",
-          "League": "Setka Cup",
-          "Match": "Mykola Slozka vs Vladimir Dobrovolsky",
-          "Market": "Set Handicap",
-          "Outcome": "Away +2.5 Sets",
-          "Bookie Odds": 1.42,
-          "Fair Odds": 1.32,
-          "EV %": 7.68
-        }
-      ],
-      "combined_odds": 1.42,
-      "stake": 215.0,
-      "v14_prob": 75.83,
-      "v13_prob": 75.83,
-      "v12_prob": 75.83,
-      "v11_prob": 75.83,
-      "v10_prob": 75.83,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    },
     {
       "id": 14,
       "created_at": "2026-12-30 21:07:04",
@@ -270,6 +236,43 @@
     }
   ],
   "history": [
+    {
+      "id": 15,
+      "created_at": "2026-12-30 21:37:41",
+      "match_date": "2026-12-30",
+      "scan_slot": "09:33 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.42x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|299|Set Handicap | Away +2.5 Sets",
+          "Match ID": 299,
+          "Game ID": "783452185",
+          "Start TS": 1798649700,
+          "Match Date": "2026-12-30",
+          "IST Time": "22:25 IST",
+          "League": "Setka Cup",
+          "Match": "Mykola Slozka vs Vladimir Dobrovolsky",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.42,
+          "Fair Odds": 1.32,
+          "EV %": 7.68,
+          "Actual Score": "2:3",
+          "Leg Result": "Won",
+          "Result Time": "22:25 IST"
+        }
+      ],
+      "combined_odds": 1.42,
+      "stake": 215.0,
+      "v14_prob": 75.83,
+      "v13_prob": 75.83,
+      "v12_prob": 75.83,
+      "v11_prob": 75.83,
+      "v10_prob": 75.83,
+      "result": "Won",
+      "payout": 305.3,
+      "net_profit": 90.3
+    },
     {
       "id": 9,
       "created_at": "2026-12-30 17:05:16",
