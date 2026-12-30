@@ -1,36 +1,36 @@
 {
-  "updated_at": "2026-12-30 08:02 PM IST",
+  "updated_at": "2026-12-30 08:32 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5329.75,
-  "locked_stake": 430.0,
-  "free_cash": 4899.75,
+  "bankroll": 5424.35,
+  "locked_stake": 785.0,
+  "free_cash": 4639.35,
   "scoreboard": {
     "all": {
-      "total": 10,
-      "pending": 2,
-      "won": 4,
+      "total": 12,
+      "pending": 3,
+      "won": 5,
       "lost": 4,
-      "settled": 8,
-      "wr": 50.0,
-      "staked": 1685.0,
-      "net": -470.25,
-      "roi": -27.9080118694362
+      "settled": 9,
+      "wr": 55.55555555555556,
+      "staked": 1900.0,
+      "net": -375.65000000000003,
+      "roi": -19.77105263157895
     },
     "today": {
-      "total": 10,
-      "pending": 2,
-      "won": 4,
+      "total": 12,
+      "pending": 3,
+      "won": 5,
       "lost": 4,
-      "settled": 8,
-      "wr": 50.0,
-      "staked": 1685.0,
-      "net": -470.25,
-      "roi": -27.9080118694362
+      "settled": 9,
+      "wr": 55.55555555555556,
+      "staked": 1900.0,
+      "net": -375.65000000000003,
+      "roi": -19.77105263157895
     },
     "engines": {
       "SAFE": {
-        "total": 0,
-        "pending": 0,
+        "total": 1,
+        "pending": 1,
         "won": 0,
         "lost": 0,
         "settled": 0,
@@ -41,18 +41,18 @@
       },
       "MID": {
         "total": 7,
-        "pending": 2,
-        "won": 4,
+        "pending": 1,
+        "won": 5,
         "lost": 1,
-        "settled": 5,
-        "wr": 80.0,
-        "staked": 1075.0,
-        "net": 139.75,
-        "roi": 13.0
+        "settled": 6,
+        "wr": 83.33333333333334,
+        "staked": 1290.0,
+        "net": 234.34999999999997,
+        "roi": 18.166666666666664
       },
       "VALUE": {
-        "total": 3,
-        "pending": 0,
+        "total": 4,
+        "pending": 1,
         "won": 0,
         "lost": 3,
         "settled": 3,
@@ -64,6 +64,74 @@
     }
   },
   "pending": [
+    {
+      "id": 12,
+      "created_at": "2026-12-30 20:37:03",
+      "match_date": "2026-12-30",
+      "scan_slot": "08:32 PM IST",
+      "slip_title": "\ud83d\udee1\ufe0f E1 SAFE (V18+V22) | Home +2.5 Sets @ 1.17x",
+      "legs": [
+        {
+          "Pick Key": "E1SAFE|287|Set Handicap | Home +2.5 Sets",
+          "Match ID": 287,
+          "Game ID": "783415576",
+          "Start TS": 1798652700,
+          "Match Date": "2026-12-30",
+          "IST Time": "23:15 IST",
+          "League": "Pro League",
+          "Match": "Vladimir Safonov vs Vitaly Bazilevsky",
+          "Market": "Set Handicap",
+          "Outcome": "Home +2.5 Sets",
+          "Bookie Odds": 1.17,
+          "Fair Odds": 1.14,
+          "EV %": 2.76
+        }
+      ],
+      "combined_odds": 1.17,
+      "stake": 380.0,
+      "v14_prob": 87.83,
+      "v13_prob": 87.83,
+      "v12_prob": 87.83,
+      "v11_prob": 87.83,
+      "v10_prob": 87.83,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 11,
+      "created_at": "2026-12-30 20:37:01",
+      "match_date": "2026-12-30",
+      "scan_slot": "08:32 PM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B) | Away ML @ 2.35x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|294|Moneyline | Away ML",
+          "Match ID": 294,
+          "Game ID": "783432732",
+          "Start TS": 1798653600,
+          "Match Date": "2026-12-30",
+          "IST Time": "23:30 IST",
+          "League": "Pro League",
+          "Match": "Vladimir Nemashkalo vs Mikhail Chernyavskiy",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.35,
+          "Fair Odds": 2.08,
+          "EV %": 12.75
+        }
+      ],
+      "combined_odds": 2.35,
+      "stake": 190.0,
+      "v14_prob": 47.98,
+      "v13_prob": 47.98,
+      "v12_prob": 47.98,
+      "v11_prob": 47.98,
+      "v10_prob": 47.98,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 10,
       "created_at": "2026-12-30 20:05:08",
@@ -97,7 +165,9 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
+    }
+  ],
+  "history": [
     {
       "id": 9,
       "created_at": "2026-12-30 17:05:16",
@@ -118,7 +188,10 @@
           "Outcome": "Away +1.5 Sets",
           "Bookie Odds": 1.44,
           "Fair Odds": 1.38,
-          "EV %": 4.08
+          "EV %": 4.08,
+          "Actual Score": "1:3",
+          "Leg Result": "Won",
+          "Result Time": "20:00 IST"
         }
       ],
       "combined_odds": 1.44,
@@ -128,12 +201,10 @@
       "v12_prob": 72.28,
       "v11_prob": 72.28,
       "v10_prob": 72.28,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 309.6,
+      "net_profit": 94.6
+    },
     {
       "id": 8,
       "created_at": "2026-12-30 15:05:11",
