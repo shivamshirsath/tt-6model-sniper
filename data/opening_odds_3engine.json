@@ -13170,5 +13170,157 @@
   "304|Set Handicap | Away +2.5 Sets": {
     "odd": 1.18,
     "ts": 1798646752
+  },
+  "317|Moneyline | Home ML": {
+    "odd": 3.14,
+    "ts": 1798648478
+  },
+  "317|Moneyline | Away ML": {
+    "odd": 1.32,
+    "ts": 1798648478
+  },
+  "317|Total Sets | Over 3.5 Sets": {
+    "odd": 1.4,
+    "ts": 1798648478
+  },
+  "317|Total Sets | Over 4.5 Sets": {
+    "odd": 2.84,
+    "ts": 1798648478
+  },
+  "317|Total Sets | Under 3.5 Sets": {
+    "odd": 2.64,
+    "ts": 1798648478
+  },
+  "317|Total Sets | Under 4.5 Sets": {
+    "odd": 1.35,
+    "ts": 1798648478
+  },
+  "317|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.93,
+    "ts": 1798648478
+  },
+  "317|Set Handicap | Home +2.5 Sets": {
+    "odd": 1.28,
+    "ts": 1798648478
+  },
+  "317|Set Handicap | Away -1.5 Sets": {
+    "odd": 1.74,
+    "ts": 1798648478
+  },
+  "318|Moneyline | Home ML": {
+    "odd": 1.8,
+    "ts": 1798648479
+  },
+  "318|Moneyline | Away ML": {
+    "odd": 1.9,
+    "ts": 1798648479
+  },
+  "318|Total Sets | Over 3.5 Sets": {
+    "odd": 1.32,
+    "ts": 1798648479
+  },
+  "318|Total Sets | Over 4.5 Sets": {
+    "odd": 2.54,
+    "ts": 1798648479
+  },
+  "318|Total Sets | Under 3.5 Sets": {
+    "odd": 2.98,
+    "ts": 1798648479
+  },
+  "318|Total Sets | Under 4.5 Sets": {
+    "odd": 1.43,
+    "ts": 1798648479
+  },
+  "318|Set Handicap | Home -1.5 Sets": {
+    "odd": 2.6,
+    "ts": 1798648479
+  },
+  "318|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.36,
+    "ts": 1798648479
+  },
+  "318|Set Handicap | Away -1.5 Sets": {
+    "odd": 2.79,
+    "ts": 1798648479
+  },
+  "318|Set Handicap | Away +1.5 Sets": {
+    "odd": 1.41,
+    "ts": 1798648479
+  },
+  "312|Moneyline | Home ML": {
+    "odd": 1.41,
+    "ts": 1798648479
+  },
+  "312|Moneyline | Away ML": {
+    "odd": 2.73,
+    "ts": 1798648479
+  },
+  "312|Total Sets | Over 3.5 Sets": {
+    "odd": 1.37,
+    "ts": 1798648479
+  },
+  "312|Total Sets | Over 4.5 Sets": {
+    "odd": 2.71,
+    "ts": 1798648479
+  },
+  "312|Total Sets | Under 3.5 Sets": {
+    "odd": 2.75,
+    "ts": 1798648479
+  },
+  "312|Total Sets | Under 4.5 Sets": {
+    "odd": 1.38,
+    "ts": 1798648479
+  },
+  "312|Set Handicap | Home -1.5 Sets": {
+    "odd": 1.89,
+    "ts": 1798648479
+  },
+  "312|Set Handicap | Away +1.5 Sets": {
+    "odd": 1.77,
+    "ts": 1798648479
+  },
+  "312|Set Handicap | Away +2.5 Sets": {
+    "odd": 1.23,
+    "ts": 1798648479
+  },
+  "313|Moneyline | Home ML": {
+    "odd": 2.18,
+    "ts": 1798648480
+  },
+  "313|Moneyline | Away ML": {
+    "odd": 1.62,
+    "ts": 1798648480
+  },
+  "313|Total Sets | Over 3.5 Sets": {
+    "odd": 1.33,
+    "ts": 1798648480
+  },
+  "313|Total Sets | Over 4.5 Sets": {
+    "odd": 2.57,
+    "ts": 1798648480
+  },
+  "313|Total Sets | Under 3.5 Sets": {
+    "odd": 2.93,
+    "ts": 1798648480
+  },
+  "313|Total Sets | Under 4.5 Sets": {
+    "odd": 1.42,
+    "ts": 1798648480
+  },
+  "313|Set Handicap | Home -1.5 Sets": {
+    "odd": 3.28,
+    "ts": 1798648480
+  },
+  "313|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.55,
+    "ts": 1798648480
+  },
+  "313|Set Handicap | Away -1.5 Sets": {
+    "odd": 2.23,
+    "ts": 1798648480
+  },
+  "313|Set Handicap | Away +1.5 Sets": {
+    "odd": 1.27,
+    "ts": 1798648480
   }
 }
