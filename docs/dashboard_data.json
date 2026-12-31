@@ -1,20 +1,20 @@
 {
-  "updated_at": "2027-01-01 12:33 AM IST",
+  "updated_at": "2027-01-01 01:01 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6446.2,
-  "locked_stake": 255.0,
+  "bankroll": 6191.2,
+  "locked_stake": 0,
   "free_cash": 6191.2,
   "scoreboard": {
     "all": {
       "total": 26,
-      "pending": 1,
+      "pending": 0,
       "won": 18,
-      "lost": 7,
-      "settled": 25,
-      "wr": 72.0,
-      "staked": 6005.0,
-      "net": 646.1999999999998,
-      "roi": 10.761032472939213
+      "lost": 8,
+      "settled": 26,
+      "wr": 69.23076923076923,
+      "staked": 6260.0,
+      "net": 391.1999999999998,
+      "roi": 6.249201277955269
     },
     "today": {
       "total": 0,
@@ -41,14 +41,14 @@
       },
       "MID": {
         "total": 16,
-        "pending": 1,
+        "pending": 0,
         "won": 11,
-        "lost": 4,
-        "settled": 15,
-        "wr": 73.33333333333333,
-        "staked": 3410.0,
-        "net": -32.5,
-        "roi": -0.9530791788856305
+        "lost": 5,
+        "settled": 16,
+        "wr": 68.75,
+        "staked": 3665.0,
+        "net": -287.5,
+        "roi": -7.844474761255116
       },
       "VALUE": {
         "total": 7,
@@ -63,7 +63,8 @@
       }
     }
   },
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": 26,
       "created_at": "2026-12-31 22:35:21",
@@ -84,7 +85,10 @@
           "Outcome": "Away +2.5 Sets",
           "Bookie Odds": 1.38,
           "Fair Odds": 1.28,
-          "EV %": 7.5
+          "EV %": 7.5,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "00:15 IST"
         }
       ],
       "combined_odds": 1.38,
@@ -94,12 +98,10 @@
       "v12_prob": 77.9,
       "v11_prob": 77.9,
       "v10_prob": 77.9,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -255.0
+    },
     {
       "id": 25,
       "created_at": "2026-12-31 19:06:01",
