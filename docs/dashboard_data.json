@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-31 05:31 PM IST",
+  "updated_at": "2026-12-31 06:01 PM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 6324.25,
-  "locked_stake": 255.0,
-  "free_cash": 6069.25,
+  "locked_stake": 475.0,
+  "free_cash": 5849.25,
   "scoreboard": {
     "all": {
-      "total": 21,
-      "pending": 1,
+      "total": 22,
+      "pending": 2,
       "won": 15,
       "lost": 5,
       "settled": 20,
@@ -17,8 +17,8 @@
       "roi": 10.921874999999995
     },
     "today": {
-      "total": 5,
-      "pending": 1,
+      "total": 6,
+      "pending": 2,
       "won": 3,
       "lost": 1,
       "settled": 4,
@@ -51,8 +51,8 @@
         "roi": 14.871455576559548
       },
       "VALUE": {
-        "total": 5,
-        "pending": 0,
+        "total": 6,
+        "pending": 1,
         "won": 2,
         "lost": 3,
         "settled": 5,
@@ -64,6 +64,40 @@
     }
   },
   "pending": [
+    {
+      "id": 22,
+      "created_at": "2026-12-31 18:04:53",
+      "match_date": "2026-12-31",
+      "scan_slot": "06:01 PM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B+C) | Away ML @ 2.33x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|563|Moneyline | Away ML",
+          "Match ID": 563,
+          "Game ID": "783680437",
+          "Start TS": 1798721700,
+          "Match Date": "2026-12-31",
+          "IST Time": "18:25 IST",
+          "League": "Setka Cup",
+          "Match": "Vadim Reva vs Andrey Sydorenko 1979",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.33,
+          "Fair Odds": 2.07,
+          "EV %": 12.74
+        }
+      ],
+      "combined_odds": 2.33,
+      "stake": 220.0,
+      "v14_prob": 48.39,
+      "v13_prob": 48.39,
+      "v12_prob": 48.39,
+      "v11_prob": 48.39,
+      "v10_prob": 48.39,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 21,
       "created_at": "2026-12-31 15:34:51",
