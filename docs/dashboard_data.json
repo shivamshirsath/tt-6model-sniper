@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 01:01 AM IST",
+  "updated_at": "2027-01-01 01:31 AM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 6191.2,
-  "locked_stake": 0,
-  "free_cash": 6191.2,
+  "locked_stake": 215.0,
+  "free_cash": 5976.2,
   "scoreboard": {
     "all": {
-      "total": 26,
-      "pending": 0,
+      "total": 27,
+      "pending": 1,
       "won": 18,
       "lost": 8,
       "settled": 26,
@@ -17,8 +17,8 @@
       "roi": 6.249201277955269
     },
     "today": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -51,8 +51,8 @@
         "roi": -7.844474761255116
       },
       "VALUE": {
-        "total": 7,
-        "pending": 0,
+        "total": 8,
+        "pending": 1,
         "won": 4,
         "lost": 3,
         "settled": 7,
@@ -63,7 +63,42 @@
       }
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 27,
+      "created_at": "2027-01-01 01:34:04",
+      "match_date": "2027-01-01",
+      "scan_slot": "01:31 AM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B+C) | Away ML @ 2.2x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|715|Moneyline | Away ML",
+          "Match ID": 715,
+          "Game ID": "783723465",
+          "Start TS": 1798756500,
+          "Match Date": "2027-01-01",
+          "IST Time": "04:05 IST",
+          "League": "Setka Cup",
+          "Match": "Dmitriy Kim vs Mykola Polysynskyi",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.2,
+          "Fair Odds": 1.91,
+          "EV %": 15.08
+        }
+      ],
+      "combined_odds": 2.2,
+      "stake": 215.0,
+      "v14_prob": 52.31,
+      "v13_prob": 52.31,
+      "v12_prob": 52.31,
+      "v11_prob": 52.31,
+      "v10_prob": 52.31,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 26,
