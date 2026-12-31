@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-31 03:01 PM IST",
+  "updated_at": "2026-12-31 03:31 PM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 6324.25,
-  "locked_stake": 0,
-  "free_cash": 6324.25,
+  "locked_stake": 255.0,
+  "free_cash": 6069.25,
   "scoreboard": {
     "all": {
-      "total": 20,
-      "pending": 0,
+      "total": 21,
+      "pending": 1,
       "won": 15,
       "lost": 5,
       "settled": 20,
@@ -17,8 +17,8 @@
       "roi": 10.921874999999995
     },
     "today": {
-      "total": 4,
-      "pending": 0,
+      "total": 5,
+      "pending": 1,
       "won": 3,
       "lost": 1,
       "settled": 4,
@@ -40,8 +40,8 @@
         "roi": 19.66086956521739
       },
       "MID": {
-        "total": 12,
-        "pending": 0,
+        "total": 13,
+        "pending": 1,
         "won": 10,
         "lost": 2,
         "settled": 12,
@@ -63,7 +63,42 @@
       }
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 21,
+      "created_at": "2026-12-31 15:34:51",
+      "match_date": "2026-12-31",
+      "scan_slot": "03:31 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Home +1.5 Sets @ 1.31x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|531|Set Handicap | Home +1.5 Sets",
+          "Match ID": 531,
+          "Game ID": "783693270",
+          "Start TS": 1798722000,
+          "Match Date": "2026-12-31",
+          "IST Time": "18:30 IST",
+          "League": "Setka Cup",
+          "Match": "Maksym Tiutiunnyk vs Vadim Ishhuk",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 1.31,
+          "Fair Odds": 1.26,
+          "EV %": 3.82
+        }
+      ],
+      "combined_odds": 1.31,
+      "stake": 255.0,
+      "v14_prob": 79.26,
+      "v13_prob": 79.26,
+      "v12_prob": 79.26,
+      "v11_prob": 79.26,
+      "v10_prob": 79.26,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 20,
