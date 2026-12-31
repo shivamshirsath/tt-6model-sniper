@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-31 01:33 AM IST",
+  "updated_at": "2026-12-31 09:31 AM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6137.0,
+  "bankroll": 5902.0,
   "locked_stake": 235.0,
-  "free_cash": 5902.0,
+  "free_cash": 5667.0,
   "scoreboard": {
     "all": {
-      "total": 17,
+      "total": 18,
       "pending": 1,
       "won": 12,
-      "lost": 4,
-      "settled": 16,
-      "wr": 75.0,
-      "staked": 3885.0,
-      "net": 337.0000000000002,
-      "roi": 8.67438867438868
+      "lost": 5,
+      "settled": 17,
+      "wr": 70.58823529411765,
+      "staked": 4120.0,
+      "net": 102.00000000000023,
+      "roi": 2.4757281553398114
     },
     "today": {
-      "total": 1,
+      "total": 2,
       "pending": 1,
       "won": 0,
-      "lost": 0,
-      "settled": 0,
+      "lost": 1,
+      "settled": 1,
       "wr": 0.0,
-      "staked": 0,
-      "net": 0,
-      "roi": 0.0
+      "staked": 235.0,
+      "net": -235.0,
+      "roi": -100.0
     },
     "engines": {
       "SAFE": {
@@ -40,15 +40,15 @@
         "roi": 19.66086956521739
       },
       "MID": {
-        "total": 10,
+        "total": 11,
         "pending": 1,
         "won": 8,
-        "lost": 1,
-        "settled": 9,
-        "wr": 88.88888888888889,
-        "staked": 1935.0,
-        "net": 464.4,
-        "roi": 24.0
+        "lost": 2,
+        "settled": 10,
+        "wr": 80.0,
+        "staked": 2170.0,
+        "net": 229.39999999999998,
+        "roi": 10.571428571428571
       },
       "VALUE": {
         "total": 4,
@@ -64,6 +64,42 @@
     }
   },
   "pending": [
+    {
+      "id": 18,
+      "created_at": "2026-12-31 09:34:36",
+      "match_date": "2026-12-31",
+      "scan_slot": "09:31 AM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.33x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|373|Set Handicap | Away +2.5 Sets",
+          "Match ID": 373,
+          "Game ID": "783690749",
+          "Start TS": 1798692300,
+          "Match Date": "2026-12-31",
+          "IST Time": "10:15 IST",
+          "League": "Pro League",
+          "Match": "Aleksei Mikhailov vs Igor Meteleshko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.33,
+          "Fair Odds": 1.19,
+          "EV %": 11.72
+        }
+      ],
+      "combined_odds": 1.33,
+      "stake": 235.0,
+      "v14_prob": 84.0,
+      "v13_prob": 84.0,
+      "v12_prob": 84.0,
+      "v11_prob": 84.0,
+      "v10_prob": 84.0,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 17,
       "created_at": "2026-12-31 00:06:22",
@@ -84,7 +120,10 @@
           "Outcome": "Home +1.5 Sets",
           "Bookie Odds": 1.41,
           "Fair Odds": 1.33,
-          "EV %": 6.16
+          "EV %": 6.16,
+          "Actual Score": "1:3",
+          "Leg Result": "Lost",
+          "Result Time": "03:00 IST"
         }
       ],
       "combined_odds": 1.41,
@@ -94,12 +133,10 @@
       "v12_prob": 75.29,
       "v11_prob": 75.29,
       "v10_prob": 75.29,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -235.0
+    },
     {
       "id": 16,
       "created_at": "2026-12-30 23:35:47",
