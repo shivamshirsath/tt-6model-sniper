@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-31 10:31 PM IST",
+  "updated_at": "2026-12-31 11:01 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6362.05,
-  "locked_stake": 510.0,
-  "free_cash": 5852.05,
+  "bankroll": 6446.2,
+  "locked_stake": 255.0,
+  "free_cash": 6191.2,
   "scoreboard": {
     "all": {
       "total": 26,
-      "pending": 2,
-      "won": 17,
+      "pending": 1,
+      "won": 18,
       "lost": 7,
-      "settled": 24,
-      "wr": 70.83333333333334,
-      "staked": 5750.0,
-      "net": 562.0499999999997,
-      "roi": 9.774782608695649
+      "settled": 25,
+      "wr": 72.0,
+      "staked": 6005.0,
+      "net": 646.1999999999998,
+      "roi": 10.761032472939213
     },
     "today": {
       "total": 10,
-      "pending": 2,
-      "won": 5,
+      "pending": 1,
+      "won": 6,
       "lost": 3,
-      "settled": 8,
-      "wr": 62.5,
-      "staked": 1865.0,
-      "net": 225.04999999999995,
-      "roi": 12.067024128686326
+      "settled": 9,
+      "wr": 66.66666666666666,
+      "staked": 2120.0,
+      "net": 309.20000000000005,
+      "roi": 14.584905660377363
     },
     "engines": {
       "SAFE": {
@@ -41,14 +41,14 @@
       },
       "MID": {
         "total": 16,
-        "pending": 2,
-        "won": 10,
+        "pending": 1,
+        "won": 11,
         "lost": 4,
-        "settled": 14,
-        "wr": 71.42857142857143,
-        "staked": 3155.0,
-        "net": -116.64999999999998,
-        "roi": -3.6973058637083986
+        "settled": 15,
+        "wr": 73.33333333333333,
+        "staked": 3410.0,
+        "net": -32.5,
+        "roi": -0.9530791788856305
       },
       "VALUE": {
         "total": 7,
@@ -97,40 +97,6 @@
       "result": "Pending",
       "payout": 0.0,
       "net_profit": 0.0
-    },
-    {
-      "id": 24,
-      "created_at": "2026-12-31 18:35:40",
-      "match_date": "2026-12-31",
-      "scan_slot": "06:31 PM IST",
-      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.33x",
-      "legs": [
-        {
-          "Pick Key": "E2MID|594|Set Handicap | Away +2.5 Sets",
-          "Match ID": 594,
-          "Game ID": "783611454",
-          "Start TS": 1798732800,
-          "Match Date": "2026-12-31",
-          "IST Time": "21:30 IST",
-          "League": "Pro League. Minsk",
-          "Match": "Vadim Nekhvedovich vs Dmitriy Romanenko",
-          "Market": "Set Handicap",
-          "Outcome": "Away +2.5 Sets",
-          "Bookie Odds": 1.33,
-          "Fair Odds": 1.28,
-          "EV %": 4.31
-        }
-      ],
-      "combined_odds": 1.33,
-      "stake": 255.0,
-      "v14_prob": 78.43,
-      "v13_prob": 78.43,
-      "v12_prob": 78.43,
-      "v11_prob": 78.43,
-      "v10_prob": 78.43,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
     }
   ],
   "history": [
@@ -170,6 +136,43 @@
       "result": "Lost",
       "payout": 0.0,
       "net_profit": -255.0
+    },
+    {
+      "id": 24,
+      "created_at": "2026-12-31 18:35:40",
+      "match_date": "2026-12-31",
+      "scan_slot": "06:31 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.33x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|594|Set Handicap | Away +2.5 Sets",
+          "Match ID": 594,
+          "Game ID": "783611454",
+          "Start TS": 1798732800,
+          "Match Date": "2026-12-31",
+          "IST Time": "21:30 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Vadim Nekhvedovich vs Dmitriy Romanenko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.33,
+          "Fair Odds": 1.28,
+          "EV %": 4.31,
+          "Actual Score": "1:3",
+          "Leg Result": "Won",
+          "Result Time": "21:45 IST"
+        }
+      ],
+      "combined_odds": 1.33,
+      "stake": 255.0,
+      "v14_prob": 78.43,
+      "v13_prob": 78.43,
+      "v12_prob": 78.43,
+      "v11_prob": 78.43,
+      "v10_prob": 78.43,
+      "result": "Won",
+      "payout": 339.15,
+      "net_profit": 84.15
     },
     {
       "id": 23,
