@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-31 06:01 PM IST",
+  "updated_at": "2026-12-31 06:31 PM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 6324.25,
-  "locked_stake": 475.0,
-  "free_cash": 5849.25,
+  "locked_stake": 950.0,
+  "free_cash": 5374.25,
   "scoreboard": {
     "all": {
-      "total": 22,
-      "pending": 2,
+      "total": 24,
+      "pending": 4,
       "won": 15,
       "lost": 5,
       "settled": 20,
@@ -17,8 +17,8 @@
       "roi": 10.921874999999995
     },
     "today": {
-      "total": 6,
-      "pending": 2,
+      "total": 8,
+      "pending": 4,
       "won": 3,
       "lost": 1,
       "settled": 4,
@@ -40,8 +40,8 @@
         "roi": 19.66086956521739
       },
       "MID": {
-        "total": 13,
-        "pending": 1,
+        "total": 14,
+        "pending": 2,
         "won": 10,
         "lost": 2,
         "settled": 12,
@@ -51,8 +51,8 @@
         "roi": 14.871455576559548
       },
       "VALUE": {
-        "total": 6,
-        "pending": 1,
+        "total": 7,
+        "pending": 2,
         "won": 2,
         "lost": 3,
         "settled": 5,
@@ -64,6 +64,74 @@
     }
   },
   "pending": [
+    {
+      "id": 24,
+      "created_at": "2026-12-31 18:35:40",
+      "match_date": "2026-12-31",
+      "scan_slot": "06:31 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.33x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|594|Set Handicap | Away +2.5 Sets",
+          "Match ID": 594,
+          "Game ID": "783611454",
+          "Start TS": 1798732800,
+          "Match Date": "2026-12-31",
+          "IST Time": "21:30 IST",
+          "League": "Pro League. Minsk",
+          "Match": "Vadim Nekhvedovich vs Dmitriy Romanenko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.33,
+          "Fair Odds": 1.28,
+          "EV %": 4.31
+        }
+      ],
+      "combined_odds": 1.33,
+      "stake": 255.0,
+      "v14_prob": 78.43,
+      "v13_prob": 78.43,
+      "v12_prob": 78.43,
+      "v11_prob": 78.43,
+      "v10_prob": 78.43,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 23,
+      "created_at": "2026-12-31 18:35:31",
+      "match_date": "2026-12-31",
+      "scan_slot": "06:31 PM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B) | Away ML @ 2.16x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|553|Moneyline | Away ML",
+          "Match ID": 553,
+          "Game ID": "783681234",
+          "Start TS": 1798725300,
+          "Match Date": "2026-12-31",
+          "IST Time": "19:25 IST",
+          "League": "Setka Cup",
+          "Match": "Valeriy Lukianovich vs Viktor Leonov",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.16,
+          "Fair Odds": 2.06,
+          "EV %": 5.02
+        }
+      ],
+      "combined_odds": 2.16,
+      "stake": 220.0,
+      "v14_prob": 48.62,
+      "v13_prob": 48.62,
+      "v12_prob": 48.62,
+      "v11_prob": 48.62,
+      "v10_prob": 48.62,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 22,
       "created_at": "2026-12-31 18:04:53",
