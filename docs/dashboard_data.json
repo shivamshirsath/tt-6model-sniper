@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-31 09:31 AM IST",
+  "updated_at": "2026-12-31 10:01 AM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 5902.0,
-  "locked_stake": 235.0,
-  "free_cash": 5667.0,
+  "locked_stake": 440.0,
+  "free_cash": 5462.0,
   "scoreboard": {
     "all": {
-      "total": 18,
-      "pending": 1,
+      "total": 19,
+      "pending": 2,
       "won": 12,
       "lost": 5,
       "settled": 17,
@@ -17,8 +17,8 @@
       "roi": 2.4757281553398114
     },
     "today": {
-      "total": 2,
-      "pending": 1,
+      "total": 3,
+      "pending": 2,
       "won": 0,
       "lost": 1,
       "settled": 1,
@@ -51,8 +51,8 @@
         "roi": 10.571428571428571
       },
       "VALUE": {
-        "total": 4,
-        "pending": 0,
+        "total": 5,
+        "pending": 1,
         "won": 1,
         "lost": 3,
         "settled": 4,
@@ -64,6 +64,40 @@
     }
   },
   "pending": [
+    {
+      "id": 19,
+      "created_at": "2026-12-31 10:03:38",
+      "match_date": "2026-12-31",
+      "scan_slot": "10:01 AM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B+C) | Away ML @ 2.26x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|407|Moneyline | Away ML",
+          "Match ID": 407,
+          "Game ID": "783705460",
+          "Start TS": 1798700700,
+          "Match Date": "2026-12-31",
+          "IST Time": "12:35 IST",
+          "League": "Setka Cup",
+          "Match": "Sergey Maximiv vs Igor Sukovaty",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.26,
+          "Fair Odds": 2.01,
+          "EV %": 12.48
+        }
+      ],
+      "combined_odds": 2.26,
+      "stake": 205.0,
+      "v14_prob": 49.77,
+      "v13_prob": 49.77,
+      "v12_prob": 49.77,
+      "v11_prob": 49.77,
+      "v10_prob": 49.77,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
     {
       "id": 18,
       "created_at": "2026-12-31 09:34:36",
