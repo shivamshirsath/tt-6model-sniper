@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-31 02:01 PM IST",
+  "updated_at": "2026-12-31 02:31 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6237.85,
-  "locked_stake": 240.0,
-  "free_cash": 5997.85,
+  "bankroll": 6324.25,
+  "locked_stake": 0,
+  "free_cash": 6324.25,
   "scoreboard": {
     "all": {
       "total": 20,
-      "pending": 1,
-      "won": 14,
+      "pending": 0,
+      "won": 15,
       "lost": 5,
-      "settled": 19,
-      "wr": 73.68421052631578,
-      "staked": 4560.0,
-      "net": 437.8499999999999,
-      "roi": 9.601973684210524
+      "settled": 20,
+      "wr": 75.0,
+      "staked": 4800.0,
+      "net": 524.2499999999998,
+      "roi": 10.921874999999995
     },
     "today": {
       "total": 4,
-      "pending": 1,
-      "won": 2,
+      "pending": 0,
+      "won": 3,
       "lost": 1,
-      "settled": 3,
-      "wr": 66.66666666666666,
-      "staked": 675.0,
-      "net": 100.85000000000002,
-      "roi": 14.940740740740743
+      "settled": 4,
+      "wr": 75.0,
+      "staked": 915.0,
+      "net": 187.25000000000006,
+      "roi": 20.464480874316944
     },
     "engines": {
       "SAFE": {
@@ -41,14 +41,14 @@
       },
       "MID": {
         "total": 12,
-        "pending": 1,
-        "won": 9,
+        "pending": 0,
+        "won": 10,
         "lost": 2,
-        "settled": 11,
-        "wr": 81.81818181818183,
-        "staked": 2405.0,
-        "net": 306.94999999999993,
-        "roi": 12.76299376299376
+        "settled": 12,
+        "wr": 83.33333333333334,
+        "staked": 2645.0,
+        "net": 393.35,
+        "roi": 14.871455576559548
       },
       "VALUE": {
         "total": 5,
@@ -63,7 +63,8 @@
       }
     }
   },
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": 20,
       "created_at": "2026-12-31 11:05:33",
@@ -84,7 +85,10 @@
           "Outcome": "Away +2.5 Sets",
           "Bookie Odds": 1.36,
           "Fair Odds": 1.23,
-          "EV %": 10.35
+          "EV %": 10.35,
+          "Actual Score": "3:1",
+          "Leg Result": "Won",
+          "Result Time": "13:45 IST"
         }
       ],
       "combined_odds": 1.36,
@@ -94,12 +98,10 @@
       "v12_prob": 81.14,
       "v11_prob": 81.14,
       "v10_prob": 81.14,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "result": "Won",
+      "payout": 326.4,
+      "net_profit": 86.4
+    },
     {
       "id": 19,
       "created_at": "2026-12-31 10:03:38",
