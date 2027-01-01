@@ -1,31 +1,31 @@
 {
-  "updated_at": "2027-01-01 01:05 PM IST",
+  "updated_at": "2027-01-01 01:35 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6449.2,
-  "locked_stake": 225.0,
-  "free_cash": 6224.2,
+  "bankroll": 6224.2,
+  "locked_stake": 250.0,
+  "free_cash": 5974.2,
   "scoreboard": {
     "all": {
-      "total": 28,
+      "total": 29,
       "pending": 1,
       "won": 19,
-      "lost": 8,
-      "settled": 27,
-      "wr": 70.37037037037037,
-      "staked": 6475.0,
-      "net": 649.1999999999998,
-      "roi": 10.026254826254824
+      "lost": 9,
+      "settled": 28,
+      "wr": 67.85714285714286,
+      "staked": 6700.0,
+      "net": 424.1999999999998,
+      "roi": 6.331343283582087
     },
     "today": {
-      "total": 2,
+      "total": 3,
       "pending": 1,
       "won": 1,
-      "lost": 0,
-      "settled": 1,
-      "wr": 100.0,
-      "staked": 215.0,
-      "net": 258.0,
-      "roi": 120.0
+      "lost": 1,
+      "settled": 2,
+      "wr": 50.0,
+      "staked": 440.0,
+      "net": 33.0,
+      "roi": 7.5
     },
     "engines": {
       "SAFE": {
@@ -40,8 +40,8 @@
         "roi": 19.66086956521739
       },
       "MID": {
-        "total": 16,
-        "pending": 0,
+        "total": 17,
+        "pending": 1,
         "won": 11,
         "lost": 5,
         "settled": 16,
@@ -52,18 +52,54 @@
       },
       "VALUE": {
         "total": 9,
-        "pending": 1,
+        "pending": 0,
         "won": 5,
-        "lost": 3,
-        "settled": 8,
-        "wr": 62.5,
-        "staked": 1660.0,
-        "net": 710.6000000000001,
-        "roi": 42.80722891566266
+        "lost": 4,
+        "settled": 9,
+        "wr": 55.55555555555556,
+        "staked": 1885.0,
+        "net": 485.60000000000014,
+        "roi": 25.761273209549078
       }
     }
   },
   "pending": [
+    {
+      "id": 29,
+      "created_at": "2027-01-01 13:37:35",
+      "match_date": "2027-01-01",
+      "scan_slot": "01:35 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.31x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|777|Set Handicap | Away +2.5 Sets",
+          "Match ID": 777,
+          "Game ID": "783913548",
+          "Start TS": 1798791900,
+          "Match Date": "2027-01-01",
+          "IST Time": "13:55 IST",
+          "League": "Setka Cup",
+          "Match": "Valentin Lobas vs Danylo Us",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.31,
+          "Fair Odds": 1.25,
+          "EV %": 4.67
+        }
+      ],
+      "combined_odds": 1.31,
+      "stake": 250.0,
+      "v14_prob": 79.9,
+      "v13_prob": 79.9,
+      "v12_prob": 79.9,
+      "v11_prob": 79.9,
+      "v10_prob": 79.9,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 28,
       "created_at": "2027-01-01 12:07:31",
@@ -84,7 +120,10 @@
           "Outcome": "Away ML",
           "Bookie Odds": 2.13,
           "Fair Odds": 1.95,
-          "EV %": 9.07
+          "EV %": 9.07,
+          "Actual Score": "3:1",
+          "Leg Result": "Lost",
+          "Result Time": "12:25 IST"
         }
       ],
       "combined_odds": 2.13,
@@ -94,12 +133,10 @@
       "v12_prob": 51.21,
       "v11_prob": 51.21,
       "v10_prob": 51.21,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -225.0
+    },
     {
       "id": 27,
       "created_at": "2027-01-01 01:34:04",
