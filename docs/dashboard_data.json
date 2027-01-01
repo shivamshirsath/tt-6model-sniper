@@ -1,31 +1,31 @@
 {
-  "updated_at": "2027-01-01 05:35 PM IST",
+  "updated_at": "2027-01-01 06:04 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 5734.2,
-  "locked_stake": 200.0,
+  "bankroll": 5534.2,
+  "locked_stake": 0,
   "free_cash": 5534.2,
   "scoreboard": {
     "all": {
       "total": 31,
-      "pending": 1,
+      "pending": 0,
       "won": 19,
-      "lost": 11,
-      "settled": 30,
-      "wr": 63.33333333333333,
-      "staked": 7190.0,
-      "net": -65.80000000000018,
-      "roi": -0.9151599443671792
+      "lost": 12,
+      "settled": 31,
+      "wr": 61.29032258064516,
+      "staked": 7390.0,
+      "net": -265.8000000000002,
+      "roi": -3.5967523680649554
     },
     "today": {
       "total": 5,
-      "pending": 1,
+      "pending": 0,
       "won": 1,
-      "lost": 3,
-      "settled": 4,
-      "wr": 25.0,
-      "staked": 930.0,
-      "net": -457.0,
-      "roi": -49.13978494623656
+      "lost": 4,
+      "settled": 5,
+      "wr": 20.0,
+      "staked": 1130.0,
+      "net": -657.0,
+      "roi": -58.14159292035398
     },
     "engines": {
       "SAFE": {
@@ -52,18 +52,19 @@
       },
       "VALUE": {
         "total": 10,
-        "pending": 1,
+        "pending": 0,
         "won": 5,
-        "lost": 4,
-        "settled": 9,
-        "wr": 55.55555555555556,
-        "staked": 1885.0,
-        "net": 485.60000000000014,
-        "roi": 25.761273209549078
+        "lost": 5,
+        "settled": 10,
+        "wr": 50.0,
+        "staked": 2085.0,
+        "net": 285.60000000000014,
+        "roi": 13.697841726618712
       }
     }
   },
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": 31,
       "created_at": "2027-01-01 17:08:25",
@@ -84,7 +85,10 @@
           "Outcome": "Away ML",
           "Bookie Odds": 2.28,
           "Fair Odds": 2.11,
-          "EV %": 8.24
+          "EV %": 8.24,
+          "Actual Score": "3:2",
+          "Leg Result": "Lost",
+          "Result Time": "17:35 IST"
         }
       ],
       "combined_odds": 2.28,
@@ -94,12 +98,10 @@
       "v12_prob": 47.47,
       "v11_prob": 47.47,
       "v10_prob": 47.47,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -200.0
+    },
     {
       "id": 30,
       "created_at": "2027-01-01 14:37:58",
