@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 09:04 PM IST",
+  "updated_at": "2027-01-01 09:34 PM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 5534.2,
-  "locked_stake": 0,
-  "free_cash": 5534.2,
+  "locked_stake": 440.0,
+  "free_cash": 5094.2,
   "scoreboard": {
     "all": {
-      "total": 31,
-      "pending": 0,
+      "total": 33,
+      "pending": 2,
       "won": 19,
       "lost": 12,
       "settled": 31,
@@ -17,8 +17,8 @@
       "roi": -3.5967523680649554
     },
     "today": {
-      "total": 5,
-      "pending": 0,
+      "total": 7,
+      "pending": 2,
       "won": 1,
       "lost": 4,
       "settled": 5,
@@ -40,8 +40,8 @@
         "roi": 19.66086956521739
       },
       "MID": {
-        "total": 18,
-        "pending": 0,
+        "total": 20,
+        "pending": 2,
         "won": 11,
         "lost": 7,
         "settled": 18,
@@ -63,7 +63,76 @@
       }
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 33,
+      "created_at": "2027-01-01 21:37:21",
+      "match_date": "2027-01-01",
+      "scan_slot": "09:34 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +1.5 Sets @ 1.44x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|911|Set Handicap | Away +1.5 Sets",
+          "Match ID": 911,
+          "Game ID": "783914718",
+          "Start TS": 1798821000,
+          "Match Date": "2027-01-01",
+          "IST Time": "22:00 IST",
+          "League": "Setka Cup",
+          "Match": "Artem Yurkov vs Vitaly Maruschak S.",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 1.44,
+          "Fair Odds": 1.38,
+          "EV %": 4.25
+        }
+      ],
+      "combined_odds": 1.44,
+      "stake": 220.0,
+      "v14_prob": 72.39,
+      "v13_prob": 72.39,
+      "v12_prob": 72.39,
+      "v11_prob": 72.39,
+      "v10_prob": 72.39,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    },
+    {
+      "id": 32,
+      "created_at": "2027-01-01 21:37:19",
+      "match_date": "2027-01-01",
+      "scan_slot": "09:34 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Away +2.5 Sets @ 1.4x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|921|Set Handicap | Away +2.5 Sets",
+          "Match ID": 921,
+          "Game ID": "783915362",
+          "Start TS": 1798822800,
+          "Match Date": "2027-01-01",
+          "IST Time": "22:30 IST",
+          "League": "Setka Cup",
+          "Match": "Valentyn Kurliuk vs Sergey Goncharenko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +2.5 Sets",
+          "Bookie Odds": 1.4,
+          "Fair Odds": 1.32,
+          "EV %": 6.42
+        }
+      ],
+      "combined_odds": 1.4,
+      "stake": 220.0,
+      "v14_prob": 76.02,
+      "v13_prob": 76.02,
+      "v12_prob": 76.02,
+      "v11_prob": 76.02,
+      "v10_prob": 76.02,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 31,
