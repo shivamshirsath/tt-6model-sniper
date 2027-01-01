@@ -1,31 +1,31 @@
 {
-  "updated_at": "2027-01-01 02:05 PM IST",
+  "updated_at": "2027-01-01 02:35 PM IST",
   "strategy": "3engine_balanced_v18_v23",
-  "bankroll": 6224.2,
-  "locked_stake": 250.0,
-  "free_cash": 5974.2,
+  "bankroll": 5974.2,
+  "locked_stake": 240.0,
+  "free_cash": 5734.2,
   "scoreboard": {
     "all": {
-      "total": 29,
+      "total": 30,
       "pending": 1,
       "won": 19,
-      "lost": 9,
-      "settled": 28,
-      "wr": 67.85714285714286,
-      "staked": 6700.0,
-      "net": 424.1999999999998,
-      "roi": 6.331343283582087
+      "lost": 10,
+      "settled": 29,
+      "wr": 65.51724137931035,
+      "staked": 6950.0,
+      "net": 174.19999999999982,
+      "roi": 2.506474820143882
     },
     "today": {
-      "total": 3,
+      "total": 4,
       "pending": 1,
       "won": 1,
-      "lost": 1,
-      "settled": 2,
-      "wr": 50.0,
-      "staked": 440.0,
-      "net": 33.0,
-      "roi": 7.5
+      "lost": 2,
+      "settled": 3,
+      "wr": 33.33333333333333,
+      "staked": 690.0,
+      "net": -217.0,
+      "roi": -31.44927536231884
     },
     "engines": {
       "SAFE": {
@@ -40,15 +40,15 @@
         "roi": 19.66086956521739
       },
       "MID": {
-        "total": 17,
+        "total": 18,
         "pending": 1,
         "won": 11,
-        "lost": 5,
-        "settled": 16,
-        "wr": 68.75,
-        "staked": 3665.0,
-        "net": -287.5,
-        "roi": -7.844474761255116
+        "lost": 6,
+        "settled": 17,
+        "wr": 64.70588235294117,
+        "staked": 3915.0,
+        "net": -537.5,
+        "roi": -13.729246487867178
       },
       "VALUE": {
         "total": 9,
@@ -64,6 +64,42 @@
     }
   },
   "pending": [
+    {
+      "id": 30,
+      "created_at": "2027-01-01 14:37:58",
+      "match_date": "2027-01-01",
+      "scan_slot": "02:35 PM IST",
+      "slip_title": "\u26a1 E2 MID (V19-V22) | Home +1.5 Sets @ 1.36x",
+      "legs": [
+        {
+          "Pick Key": "E2MID|819|Set Handicap | Home +1.5 Sets",
+          "Match ID": 819,
+          "Game ID": "783914243",
+          "Start TS": 1798801500,
+          "Match Date": "2027-01-01",
+          "IST Time": "16:35 IST",
+          "League": "Setka Cup",
+          "Match": "Ivan Efimenko vs Andrii Droshchynskyi",
+          "Market": "Set Handicap",
+          "Outcome": "Home +1.5 Sets",
+          "Bookie Odds": 1.36,
+          "Fair Odds": 1.29,
+          "EV %": 5.44
+        }
+      ],
+      "combined_odds": 1.36,
+      "stake": 240.0,
+      "v14_prob": 77.53,
+      "v13_prob": 77.53,
+      "v12_prob": 77.53,
+      "v11_prob": 77.53,
+      "v10_prob": 77.53,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
+  "history": [
     {
       "id": 29,
       "created_at": "2027-01-01 13:37:35",
@@ -84,7 +120,10 @@
           "Outcome": "Away +2.5 Sets",
           "Bookie Odds": 1.31,
           "Fair Odds": 1.25,
-          "EV %": 4.67
+          "EV %": 4.67,
+          "Actual Score": "3:0",
+          "Leg Result": "Lost",
+          "Result Time": "13:55 IST"
         }
       ],
       "combined_odds": 1.31,
@@ -94,12 +133,10 @@
       "v12_prob": 79.9,
       "v11_prob": 79.9,
       "v10_prob": 79.9,
-      "result": "Pending",
+      "result": "Lost",
       "payout": 0.0,
-      "net_profit": 0.0
-    }
-  ],
-  "history": [
+      "net_profit": -250.0
+    },
     {
       "id": 28,
       "created_at": "2027-01-01 12:07:31",
