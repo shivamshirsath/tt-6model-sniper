@@ -38054,5 +38054,193 @@
   "963|Set Handicap | Away +2.5 Sets": {
     "odd": 1.28,
     "ts": 1798828552
+  },
+  "964|Moneyline | Home ML": {
+    "odd": 1.22,
+    "ts": 1798830357
+  },
+  "964|Moneyline | Away ML": {
+    "odd": 3.91,
+    "ts": 1798830357
+  },
+  "964|Total Sets | Over 3.5 Sets": {
+    "odd": 1.48,
+    "ts": 1798830357
+  },
+  "964|Total Sets | Over 4.5 Sets": {
+    "odd": 3.14,
+    "ts": 1798830357
+  },
+  "964|Total Sets | Under 3.5 Sets": {
+    "odd": 2.4,
+    "ts": 1798830357
+  },
+  "964|Total Sets | Under 4.5 Sets": {
+    "odd": 1.29,
+    "ts": 1798830357
+  },
+  "964|Set Handicap | Home -1.5 Sets": {
+    "odd": 1.54,
+    "ts": 1798830357
+  },
+  "964|Set Handicap | Away +1.5 Sets": {
+    "odd": 2.25,
+    "ts": 1798830357
+  },
+  "964|Set Handicap | Away +2.5 Sets": {
+    "odd": 1.38,
+    "ts": 1798830357
+  },
+  "965|Moneyline | Home ML": {
+    "odd": 2.63,
+    "ts": 1798830357
+  },
+  "965|Moneyline | Away ML": {
+    "odd": 1.44,
+    "ts": 1798830357
+  },
+  "965|Total Sets | Over 3.5 Sets": {
+    "odd": 1.36,
+    "ts": 1798830357
+  },
+  "965|Total Sets | Over 4.5 Sets": {
+    "odd": 2.67,
+    "ts": 1798830357
+  },
+  "965|Total Sets | Under 3.5 Sets": {
+    "odd": 2.79,
+    "ts": 1798830357
+  },
+  "965|Total Sets | Under 4.5 Sets": {
+    "odd": 1.39,
+    "ts": 1798830357
+  },
+  "965|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.72,
+    "ts": 1798830357
+  },
+  "965|Set Handicap | Home +2.5 Sets": {
+    "odd": 1.22,
+    "ts": 1798830357
+  },
+  "965|Set Handicap | Away -1.5 Sets": {
+    "odd": 1.95,
+    "ts": 1798830357
+  },
+  "966|Moneyline | Home ML": {
+    "odd": 2.59,
+    "ts": 1798830358
+  },
+  "966|Moneyline | Away ML": {
+    "odd": 1.45,
+    "ts": 1798830358
+  },
+  "966|Total Sets | Over 3.5 Sets": {
+    "odd": 1.36,
+    "ts": 1798830358
+  },
+  "966|Total Sets | Over 4.5 Sets": {
+    "odd": 2.67,
+    "ts": 1798830358
+  },
+  "966|Total Sets | Under 3.5 Sets": {
+    "odd": 2.79,
+    "ts": 1798830358
+  },
+  "966|Total Sets | Under 4.5 Sets": {
+    "odd": 1.39,
+    "ts": 1798830358
+  },
+  "966|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.72,
+    "ts": 1798830358
+  },
+  "966|Set Handicap | Home +2.5 Sets": {
+    "odd": 1.22,
+    "ts": 1798830358
+  },
+  "966|Set Handicap | Away -1.5 Sets": {
+    "odd": 1.95,
+    "ts": 1798830358
+  },
+  "967|Moneyline | Home ML": {
+    "odd": 1.72,
+    "ts": 1798830358
+  },
+  "967|Moneyline | Away ML": {
+    "odd": 2.0,
+    "ts": 1798830358
+  },
+  "967|Total Sets | Over 3.5 Sets": {
+    "odd": 1.32,
+    "ts": 1798830358
+  },
+  "967|Total Sets | Over 4.5 Sets": {
+    "odd": 2.57,
+    "ts": 1798830358
+  },
+  "967|Total Sets | Under 3.5 Sets": {
+    "odd": 2.98,
+    "ts": 1798830358
+  },
+  "967|Total Sets | Under 4.5 Sets": {
+    "odd": 1.42,
+    "ts": 1798830358
+  },
+  "967|Set Handicap | Home -1.5 Sets": {
+    "odd": 2.45,
+    "ts": 1798830358
+  },
+  "967|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.33,
+    "ts": 1798830358
+  },
+  "967|Set Handicap | Away -1.5 Sets": {
+    "odd": 2.93,
+    "ts": 1798830358
+  },
+  "967|Set Handicap | Away +1.5 Sets": {
+    "odd": 1.46,
+    "ts": 1798830358
+  },
+  "968|Moneyline | Home ML": {
+    "odd": 1.62,
+    "ts": 1798830359
+  },
+  "968|Moneyline | Away ML": {
+    "odd": 2.18,
+    "ts": 1798830359
+  },
+  "968|Total Sets | Over 3.5 Sets": {
+    "odd": 1.33,
+    "ts": 1798830359
+  },
+  "968|Total Sets | Over 4.5 Sets": {
+    "odd": 2.57,
+    "ts": 1798830359
+  },
+  "968|Total Sets | Under 3.5 Sets": {
+    "odd": 2.93,
+    "ts": 1798830359
+  },
+  "968|Total Sets | Under 4.5 Sets": {
+    "odd": 1.42,
+    "ts": 1798830359
+  },
+  "968|Set Handicap | Home -1.5 Sets": {
+    "odd": 2.25,
+    "ts": 1798830359
+  },
+  "968|Set Handicap | Home +1.5 Sets": {
+    "odd": 1.27,
+    "ts": 1798830359
+  },
+  "968|Set Handicap | Away -1.5 Sets": {
+    "odd": 3.28,
+    "ts": 1798830359
+  },
+  "968|Set Handicap | Away +1.5 Sets": {
+    "odd": 1.54,
+    "ts": 1798830359
   }
 }
