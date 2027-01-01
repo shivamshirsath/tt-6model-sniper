@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 11:34 PM IST",
+  "updated_at": "2027-01-02 12:04 AM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 5622.2,
   "locked_stake": 0,
@@ -17,15 +17,15 @@
       "roi": -2.33639947437583
     },
     "today": {
-      "total": 6,
+      "total": 0,
       "pending": 0,
-      "won": 2,
-      "lost": 4,
-      "settled": 6,
-      "wr": 33.33333333333333,
-      "staked": 1350.0,
-      "net": -569.0,
-      "roi": -42.148148148148145
+      "won": 0,
+      "lost": 0,
+      "settled": 0,
+      "wr": 0.0,
+      "staked": 0,
+      "net": 0,
+      "roi": 0.0
     },
     "engines": {
       "SAFE": {
