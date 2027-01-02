@@ -20801,6 +20801,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784198212,1798875300,Setka Cup. America,5,Vladislav Stukalov,Oleg Ponomarenko,1,3,75.0
 784197834,1798875360,Masters. Russia,7,Dmitry Volin,Valeriy Gorelov,0,4,66.0
 784199722,1798875900,Setka Cup. Prague,5,Mikhail Taranko,Stepan Kalensky,1,3,81.0
+784200920,1798875914,Masters. Belarus,7,Andrey Suprunyuk,Alexander Vasiliev,3,4,136.0
 784200494,1798876200,Setka Cup. Australia,5,Dmitry Kunchurov,Volodymyr Mykhalchenko,3,1,69.0
 784200162,1798876320,Masters. China,7,Li Hui,Jin De Shan,0,4,60.0
 784200399,1798876380,Masters. China,7,Guo Yi Ming,Yin Li Xin,4,1,105.0
@@ -20816,17 +20817,29 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784201930,1798876800,Setka Cup. Montreal,5,Alexander Levitsky 1963,Anton Danilov,0,3,54.0
 784201934,1798876800,Setka Cup. Africa,5,Yaroslav Kovshun,Bogdan Zaika,3,1,83.0
 784201937,1798876800,Setka Cup. Paris,5,Tomas Kanka,Tomas Hybl,1,3,75.0
+784203272,1798876892,Masters. Poland,7,Piotr Jasinski,Jan Glowczyk,2,4,121.0
 784202163,1798876920,Masters. Belarus,7,Dmitry Panasenko,Alexander Rakovich,4,0,69.0
 784201631,1798877040,Masters. Russia,7,Dmitry Volin,Rauf Huseynov,3,4,116.0
 784202649,1798877100,Setka Cup. America,5,Igor Burak,Sergei Baransky,0,3,66.0
 784202651,1798877100,Setka Cup. Beijing,5,Ivan Kozachuk,Denys Scherbak,3,1,72.0
+784206271,1798877400,Masters. Russia. Women,7,Anastasia Zorina,Daria Yuzhakova,4,1,102.0
 784203645,1798877520,Masters. Poland,7,Mateusz Perzanowski,Michal Derescevsky,4,2,112.0
 784202770,1798877700,Masters. Belarus,7,Vitaly Mager,Evgeny Khripach,4,1,85.0
 784203494,1798877700,Masters. China,7,Zhao Gong,Jin De Shan,4,1,87.0
 784204097,1798877700,Setka Cup. Prague,5,Petr Hlina,Mikhail Taranko,3,0,57.0
+784204201,1798878000,Masters. Poland,7,Piotr Kukkuk,Tomasz Kolenda,4,3,144.0
 784204560,1798878000,Masters. China,7,Guo Yi Ming,Tian Jian Hua,0,4,70.0
 784204861,1798878000,Setka Cup. Australia,5,Oleksandr Durduka,Pavel Bogdan,0,3,60.0
 784205794,1798878300,Setka Cup. London,5,Anatolii Nikolenko,Grigoriy Oliynik,3,0,53.0
+784205722,1798878420,Masters. Spain,7,Sergio Vega Silva,Antonio Cisneros Fernandez,4,1,89.0
+784206143,1798878480,Masters. Russia,7,Mikhail Davydov,Aleksandr Mamaev,4,1,96.0
+784206320,1798878600,Masters. Russia,7,Alexandr Shirshov,Dmitriy Makarov,2,4,112.0
 784206684,1798878600,Setka Cup. Rome,5,Denis Aldaev,Roman Boklag,3,0,49.0
+784206688,1798878600,Setka Cup. Montreal,5,Roman Sveshnikov,Stanislav Zherikhin,3,2,103.0
 784206691,1798878600,Setka Cup. Africa,5,Arsenyi Lobanov,Stepan Grigorenko,3,0,56.0
+784206696,1798878600,Setka Cup. Paris,5,Roman Merkl,Tomas Kanka,2,3,93.0
+784207096,1798878780,Masters. Belarus,7,Dmitry Panasenko,Andrey Grits,4,1,84.0
 784207587,1798878900,Setka Cup. America,5,Oleh Stopin,Vladimir Varchenko,0,3,55.0
+784207589,1798878900,Setka Cup. Beijing,5,Vadym Nechyporuk,Andrey Zenyuk,0,3,62.0
+784207941,1798879500,Masters. Belarus,7,Vitaly Mager,Dmitriy Leshkevich,1,4,89.0
+784209176,1798879500,Setka Cup. Prague,5,Karel Farsky,Stepan Kalensky,3,0,54.0
