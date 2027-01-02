@@ -21145,6 +21145,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784264151,1798898700,Setka Cup. Tokyo. Women,5,Anna Lapa,Ksenia Tymchenko,3,1,73.0
 784264961,1798899000,Setka Cup. Europe,5,Andrii Droshchynskyi,Maksym Tiutiunnyk,1,3,93.0
 784264933,1798899120,Masters. Poland,7,Filip Pawelec,Jakub Caban,4,2,111.0
+784264977,1798899300,CTT 21. World Championship,7,Dimitrij Ovtcharov,Robert Gardos,3,4,134.0
 784265791,1798899300,Setka Cup. Rio,5,Alexandru Duplii,Dmitriy Gribkov,3,1,84.0
 784265794,1798899300,Setka Cup. Prague,5,Adam Dvoracek,Filip Kubos,3,0,61.0
 784267137,1798899780,Masters. Russia,7,Tagir Batandaev,Gennadiy Kokov,4,1,92.0
@@ -21166,3 +21167,17 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784268799,1798900200,Masters. Russia,7,Daniil Bukreev,Alexander Gavyshev,0,4,96.0
 784269555,1798900500,Setka Cup. Tokyo. Women,5,Elena Bondareva,Margarita Gordiets,1,3,72.0
 784269556,1798900500,Setka Cup. Beijing,5,Orest Gura,Ruslan Haysenyuk,1,3,65.0
+784269714,1798900620,Masters. Russia,7,Arsentiy Turubanov,Nikita Kochetov,4,3,134.0
+784269587,1798900800,CTT 21. World Championship,7,Ma Long,Liam Pitchford,4,0,84.0
+784270297,1798900800,Setka Cup. Europe,5,Roman Pomin,Oleg Varlamov,3,2,109.0
+784270503,1798900860,Masters. Spain,7,Daniel Lopera Santa,Ivan Campana Gomez,4,1,92.0
+784271089,1798900980,Setka Cup. Rio,5,Anatolie Ivanov,Yurii Sarapanovschi,3,1,72.0
+784270187,1798901100,Masters. China,7,Su Jing Bo,Zuo Chang Sheng,4,0,80.0
+784271087,1798901100,Setka Cup. Prague,5,Jakub Nemecek Sr.,Marek Cizek,1,3,82.0
+784271829,1798901400,Masters. Russia,7,Gennadiy Kokov,Evgeny Dylykov,4,1,101.0
+784271879,1798901400,Masters. Poland,7,Marcin Jurkiewicz,Jakub Makutynowicz,4,1,96.0
+784272413,1798901640,Masters. Russia,7,Artyom Surin,Artem Makarychev,1,4,89.0
+784272912,1798901700,Setka Cup. Seoul,5,Artem Chepurnoy,Alexander Mishchenko,1,3,81.0
+784272916,1798901700,Setka Cup. London,5,Mikhail Dunas,Oleg Sapuzhak,3,1,72.0
+784275383,1798902000,Setka Cup. Montreal,5,Maksym Denysenko,Mihail Levytskyi,3,0,52.0
+784275390,1798902000,Setka Cup. Rome,5,Alexander Zhurba,Dmitry Neborak,3,0,54.0
