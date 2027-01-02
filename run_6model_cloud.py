@@ -4,6 +4,7 @@ Unified 3-Engine Balanced Cloud Runner (V18–V23 | Zero-Leakage | Shared ₹5,8
 - Engine 2 (MID   | 1.31–1.45x): V19+V20+V21+V22 (Prob>=65%, EV 3–15%, Std<=0.020, Gap<=2.0%) -> 4.0% Comp
 - Engine 3 (VALUE | 2.00–2.45x): HBC 6M Tier C (2+ Presets, Avg EV 5–22%, Std<=1.5%) -> 3.5% Comp
 Priority on match overlap: VALUE > SAFE > MID | Rounded to nearest ₹5 (min ₹50) | No Daily Stop-Loss
+[OFFLINE-PARITY MODE]: 35m kickoff window | No pending_players lockout | No odds drift | No watchlist delay
 """
 from __future__ import annotations
 
@@ -847,7 +848,8 @@ def build_3engine_picks(
     dates_check = [now_ist.strftime("%Y-%m-%d"), (now_ist + timedelta(days=1)).strftime("%Y-%m-%d")]
     now_ts = int(datetime.now(timezone.utc).timestamp())
     min_start_ts = now_ts + max(180, int(lead_mins) * 60)
-    max_start_ts = now_ts + int(window_hrs * 3600)
+    # OFFLINE PARITY: Bet only on final settled odds (<= 35 mins before kickoff)
+    max_start_ts = now_ts + 35 * 60
 
     used_mids, used_gids, pending_players = _get_used_matches_and_pending_players()
     seen_mids, ready_picks, recheck_picks = set(), [], []
@@ -874,8 +876,7 @@ def build_3engine_picks(
                 continue
 
             h_norm, a_norm = norm_player(m["home_team"]), norm_player(m["away_team"])
-            if h_norm in pending_players or a_norm in pending_players:
-                continue
+            # OFFLINE PARITY: pending_players lockout disabled
 
             # Run all 6 clean models (V18–V23) once per match
             model_mkts = {}
@@ -914,9 +915,7 @@ def build_3engine_picks(
                     b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
                     if not (2.00 <= b_odd <= 2.45):
                         continue
-                    drift = _get_odds_drift(open_odds_store, mid, u_key, b_odd)
-                    if drift > 0.00:
-                        continue
+                    # OFFLINE PARITY: odds drift gate disabled
 
                     e5_p = [model_mkts[t][out_lbl]["prob_pct"] / 100.0 for t in ELITE5]
                     i3_p = [model_mkts[t][out_lbl]["prob_pct"] / 100.0 for t in INDEP3]
@@ -989,8 +988,7 @@ def build_3engine_picks(
                     b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
                     if not (1.15 <= b_odd <= 1.30):
                         continue
-                    if _get_odds_drift(open_odds_store, mid, u_key, b_odd) >= 0.05:
-                        continue
+                    # OFFLINE PARITY: odds drift gate disabled
 
                     p18, s18 = model_mkts["V18"][out_lbl]["prob_pct"], model_mkts["V18"][out_lbl]["std"]
                     p22, s22 = model_mkts["V22"][out_lbl]["prob_pct"], model_mkts["V22"][out_lbl]["std"]
@@ -1041,8 +1039,7 @@ def build_3engine_picks(
                     b_odd = round(float(bookie.get(u_key, 0.0) or 0.0), 2)
                     if not (1.31 <= b_odd <= 1.45):
                         continue
-                    if _get_odds_drift(open_odds_store, mid, u_key, b_odd) >= 0.05:
-                        continue
+                    # OFFLINE PARITY: odds drift gate disabled
 
                     probs, evs, ok = [], [], True
                     for t in mid_models:
@@ -1083,10 +1080,8 @@ def build_3engine_picks(
             chosen = best_val or best_safe or best_mid
             if chosen is not None:
                 counts[chosen["engine"]] += 1
-                if chosen["engine"] == "VALUE" and ((h_norm in live_players) or (a_norm in live_players)):
-                    recheck_picks.append(chosen)
-                else:
-                    ready_picks.append(chosen)
+                # OFFLINE PARITY: No Watchlist/recheck delay — fire immediately
+                ready_picks.append(chosen)
 
     ready_picks.sort(key=lambda x: (ENGINE_PRIO[x["engine"]], -x["EV %"]))
     recheck_picks.sort(key=lambda x: x["Start TS"])
@@ -1297,13 +1292,10 @@ def main():
         ready_picks, recheck_picks = build_3engine_picks(
             lead_mins, window_hrs, open_odds_store, tracker, live_players
         )
-        used_players_run = set()
         avail_cash = min(wallet["scan_cap"], wallet["free_cash"])
 
         for pk in ready_picks:
-            pls = {pk["Home Norm"], pk["Away Norm"]}
-            if not pls.isdisjoint(used_players_run):
-                continue
+            # OFFLINE PARITY: same-scan player lockout removed
             stake = wallet["stakes"][pk["engine"]]
             if avail_cash < stake:
                 continue
@@ -1323,7 +1315,6 @@ def main():
 
             _log_clv_alert(pk["Match ID"], pk["U Key"], pk["Outcome"], pk["Bookie Odds"])
             avail_cash -= stake
-            used_players_run.update(pls)
             code = _try_booking_code(base_url, pk)
             new_locked.append(pk)
 
