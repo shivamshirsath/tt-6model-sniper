@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-02 11:22 PM IST",
+  "updated_at": "2027-01-02 11:34 PM IST",
   "strategy": "e5_ultrasafe_sniper_v19_v23",
-  "bankroll": 5985.0,
+  "bankroll": 6067.6,
   "locked_stake": 0,
-  "free_cash": 5985.0,
+  "free_cash": 6067.6,
   "scoreboard": {
     "all": {
       "total": 1,
@@ -13,8 +13,8 @@
       "settled": 1,
       "wr": 100.0,
       "staked": 280.0,
-      "net": 385.0,
-      "roi": 137.5
+      "net": 467.6,
+      "roi": 167.00000000000003
     },
     "today": {
       "total": 1,
@@ -24,8 +24,8 @@
       "settled": 1,
       "wr": 100.0,
       "staked": 280.0,
-      "net": 385.0,
-      "roi": 137.5
+      "net": 467.6,
+      "roi": 167.00000000000003
     }
   },
   "pending": [],
@@ -35,7 +35,7 @@
       "created_at": "2027-01-02 14:06:44",
       "match_date": "2027-01-02",
       "scan_slot": "02:04 PM IST",
-      "slip_title": "🎯 E5 SNIPER (V19–V23) | Away +1.5 Sets @ 2.375x",
+      "slip_title": "\ud83c\udfaf E5 SNIPER (V19\u2013V23) | Away +1.5 Sets @ 2.67x",
       "legs": [
         {
           "Pick Key": "E5SNP|31|Set Handicap | Away +1.5 Sets",
@@ -48,15 +48,15 @@
           "Match": "Volodymyr Mykhalchenko vs Stanislav Kuzko",
           "Market": "Set Handicap",
           "Outcome": "Away +1.5 Sets",
-          "Bookie Odds": 2.375,
+          "Bookie Odds": 2.67,
           "Fair Odds": 2.35,
-          "EV %": 1.06,
+          "EV %": 13.47,
           "Actual Score": "3:2",
           "Leg Result": "Won",
           "Result Time": "14:20 IST"
         }
       ],
-      "combined_odds": 2.375,
+      "combined_odds": 2.67,
       "stake": 280.0,
       "v14_prob": 42.5,
       "v13_prob": 42.5,
@@ -64,8 +64,8 @@
       "v11_prob": 42.5,
       "v10_prob": 42.5,
       "result": "Won",
-      "payout": 665.0,
-      "net_profit": 385.0
+      "payout": 747.6,
+      "net_profit": 467.6
     }
   ]
 }
