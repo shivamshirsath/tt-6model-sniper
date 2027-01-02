@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-02 01:51 PM IST",
+  "updated_at": "2027-01-02 02:04 PM IST",
   "strategy": "e5_ultrasafe_sniper_v19_v23",
   "bankroll": 5600.0,
-  "locked_stake": 0,
-  "free_cash": 5600.0,
+  "locked_stake": 280.0,
+  "free_cash": 5320.0,
   "scoreboard": {
     "all": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -17,8 +17,8 @@
       "roi": 0.0
     },
     "today": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -28,6 +28,41 @@
       "roi": 0.0
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 1,
+      "created_at": "2027-01-02 14:06:44",
+      "match_date": "2027-01-02",
+      "scan_slot": "02:04 PM IST",
+      "slip_title": "\ud83c\udfaf E5 SNIPER (V19\u2013V23) | Away +1.5 Sets @ 2.67x",
+      "legs": [
+        {
+          "Pick Key": "E5SNP|31|Set Handicap | Away +1.5 Sets",
+          "Match ID": 31,
+          "Game ID": "784113724",
+          "Start TS": 1798879800,
+          "Match Date": "2027-01-02",
+          "IST Time": "14:20 IST",
+          "League": "Setka Cup",
+          "Match": "Volodymyr Mykhalchenko vs Stanislav Kuzko",
+          "Market": "Set Handicap",
+          "Outcome": "Away +1.5 Sets",
+          "Bookie Odds": 2.67,
+          "Fair Odds": 2.35,
+          "EV %": 13.47
+        }
+      ],
+      "combined_odds": 2.67,
+      "stake": 280.0,
+      "v14_prob": 42.5,
+      "v13_prob": 42.5,
+      "v12_prob": 42.5,
+      "v11_prob": 42.5,
+      "v10_prob": 42.5,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": []
 }
