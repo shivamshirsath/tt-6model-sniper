@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-02 02:04 AM IST",
+  "updated_at": "2027-01-02 09:23 AM IST",
   "strategy": "3engine_balanced_v18_v23",
   "bankroll": 5622.2,
-  "locked_stake": 0,
-  "free_cash": 5622.2,
+  "locked_stake": 195.0,
+  "free_cash": 5427.2,
   "scoreboard": {
     "all": {
-      "total": 32,
-      "pending": 0,
+      "total": 33,
+      "pending": 1,
       "won": 20,
       "lost": 12,
       "settled": 32,
@@ -17,8 +17,8 @@
       "roi": -2.33639947437583
     },
     "today": {
-      "total": 0,
-      "pending": 0,
+      "total": 1,
+      "pending": 1,
       "won": 0,
       "lost": 0,
       "settled": 0,
@@ -51,8 +51,8 @@
         "roi": -15.759999999999996
       },
       "VALUE": {
-        "total": 10,
-        "pending": 0,
+        "total": 11,
+        "pending": 1,
         "won": 5,
         "lost": 5,
         "settled": 10,
@@ -63,7 +63,42 @@
       }
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": 34,
+      "created_at": "2027-01-02 09:25:50",
+      "match_date": "2027-01-02",
+      "scan_slot": "09:23 AM IST",
+      "slip_title": "\ud83c\udfc6 E3 VALUE HBC (H+B) | Away ML @ 2.22x",
+      "legs": [
+        {
+          "Pick Key": "E3VAL|996|Moneyline | Away ML",
+          "Match ID": 996,
+          "Game ID": "784101201",
+          "Start TS": 1798871400,
+          "Match Date": "2027-01-02",
+          "IST Time": "12:00 IST",
+          "League": "Setka Cup",
+          "Match": "Vitaliy Klimenko vs Roman Boklag",
+          "Market": "Moneyline",
+          "Outcome": "Away ML",
+          "Bookie Odds": 2.22,
+          "Fair Odds": 2.04,
+          "EV %": 8.74
+        }
+      ],
+      "combined_odds": 2.22,
+      "stake": 195.0,
+      "v14_prob": 48.98,
+      "v13_prob": 48.98,
+      "v12_prob": 48.98,
+      "v11_prob": 48.98,
+      "v10_prob": 48.98,
+      "result": "Pending",
+      "payout": 0.0,
+      "net_profit": 0.0
+    }
+  ],
   "history": [
     {
       "id": 32,
