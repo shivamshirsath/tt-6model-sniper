@@ -1,4 +1,4 @@
-name: 3-Engine Balanced TT Sniper (V18-V23)
+name: E5 Ultra-Safe TT Sniper (V19-V23)
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ on:
       start_bankroll:
         description: "Starting Bankroll (₹)"
         type: string
-        default: "5800"
+        default: "5600"
       lead_mins:
         description: "Buffer before kickoff (mins)"
         type: string
@@ -37,11 +37,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: tt-3engine-balanced-db-lock
+  group: tt-e5-sniper-db-lock
   cancel-in-progress: false
 
 jobs:
-  run-3engine-balanced:
+  run-e5-sniper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -57,7 +57,7 @@ jobs:
           path: |
             models/*.joblib
             data/*_state.joblib
-          key: lfs-models-states-3engine-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
+          key: lfs-models-states-e5-${{ hashFiles('models/*.joblib', 'data/*_state.joblib') }}
 
       - name: Pull LFS Objects Only on Cache Miss
         if: steps.lfs-cache.outputs.cache-hit != 'true'
@@ -87,13 +87,13 @@ jobs:
           fi
           playwright install-deps chromium
 
-      - name: Run 3-Engine Balanced Scan, Auto-Grade & Telegram Alerts
+      - name: Run E5 Ultra-Safe Sniper Scan, Auto-Grade & Telegram Alerts
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
           CANCEL_SLIP_IDS: ${{ github.event.inputs.cancel_slip_id || '' }}
-          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '5800' }}
+          START_BANKROLL: ${{ github.event.inputs.start_bankroll || '5600' }}
           LEAD_MINS: ${{ github.event.inputs.lead_mins || '5' }}
           WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
           BASE_URL: ${{ github.event.inputs.base_url || '' }}
@@ -111,9 +111,9 @@ jobs:
         run: |
           git config user.name "tt-6model-bot"
           git config user.email "tt-6model-bot@users.noreply.github.com"
-          git add tt_3engine_balanced.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv data/opening_odds_3engine.json 2>/dev/null || true
+          git add tt_e5_sniper.db LATEST_PICKS.md docs/dashboard_data.json data/cloud_recent_results.csv 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "3-Engine Balanced Sniper update [skip ci]"
+            git commit -m "E5 Ultra-Safe Sniper update [skip ci]"
             git pull --rebase origin HEAD || true
             git push
           fi
