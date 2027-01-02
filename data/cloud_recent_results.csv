@@ -21094,6 +21094,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784253540,1798895700,Masters. Super League. Women,7,Ilona Sztwiertnia,Martyna Lis,4,2,114.0
 784254488,1798895700,Setka Cup. Rio,5,Alexandru Duplii,Anatolie Ivanov,0,3,48.0
 784254882,1798895880,Masters. Belarus,7,Nikolai Brui,Grigoriy Pitirinov,2,4,115.0
+784254500,1798896000,CTT 21. World Championship,7,Jon Persson,Kirill Skachkov,3,4,120.0
 784255048,1798896000,Masters. China,7,Geng Lin Xuan,Jiang Bing Zhang,1,4,100.0
 784255243,1798896000,Setka Cup. Prague,5,Lukas Rulc,Lukas Veigl,3,0,65.0
 784255244,1798896000,Setka Cup. Australia,5,Dmitry Kunchurov,Stanislav Kuzko,3,1,80.0
@@ -21114,3 +21115,13 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784257946,1798896900,Setka Cup. Tokyo. Women,5,Anastasia Gordinskaya-Sheiko,Viktoria Shevchuk,0,3,50.0
 784258759,1798897200,Setka Cup. Europe,5,Oleg Varlamov,Evhenii Hrytsenko,1,3,66.0
 784259611,1798897380,Setka Cup. Rio,5,Dmitriy Gribkov,Yurii Sarapanovschi,3,1,72.0
+784259408,1798897500,Masters. Russia,7,Evgeniy Serov,Tagir Batandaev,4,3,132.0
+784260025,1798897620,Masters. Poland,7,Jakub Caban,Lukasz Mikucki,0,4,74.0
+784260549,1798897680,Setka Cup. Prague,5,Radovan Pisa,Michal Makara,2,3,101.0
+784260546,1798897800,Setka Cup. Australia,5,Volodymyr Mykhalchenko,Pavel Bogdan,3,2,94.0
+784261454,1798898100,Setka Cup. London,5,Vitalii Slobodian,Mikhail Dunas,0,3,51.0
+784261368,1798898400,Masters. Russia,7,Alexander Nekrasov,Aleksandr Gorochny,0,4,82.0
+784262009,1798898400,Setka Cup. Bulgaria,5,Daniel Markov,Veselin Tashkov,0,3,52.0
+784262654,1798898400,Setka Cup. Rome,5,Alexander Zhurba,Aleksandr Shkurupij,3,0,57.0
+784262656,1798898400,Setka Cup. Montreal,5,Maksym Denysenko,Dmitriy Tsys,3,0,64.0
+784263173,1798898400,Setka Cup. Africa,5,Vasily Smyk,Sergei Lyaschevski,3,0,52.0
