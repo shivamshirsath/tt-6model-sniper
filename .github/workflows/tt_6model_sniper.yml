@@ -23,7 +23,7 @@ on:
       lead_mins:
         description: "Buffer before kickoff (mins)"
         type: string
-        default: "15"
+        default: "5"
       window_hrs:
         description: "Scan Window (hours)"
         type: string
@@ -94,7 +94,7 @@ jobs:
           RUN_MODE: ${{ github.event.inputs.mode || 'scan_and_grade' }}
           CANCEL_SLIP_IDS: ${{ github.event.inputs.cancel_slip_id || '' }}
           START_BANKROLL: ${{ github.event.inputs.start_bankroll || '5800' }}
-          LEAD_MINS: ${{ github.event.inputs.lead_mins || '15' }}
+          LEAD_MINS: ${{ github.event.inputs.lead_mins || '5' }}
           WINDOW_HRS: ${{ github.event.inputs.window_hrs || '3.0' }}
           BASE_URL: ${{ github.event.inputs.base_url || '' }}
           NOTIFY_IF_EMPTY: "true"
