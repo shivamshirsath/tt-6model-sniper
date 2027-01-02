@@ -21180,7 +21180,9 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784271879,1798901400,Masters. Poland,7,Marcin Jurkiewicz,Jakub Makutynowicz,4,1,96.0
 784272045,1798901400,Masters. Poland,7,Arkadiusz Switala,Jakub Caban,4,1,101.0
 784272266,1798901400,Masters. Russia,7,Daniil Tretyakov,Valery Khen,4,2,113.0
+784272647,1798901400,Masters. Belarus,7,Fedor Zhogal,Samvel Gyurjyan,3,4,141.0
 784275331,1798901400,Masters. Poland. Women,7,Marharyta Kulnis,Weronika Pelc,3,4,132.0
+784272422,1798901580,Masters. Super League,7,Kirill Shurapov,Arsenyi Ryazhchenko,3,4,139.0
 784272413,1798901640,Masters. Russia,7,Artyom Surin,Artem Makarychev,1,4,89.0
 784272912,1798901700,Setka Cup. Seoul,5,Artem Chepurnoy,Alexander Mishchenko,1,3,81.0
 784272916,1798901700,Setka Cup. London,5,Mikhail Dunas,Oleg Sapuzhak,3,1,72.0
@@ -21191,5 +21193,17 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784275383,1798902000,Setka Cup. Montreal,5,Maksym Denysenko,Mihail Levytskyi,3,0,52.0
 784275390,1798902000,Setka Cup. Rome,5,Alexander Zhurba,Dmitry Neborak,3,0,54.0
 784275396,1798902000,Setka Cup. Paris,5,Ladislav Hendrych,Karel Polak,3,2,98.0
+784275399,1798902000,Setka Cup. Africa,5,Sergei Lyaschevski,Alexander Shishman,3,2,102.0
+784278436,1798902300,Setka Cup. Beijing,5,Vladimir Plishilo,Andrey Kotik,2,3,92.0
 784278439,1798902300,Setka Cup. Tokyo. Women,5,Anastasia Gordinskaya-Sheiko,Ksenia Tymchenko,3,0,60.0
+784278722,1798902480,Masters. Belarus,7,Nikolai Brui,Evgeniy Yakimets,2,4,106.0
+784279796,1798902600,Setka Cup. Europe,5,Maksym Tiutiunnyk,Daniil Gabrelian,1,3,74.0
 784280428,1798902840,Masters. Poland,7,Adam Kukkuk,Jakub Makutynowicz,4,0,80.0
+784279802,1798902900,CTT 21. World Championship,7,Kanak Jha,Zhendong Fan,4,0,73.0
+784280906,1798902900,Setka Cup. Prague,5,Adam Dvoracek,Marek Cizek,3,2,99.0
+784281610,1798903200,Masters. Russia,7,Aisen Stepanov,Nikita Kochetov,4,1,96.0
+784281974,1798903200,Setka Cup. Rio,5,Yurii Sarapanovschi,Alexandru Duplii,1,3,81.0
+784283045,1798903500,Setka Cup. London,5,Pavel Chyzh,Vitalii Slobodian,1,3,71.0
+784283049,1798903500,Setka Cup. Seoul,5,Oleg Gavryshko,Pavel Plakushch,1,3,77.0
+784283538,1798903800,Setka Cup. Bulgaria,5,Daniel Markov,Cvetomir Atanasov,0,3,55.0
+784283999,1798903800,Setka Cup. Montreal,5,Sergey Buluy,Dmitriy Tsys,3,0,56.0
