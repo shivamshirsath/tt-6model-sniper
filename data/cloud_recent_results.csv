@@ -21087,6 +21087,7 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784252952,1798895100,Setka Cup. Beijing,5,Orest Gura,Andrey Kotik,3,1,76.0
 784252954,1798895100,Setka Cup. America,5,Igor Burak,Oleg Ponomarenko,0,3,47.0
 784252862,1798895160,Masters. Belarus,7,Andrey Nikonchuk,Vladislav Borovko,1,4,98.0
+784253223,1798895280,Masters. Super League,7,Arsenyi Ryazhchenko,Nikolai Stakhievich,3,4,132.0
 784253207,1798895400,Masters. Russia,7,Lev Tsvetkov,Vladislav Bushkov,2,4,86.0
 784253618,1798895400,Setka Cup. Europe,5,Roman Pomin,Daniil Gabrelian,1,3,81.0
 784253458,1798895460,Masters. Russia,7,Evgeny Dylykov,Gennadiy Kokov,2,4,107.0
@@ -21098,7 +21099,18 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784255244,1798896000,Setka Cup. Australia,5,Dmitry Kunchurov,Stanislav Kuzko,3,1,80.0
 784255380,1798896180,Masters. Russia,7,Pavel Pulnyi,Anton Evstifeykin,1,4,91.0
 784256002,1798896300,Setka Cup. London,5,Pavel Chyzh,Vasiliy Salivonchik,3,1,85.0
+784255904,1798896480,Masters. Russia. Women,7,Vasilisa Monaenkova,Marina Dobryanskaya,4,2,128.0
+784255444,1798896600,Masters. Poland,7,Krzysztof Czurylowicz,Wiktor Szczygiel,3,4,124.0
+784256427,1798896600,Masters. Russia,7,Pavel Khripunenko,Oleg Shilo,2,4,111.0
+784256764,1798896600,Masters. Poland,7,Rafal Zajkowski,Mikolaj Jurek,4,1,81.0
+784256910,1798896600,Setka Cup. Rome,5,Denis Aldaev,Sergey Pryadko,2,3,85.0
+784256912,1798896600,Setka Cup. Montreal,5,Sergey Buluy,Mihail Levytskyi,3,2,88.0
 784256929,1798896600,Setka Cup. Mexico,5,Nykolai Uzun,Serhey Sivovol,3,0,65.0
 784256932,1798896600,Setka Cup. Paris,5,Jachym Juppa,Miroslav Hajek 1975,3,2,87.0
+784256935,1798896600,Setka Cup. Africa,5,Sergey Solomko,Anatoly Kovalenko,3,1,68.0
+784256811,1798896780,Masters. China,7,Zheng Wei Min,Zuo Chang Sheng,1,4,88.0
+784256843,1798896780,Masters. Russia,7,Aleksandr Gorochny,Vladislav Bushkov,4,1,94.0
 784257943,1798896900,Setka Cup. Beijing,5,Yaroslav Kravets,Ruslan Haysenyuk,0,3,59.0
 784257946,1798896900,Setka Cup. Tokyo. Women,5,Anastasia Gordinskaya-Sheiko,Viktoria Shevchuk,0,3,50.0
+784258759,1798897200,Setka Cup. Europe,5,Oleg Varlamov,Evhenii Hrytsenko,1,3,66.0
+784259611,1798897380,Setka Cup. Rio,5,Dmitriy Gribkov,Yurii Sarapanovschi,3,1,72.0
