@@ -1,34 +1,35 @@
 {
-  "updated_at": "2027-01-02 02:49 PM IST",
+  "updated_at": "2027-01-02 03:04 PM IST",
   "strategy": "e5_ultrasafe_sniper_v19_v23",
-  "bankroll": 5600.0,
-  "locked_stake": 280.0,
-  "free_cash": 5320.0,
+  "bankroll": 6067.6,
+  "locked_stake": 0,
+  "free_cash": 6067.6,
   "scoreboard": {
     "all": {
       "total": 1,
-      "pending": 1,
-      "won": 0,
+      "pending": 0,
+      "won": 1,
       "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
-      "roi": 0.0
+      "settled": 1,
+      "wr": 100.0,
+      "staked": 280.0,
+      "net": 467.6,
+      "roi": 167.00000000000003
     },
     "today": {
       "total": 1,
-      "pending": 1,
-      "won": 0,
+      "pending": 0,
+      "won": 1,
       "lost": 0,
-      "settled": 0,
-      "wr": 0.0,
-      "staked": 0,
-      "net": 0,
-      "roi": 0.0
+      "settled": 1,
+      "wr": 100.0,
+      "staked": 280.0,
+      "net": 467.6,
+      "roi": 167.00000000000003
     }
   },
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": 1,
       "created_at": "2027-01-02 14:06:44",
@@ -49,7 +50,10 @@
           "Outcome": "Away +1.5 Sets",
           "Bookie Odds": 2.67,
           "Fair Odds": 2.35,
-          "EV %": 13.47
+          "EV %": 13.47,
+          "Actual Score": "3:2",
+          "Leg Result": "Won",
+          "Result Time": "14:20 IST"
         }
       ],
       "combined_odds": 2.67,
@@ -59,10 +63,9 @@
       "v12_prob": 42.5,
       "v11_prob": 42.5,
       "v10_prob": 42.5,
-      "result": "Pending",
-      "payout": 0.0,
-      "net_profit": 0.0
+      "result": "Won",
+      "payout": 747.6,
+      "net_profit": 467.6
     }
-  ],
-  "history": []
+  ]
 }
