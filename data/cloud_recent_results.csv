@@ -21168,6 +21168,8 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784269555,1798900500,Setka Cup. Tokyo. Women,5,Elena Bondareva,Margarita Gordiets,1,3,72.0
 784269556,1798900500,Setka Cup. Beijing,5,Orest Gura,Ruslan Haysenyuk,1,3,65.0
 784269714,1798900620,Masters. Russia,7,Arsentiy Turubanov,Nikita Kochetov,4,3,134.0
+784269889,1798900680,Masters. Argentina,7,Francisco Fiasche,Agustin Casela,0,4,73.0
+784268630,1798900800,Masters. Spain,7,Roberto Reyes Gonzalez,Miguel Rodriguez Moreno,3,4,137.0
 784269587,1798900800,CTT 21. World Championship,7,Ma Long,Liam Pitchford,4,0,84.0
 784270297,1798900800,Setka Cup. Europe,5,Roman Pomin,Oleg Varlamov,3,2,109.0
 784270503,1798900860,Masters. Spain,7,Daniel Lopera Santa,Ivan Campana Gomez,4,1,92.0
@@ -21176,8 +21178,18 @@ MatchID,Timestamp,League,BestOf,HomeTeam,AwayTeam,HomeSets,AwaySets,TotalPts
 784271087,1798901100,Setka Cup. Prague,5,Jakub Nemecek Sr.,Marek Cizek,1,3,82.0
 784271829,1798901400,Masters. Russia,7,Gennadiy Kokov,Evgeny Dylykov,4,1,101.0
 784271879,1798901400,Masters. Poland,7,Marcin Jurkiewicz,Jakub Makutynowicz,4,1,96.0
+784272045,1798901400,Masters. Poland,7,Arkadiusz Switala,Jakub Caban,4,1,101.0
+784272266,1798901400,Masters. Russia,7,Daniil Tretyakov,Valery Khen,4,2,113.0
+784275331,1798901400,Masters. Poland. Women,7,Marharyta Kulnis,Weronika Pelc,3,4,132.0
 784272413,1798901640,Masters. Russia,7,Artyom Surin,Artem Makarychev,1,4,89.0
 784272912,1798901700,Setka Cup. Seoul,5,Artem Chepurnoy,Alexander Mishchenko,1,3,81.0
 784272916,1798901700,Setka Cup. London,5,Mikhail Dunas,Oleg Sapuzhak,3,1,72.0
+784274039,1798901820,Masters. Russia,7,Amir Ziyangareyev,Daniil Bukreev,2,4,111.0
+784275393,1798901880,Setka Cup. Mexico,5,Andrei Calmis,Nykolai Uzun,3,1,78.0
+784274149,1798902000,Setka Cup. Bulgaria,5,Ivan Gerchev,Veselin Tashkov,2,3,123.0
+784274786,1798902000,Masters. Russia. Women,7,Marina Dobryanskaya,Vasilisa Monaenkova,4,1,102.0
 784275383,1798902000,Setka Cup. Montreal,5,Maksym Denysenko,Mihail Levytskyi,3,0,52.0
 784275390,1798902000,Setka Cup. Rome,5,Alexander Zhurba,Dmitry Neborak,3,0,54.0
+784275396,1798902000,Setka Cup. Paris,5,Ladislav Hendrych,Karel Polak,3,2,98.0
+784278439,1798902300,Setka Cup. Tokyo. Women,5,Anastasia Gordinskaya-Sheiko,Ksenia Tymchenko,3,0,60.0
+784280428,1798902840,Masters. Poland,7,Adam Kukkuk,Jakub Makutynowicz,4,0,80.0
